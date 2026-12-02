@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML-Manager · Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="auth-config.js"></script>
+  <script src="lumara-prompt.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5C7 4.5 9.5 5 12 7c2.5-2 5-2.5 8-1.5v13c-3-1-5.5-.5-8 1.5-2.5-2-5-2.5-8-1.5zM12 7v13"/></svg></span><span class="brand-title">HTML-Manager<span class="brand-subtitle">Dashboard</span></span></div>
+    <div class="search-wrap"><span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span><input id="search" type="search" placeholder="Fach, Klasse, Thema oder Titel suchen" aria-label="Unterrichtsseiten suchen"></div>
+    <button class="secondary-button" id="lockButton" type="button">Sperren</button>
+  </header>
+  <div class="app-shell">
+    <main>
+      <span class="eyebrow">Übersicht</span>
+      <div class="page-heading"><div><h1>Meine Unterrichtsseiten</h1><p>Wähle ein Fach und öffne deine Materialien direkt aus dem Dashboard.</p></div><span class="count" id="count"></span></div>
+      <div class="panel" id="catalog"></div>
+      <section class="lumara-section" id="lumara-pakete" aria-labelledby="lumara-heading">
+        <div class="section-heading"><div><span class="eyebrow">Lernspiel</span><h2 id="lumara-heading">Lumara-Lernpakete</h2><p>Textpakete für Lumara. Lade die gewünschte Datei herunter und importiere sie im Spiel.</p></div><div class="section-actions"><span class="section-count">4 Pakete</span><a class="lumara-game-link" href="https://digitalteaching.github.io/lumara/" target="_blank" rel="noopener noreferrer">Lumara-Spiel öffnen ↗</a><button class="lumara-create" id="createLumara" type="button">＋ Lernpaket erstellen</button></div></div>
+        <div class="lumara-grid">
+          <article class="lumara-card" data-search="lumara englisch klasse 6 jahrgang 6 unregelmäßige verben simple past"><span class="lumara-tag">Englisch · Klasse 6</span><h3>Unregelmäßige Verben</h3><p>Übungen zu den Verbformen von „be“ bis „write“, mit gemischter Anwendung.</p><div class="lumara-actions"><a href="inhalte/lumara/englisch6-unregelmaessige-verben.txt" download>TXT herunterladen</a></div></article>
+          <article class="lumara-card" data-search="lumara französisch klasse 7 jahrgang 7 verben passé composé präsens deutsch französisch"><span class="lumara-tag">Französisch · Klasse 7</span><h3>Verben und passé composé</h3><p>Präsens häufiger Verben und passé composé mit <em>avoir</em> und <em>être</em>. Wähle die Spielsprache.</p><div class="lumara-actions"><a href="inhalte/lumara/Lumara_Franzoesisch2_Jahrgang7_Deutsch.txt" download>Deutsch</a><a href="inhalte/lumara/Lumara_Franzoesisch_Jahrgang7.txt" download>Französisch</a></div></article>
+          <article class="lumara-card" data-search="lumara französisch klasse 7 jahrgang 7 personen zeiten kleidung passé composé futur composé"><span class="lumara-tag">Französisch · Klasse 7</span><h3>Personen und Zeiten</h3><p>Personen und Kleidung beschreiben; Präsens, passé composé und futur composé unterscheiden und anwenden.</p><div class="lumara-actions"><a href="inhalte/lumara/Lumara_Franzoesisch7_Personen_Zeiten.txt" download>TXT herunterladen</a></div></article>
+          <article class="lumara-card" data-search="lumara mathematik mathe klasse 7 jahrgang 7 prozentrechnung dreisatz zunahme abnahme"><span class="lumara-tag">Mathematik · Klasse 7</span><h3>Prozentrechnung</h3><p>Grundbegriffe, Formeln und Dreisatz sowie prozentuale Zu- und Abnahme in Sachaufgaben.</p><div class="lumara-actions"><a href="inhalte/lumara/mathe7-prozentrechnung.txt" download>TXT herunterladen</a></div></article>
+        </div>
+      </section>
+      <section class="subject tools-section" id="lehrkraft-werkzeuge"><div class="subject-header"><span class="subject-icon" aria-hidden="true">✦</span><div><h2>Lehrkraft-Werkzeuge</h2><p class="subject-meta">Fachübergreifende Helfer für den Unterricht</p></div></div><a class="tool-card" href="inhalte/lehrkraft-werkzeuge/TeachingAssistant.html" target="_blank" rel="noopener"><span class="tool-card-icon" aria-hidden="true">✦</span><span class="tool-card-copy"><strong>Teaching Assistant</strong><small>Klassen, Präsentation und Unterrichtswerkzeuge an einem Ort.</small></span><span class="tool-card-arrow" aria-hidden="true">↗</span></a></section>
+    </main>
+  </div>
+  <dialog class="lumara-dialog" id="lumaraDialog" aria-labelledby="lumaraDialogTitle">
+    <div class="dialog-head"><div><span class="eyebrow">Lumara</span><h2 id="lumaraDialogTitle">Lernpaket vorbereiten</h2></div><button class="dialog-close" id="closeLumara" type="button" aria-label="Dialog schließen">×</button></div>
+    <p class="dialog-intro">Trage die Eckdaten ein. Der Auftrag enthält anschließend den vollständigen Lumara-Prompt und die Format-Referenz. Unterrichtsmaterial fügst du im Codex-Chat hinzu.</p>
+    <form id="lumaraForm">
+      <div class="form-grid"><label>Vorgang<select id="lumaraMode"><option value="new">Neues Paket</option><option value="revise">Vorhandenes Paket überarbeiten</option></select></label><label id="existingWrap" hidden>Bestehende Datei<select id="lumaraExisting"><option value="">Datei wählen</option><option value="englisch6-unregelmaessige-verben.txt" data-kennung="englisch6-wiederholung" data-subject="Englisch" data-grade="6" data-title="Unregelmäßige Verben">Englisch 6 · Unregelmäßige Verben</option><option value="Lumara_Franzoesisch_Jahrgang7.txt" data-kennung="franzoesisch7-verben" data-subject="Französisch" data-grade="7" data-title="Verben und passé composé" data-language="französisch">Französisch 7 · Verben (Französisch)</option><option value="Lumara_Franzoesisch2_Jahrgang7_Deutsch.txt" data-kennung="franzoesisch7-verben" data-subject="Französisch" data-grade="7" data-title="Verben und passé composé" data-language="deutsch">Französisch 7 · Verben (Deutsch)</option><option value="Lumara_Franzoesisch7_Personen_Zeiten.txt" data-kennung="franzoesisch7-personen-zeiten" data-subject="Französisch" data-grade="7" data-title="Personen und Zeiten" data-language="deutsch">Französisch 7 · Personen und Zeiten</option><option value="mathe7-prozentrechnung.txt" data-kennung="mathe7-prozentrechnung" data-subject="Mathematik" data-grade="7" data-title="Prozentrechnung">Mathematik 7 · Prozentrechnung</option></select></label></div>
+      <div class="form-grid"><label>Fach<input id="lumaraSubject" type="text" placeholder="z. B. Mathematik" required></label><label>Jahrgang<input id="lumaraGrade" type="text" placeholder="z. B. 7" required></label></div>
+      <label>Titel <span class="optional">optional</span><input id="lumaraTitle" type="text" placeholder="z. B. Prozentrechnung"></label>
+      <label>Themen <span class="optional">bis zu acht, möglichst je eine Zeile</span><textarea id="lumaraTopics" rows="4" placeholder="Grundbegriffe&#10;Formeln&#10;Sachaufgaben"></textarea></label>
+      <label>Lernziele und Hinweise <span class="optional">optional</span><textarea id="lumaraGoals" rows="3" placeholder="Was sollen die Lernenden üben? Welche Materialien fügst du im Chat bei?"></textarea></label>
+      <label>Spielsprache <span class="optional">nur bei ausdrücklichem Wunsch</span><select id="lumaraLanguage"><option value="">Aus dem Fach ableiten</option><option value="deutsch">Deutsch</option><option value="englisch">Englisch</option><option value="französisch">Französisch</option><option value="spanisch">Spanisch</option></select></label>
+      <div class="dialog-actions"><button class="lumara-create" id="copyLumara" type="submit">Auftrag erstellen und kopieren</button><button class="secondary-button" id="cancelLumara" type="button">Abbrechen</button></div>
+      <p class="dialog-status" id="lumaraStatus" role="status" aria-live="polite"></p>
+      <label id="promptPreviewWrap" hidden>Erzeugter Auftrag<textarea id="lumaraPreview" rows="8" readonly></textarea></label>
+    </form>
+  </dialog>
+  <div class="lock" id="lockScreen" hidden><form class="lock-card" id="unlockForm"><div class="lock-icon" aria-hidden="true">◈</div><h2>Dashboard entsperren</h2><p id="lockHint">Gib dein Passwort ein.</p><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Entsperren</button><p class="error" id="lockError" role="alert"></p></form></div>
+  <script>
+    const catalog=[
+      {name:'Mathematik',groups:[{name:'Klasse 7',topics:[{name:'Prozentrechnung',pages:[
+        {title:'Prozentrechnung: Wiederholung vor der Klassenarbeit',file:'inhalte/mathematik/klasse-7/prozentrechnung/prozentrechnung-wiederholung.html'},
+        {title:'Prozentuale Zunahme und Abnahme',file:'inhalte/mathematik/klasse-7/prozentrechnung/prozentuale-zunahme-abnahme.html'}
+      ]}]},{name:'Klasse 8',topics:[{name:'Terme',pages:[
+        {title:'TermTetris',file:'inhalte/mathematik/klasse-8/terme/TermTetris.html'},
+        {title:'Stationenlernen: Gleichartige Terme zusammenfassen',file:'inhalte/mathematik/klasse-8/terme/stationenlernen-terme-klasse-8.html'},
+        {title:'Term-Eisenbahn',file:'inhalte/mathematik/klasse-8/terme/term-eisenbahn.html'},
+        {title:'Termzusammenfasser',file:'inhalte/mathematik/klasse-8/terme/termzusammenfasser.html'}
+      ]},{name:'Lernkarten',pages:[
+        {title:'30 Lernkarten: Zahlen, Gleichungen und Terme',file:'inhalte/mathematik/klasse-8/lernkarten/mathe-lernkarten-klasse-8.html'}
+      ]}]}]},
+      {name:'Informatik',groups:[{name:'Klasse 10',topics:[{name:'Netzwerke & Internet',pages:[
+        {title:'Netzwerke, Internet & Python – Denkzettel',file:'inhalte/informatik/klasse-10/netzwerke/Wiederholung_Netzwerke_Sticky_Notes.html'},
+        {title:'Interaktives Netzwerklabor: Topologien',file:'inhalte/informatik/klasse-10/netzwerke/Aufgaben_netzwerktopologien.html'},
+        {title:'Netzwerk-Labor: Topologien verstehen',file:'inhalte/informatik/klasse-10/netzwerke/netzwerktopologien-klasse10a.html'},
+        {title:'Netzwerke, Internet & Python – Beamerquiz',file:'inhalte/informatik/klasse-10/netzwerke/Wiederholung_Netzwerke_Beamerquiz.html'}
+      ]},{name:'Python',pages:[
+        {title:'Python in VS Code – Karteikartenquiz',file:'inhalte/informatik/klasse-10/python/Python_Karteikartenquiz_offline.html'},
+        {title:'Python – Lernübersicht zur Klassenarbeit',file:'inhalte/informatik/klasse-10/python/Python_Lernuebersicht_Klassenarbeit.html'}
+      ]},{name:'Klassenarbeit',pages:[
+        {title:'Lernpaket: Netzwerke, Internet & Python',file:'inhalte/informatik/klasse-10/klassenarbeit/lernpaket.html'},
+        {title:'Klassenarbeit Informatik 10 – Begleitpräsentation',file:'inhalte/informatik/klasse-10/klassenarbeit/Klassenarbeit_Begleitpraesentation_offline.html'}
+      ]}]},{name:'Weitere Themen',topics:[{name:'MakeCode Arcade',pages:[
+        {title:'Dein erstes Retro-Spiel – Pizza sammeln',file:'inhalte/informatik/weitere-themen/makecode-arcade/makecode_arcade_pizza_praesentation.html'}
+      ]}]},{name:'Werkzeuge',topics:[{name:'Code kommentieren',pages:[
+        {title:'Code zeilenweise kommentieren',file:'inhalte/informatik/werkzeuge/code-zeilenweise-kommentieren.html'}
+      ]}]}]},
+      {name:'Werte und Normen',groups:[{name:'Klasse 6',topics:[{name:'Weihnachten',pages:[
+        {title:'Weihnachtsbräuche weltweit – Unterrichtspräsentation',file:'inhalte/werte-und-normen/klasse-6/weihnachten/Unterrichtspraesentation_Weihnachtsbraeuche_OFFLINE.html'}
+      ]}]},{name:'Klasse 10',topics:[{name:'Wahrheit und Wirklichkeit',pages:[
+        {title:'Der Wirklichkeitskurier – Lernzeitung',file:'inhalte/werte-und-normen/klasse-10/wahrheit-und-wirklichkeit/Wahrheit_Wirklichkeit_Lernzeitung.html'},
+        {title:'Das Induktionsproblem – Karteikartenquiz',file:'inhalte/werte-und-normen/klasse-10/wahrheit-und-wirklichkeit/induktionsproblem_karteikartenquiz.html'}
+      ]}]}]}
+    ];
+    const $=id=>document.getElementById(id);
+    const stateKey='unterricht-dashboard-unlocked-v1';
+    const auth=window.DASHBOARD_AUTH;
+    const encode=s=>new TextEncoder().encode(s);
+    const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+    async function passwordHash(password){
+      const key=await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveBits']);
+      return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(auth.salt.match(/../g),h=>parseInt(h,16)),iterations:auth.iterations,hash:'SHA-256'},key,256));
+    }
+    function showLock(){localStorage.removeItem(stateKey);$('lockScreen').hidden=false;$('password').value='';if(auth)$('password').focus()}
+    function render(){
+      const query=$('search').value.trim().toLocaleLowerCase('de');
+      $('catalog').replaceChildren();let visible=0;
+      for(const subject of catalog){
+        const section=document.createElement('section');section.className='subject';section.id=subject.name.toLocaleLowerCase('de').replaceAll(' ','-');section.classList.add(subject.name==='Mathematik'?'subject-math':subject.name==='Informatik'?'subject-it':'subject-values');
+        const header=document.createElement('div');header.className='subject-header';
+        const icon=document.createElement('span');icon.className='subject-icon';icon.setAttribute('aria-hidden','true');icon.textContent=subject.name==='Mathematik'?'∑':subject.name==='Informatik'?'⌘':'◇';
+        const title=document.createElement('div');const heading=document.createElement('h2');heading.textContent=subject.name;title.append(heading);const meta=document.createElement('p');meta.className='subject-meta';meta.textContent=subject.groups.length?subject.groups.map(group=>group.name).join(' · '):'Noch keine Inhalte';title.append(meta);header.append(icon,title);section.append(header);
+        let rows=0;
+        for(const group of subject.groups){
+          const row=document.createElement('div');row.className='row';
+          const label=document.createElement('h3');label.textContent=group.name;row.append(label);
+          const topics=document.createElement('div');topics.className='topics';
+          for(const [topicIndex,topic] of group.topics.entries()){
+            const matching=topic.pages.filter(page=>[subject.name,group.name,topic.name,page.title].some(v=>v.toLocaleLowerCase('de').includes(query)));
+            if(!matching.length)continue;
+            visible+=matching.length;
+            const card=document.createElement('div');card.className='topic-card';
+            const button=document.createElement('button');button.className='topic';button.type='button';button.setAttribute('aria-expanded',query?'true':'false');
+            const list=document.createElement('div');list.className='pages';list.id=`pages-${section.id}-${group.name.toLocaleLowerCase('de').replaceAll(' ','-')}-${topicIndex}`;list.hidden=!query;button.setAttribute('aria-controls',list.id);
+            const name=document.createElement('span');name.className='topic-name';name.textContent=topic.name;
+            const detail=document.createElement('span');detail.className='topic-detail';detail.textContent=topic.pages.length===1?'1 Seite':topic.pages.length+' Seiten';
+            const chevron=document.createElement('span');chevron.className='topic-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='⌄';
+            button.append(name,detail,chevron);card.append(button);
+            for(const page of matching){const link=document.createElement('a');link.textContent=page.title;link.href=page.file;link.target='_blank';link.rel='noopener';list.append(link)}
+            card.append(list);topics.append(card);
+            button.addEventListener('click',()=>{list.hidden=!list.hidden;button.setAttribute('aria-expanded',String(!list.hidden))});
+          }
+          if(topics.childElementCount){row.append(topics);section.append(row);rows++}
+        }
+        if(!query||rows) {if(!rows){const p=document.createElement('p');p.className='empty';p.textContent='Noch keine Inhalte';section.append(p)}$('catalog').append(section)}
+      }
+      const toolMatches=!query||['lehrkraft-werkzeuge','teaching assistant','klassen','präsentation','unterrichtswerkzeuge'].some(v=>v.includes(query));
+      $('lehrkraft-werkzeuge').hidden=!toolMatches;
+      if(toolMatches)visible++;
+      let lumaraVisible=0;
+      document.querySelectorAll('.lumara-card').forEach(card=>{const matches=!query||card.dataset.search.includes(query);card.hidden=!matches;if(matches)lumaraVisible++});
+      const creatorMatches=!!query&&['lernpaket erstellen','paket erstellen','prompt','lumara-spiel','spiel öffnen'].some(term=>term.includes(query));
+      $('lumara-pakete').hidden=lumaraVisible===0&&!creatorMatches;
+      document.querySelector('.section-count').textContent=lumaraVisible+' Paket'+(lumaraVisible===1?'':'e');
+      if(!$('catalog').childElementCount&&!toolMatches&&!lumaraVisible&&!creatorMatches){const p=document.createElement('p');p.className='empty';p.textContent='Keine Treffer';$('catalog').append(p)}
+      $('count').textContent=visible+' HTML-Seiten · '+lumaraVisible+' Lumara-Pakete';
+    }
+    const lumaraDialog=$('lumaraDialog'),lumaraMode=$('lumaraMode'),lumaraExisting=$('lumaraExisting');
+    $('createLumara').addEventListener('click',()=>lumaraDialog.showModal());
+    $('closeLumara').addEventListener('click',()=>lumaraDialog.close());
+    $('cancelLumara').addEventListener('click',()=>lumaraDialog.close());
+    lumaraMode.addEventListener('change',()=>{
+      const revise=lumaraMode.value==='revise';$('existingWrap').hidden=!revise;lumaraExisting.required=revise;
+      $('lumaraStatus').textContent='';$('promptPreviewWrap').hidden=true;
+      if(revise)lumaraExisting.focus();
+    });
+    lumaraExisting.addEventListener('change',()=>{
+      const option=lumaraExisting.selectedOptions[0];if(!option?.value)return;
+      $('lumaraSubject').value=option.dataset.subject||'';$('lumaraGrade').value=option.dataset.grade||'';$('lumaraTitle').value=option.dataset.title||'';$('lumaraLanguage').value=option.dataset.language||'';
+    });
+    $('lumaraForm').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const revise=lumaraMode.value==='revise',option=lumaraExisting.selectedOptions[0];
+      if(revise&&!option?.value){lumaraExisting.reportValidity();return}
+      const subject=$('lumaraSubject').value.trim(),grade=$('lumaraGrade').value.trim(),title=$('lumaraTitle').value.trim(),topics=$('lumaraTopics').value.trim(),goals=$('lumaraGoals').value.trim(),language=$('lumaraLanguage').value;
+      const details=[`Vorgang: ${revise?'Bestehendes Paket überarbeiten':'Neues Paket erstellen'}`,`Fach: ${subject}`,`Jahrgang: ${grade}`];
+      if(title)details.push(`Titel: ${title}`);
+      if(topics)details.push(`Themen (in dieser Reihenfolge, wenn fachlich sinnvoll):\n${topics}`);
+      if(goals)details.push(`Lernziele und Hinweise:\n${goals}`);
+      if(language)details.push(`Spielsprache ausdrücklich vorgegeben: ${language}`);
+      if(revise)details.push(`Bestehende Datei: inhalte/lumara/${option.value}`,`KENNUNG exakt beibehalten: ${option.dataset.kennung}`);
+      details.push('Unterrichtsmaterialien füge ich bei Bedarf im Codex-Chat hinzu. Lies diese vor dem Schreiben vollständig.','Speichere die fertige TXT-Datei im Ordner inhalte/lumara/ dieses HTML-Manager-Projekts und ergänze die passende Paketkarte im Dashboard.');
+      const prompt=`${window.LUMARA_PROMPT.instructions}\n\n## Mein konkreter Auftrag\n${details.join('\n')}\n\n## format.md – vollständige Format-Referenz\n${window.LUMARA_PROMPT.format}`;
+      const preview=$('lumaraPreview');preview.value=prompt;$('promptPreviewWrap').hidden=false;
+      try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard API nicht verfügbar');await navigator.clipboard.writeText(prompt);$('lumaraStatus').textContent='Auftrag kopiert. Füge ihn in Codex ein und hänge bei Bedarf Unterrichtsmaterial an.'}
+      catch{preview.focus();preview.select();$('lumaraStatus').textContent='Der Auftrag ist unten markiert. Kopiere ihn mit Strg/Cmd + C und füge ihn in Codex ein.'}
+    });
+    $('search').addEventListener('input',render);$('lockButton').addEventListener('click',showLock);
+    $('unlockForm').addEventListener('submit',async e=>{
+      e.preventDefault();$('lockError').textContent='';
+      try{if(await passwordHash($('password').value)===auth.hash){localStorage.setItem(stateKey,auth.hash);$('lockScreen').hidden=true;$('password').value=''}else $('lockError').textContent='Das Passwort stimmt nicht.'}
+      catch{$('lockError').textContent='Die Passwortprüfung ist hier nicht verfügbar. Öffne die Seite über HTTPS oder einen lokalen Webserver.'}
+    });
+    render();
+    if(!auth){$('lockScreen').hidden=false;$('lockHint').textContent='Das Passwort ist noch nicht eingerichtet. Öffne setup.html auf deinem Computer.';$('unlockForm').querySelector('label').hidden=true;$('password').hidden=true;$('unlockForm').querySelector('button').hidden=true}
+    else if(localStorage.getItem(stateKey)!==auth.hash)showLock();
+  </script>
+</body>
+</html>

@@ -1,0 +1,763 @@
+PAKET: Englisch Jahrgang 6 – Unregelmäßige Verben
+KENNUNG: englisch6-wiederholung
+FACH: Englisch
+ZEITDRUCK: normal
+
+=== TRAINER 1 ===
+NAME: Maren
+THEMA: Unregelmäßige Verben – be bis buy
+HALLO: Ahoy! Welcome to Lighthouse Bay!
+HALLO: My fishing net is full of irregular verbs.
+SIEG: Fantastic! You caught every tricky verb!
+NIEDERLAGE: Good try! Keep practising and come back.
+REVANCHE: Ahoy again! Ready for another challenge?
+
+FRAGE: Ergänze das Simple Past: Yesterday I ___ (be) at the beach.
+ANTWORT: was
+FALSCH: were | been | be
+
+FRAGE: Ergänze das Simple Past: We ___ (be) very happy yesterday.
+ANTWORT: were
+FALSCH: was | been | are
+
+FRAGE: Ergänze das Simple Past: My team ___ (beat) the other team last week.
+ANTWORT: beat
+FALSCH: beated | beaten | beating
+
+FRAGE: Ergänze das Simple Past: She ___ (become) a good swimmer.
+ANTWORT: became
+FALSCH: become | becomed | becoming
+
+FRAGE: Ergänze das Simple Past: The film ___ (begin) at seven.
+ANTWORT: began
+FALSCH: begun | beginned | begins
+
+FRAGE: Ergänze das Simple Past: He ___ (bend) the metal wire.
+ANTWORT: bent
+FALSCH: bended | bend | bending
+
+FRAGE: Ergänze das Simple Past: The dog ___ (bite) my shoe.
+ANTWORT: bit
+FALSCH: bitten | bited | bites
+
+FRAGE: Ergänze das Simple Past: The wind ___ (blow) strongly yesterday.
+ANTWORT: blew
+FALSCH: blown | blowed | blowing
+
+FRAGE: Ergänze das Simple Past: My brother ___ (break) his pencil.
+ANTWORT: broke
+FALSCH: broken | breaked | breaking
+
+FRAGE: Ergänze das Simple Past: Dad ___ (bring) some sandwiches.
+ANTWORT: brought
+FALSCH: bringed | brang | bringing
+
+FRAGE: Wie lautet das Simple Past von build?
+ANTWORT: built
+
+FRAGE: Wie lautet das Past Participle von buy?
+ANTWORT: bought
+
+FRAGE: Wie lautet das Simple Past von burst?
+ANTWORT: burst
+
+FRAGE: Wie lautet das Past Participle von bite?
+ANTWORT: bitten
+
+FRAGE: Wie lautet das Past Participle von blow?
+ANTWORT: blown
+
+FRAGE: Bilde den Satz im Simple Past: „Ich kaufte ein neues Fahrrad.“
+SATZ: I bought a new bike.
+EXTRA: buy | buyed | buying
+
+FRAGE: Bilde den Satz im Simple Past: „Sie baute eine kleine Brücke.“
+SATZ: She built a small bridge.
+EXTRA: build | builded | building
+
+FRAGE: Bilde den Satz im Simple Past: „Er brachte seine Tasche.“
+SATZ: He brought his bag.
+EXTRA: bring | bringed | brang
+
+FRAGE: Bilde den Satz im Present Perfect: „Ich habe meinen Arm gebrochen.“
+SATZ: I have broken my arm.
+EXTRA: broke | breaked | breaking
+
+FRAGE: Bilde den Satz im Simple Past: „Wir begannen das Spiel.“
+SATZ: We began the game.
+EXTRA: begun | begin | beginned
+
+=== TRAINER 2 ===
+NAME: Finn
+THEMA: Unregelmäßige Verben – catch bis forget
+HALLO: Welcome to the Whispering Forest!
+HALLO: Follow my mossy cloak and find the right verbs.
+SIEG: Brilliant! You know the forest's secret words!
+NIEDERLAGE: The forest is patient. Try again!
+REVANCHE: You're back! The trees have new questions.
+
+FRAGE: Ergänze das Simple Past: The boy ___ (catch) the ball.
+ANTWORT: caught
+FALSCH: catched | catch | catching
+
+FRAGE: Ergänze das Simple Past: Mia ___ (choose) the red dress yesterday.
+ANTWORT: chose
+FALSCH: chosen | choosed | choosing
+
+FRAGE: Ergänze das Simple Past: My friend ___ (come) to my house.
+ANTWORT: came
+FALSCH: come | comed | coming
+
+FRAGE: Ergänze das Simple Past: The ticket ___ (cost) ten pounds.
+ANTWORT: cost
+FALSCH: costed | costs | costing
+
+FRAGE: Ergänze das Simple Past: Tom ___ (cut) the paper.
+ANTWORT: cut
+FALSCH: cutted | cutting | cuts
+
+FRAGE: Ergänze das Simple Past: We ___ (do) our homework.
+ANTWORT: did
+FALSCH: done | doed | doing
+
+FRAGE: Ergänze das Simple Past: She ___ (draw) a beautiful picture.
+ANTWORT: drew
+FALSCH: drawn | drawed | drawing
+
+FRAGE: Ergänze das Simple Past: My uncle ___ (drive) to London.
+ANTWORT: drove
+FALSCH: driven | drived | driving
+
+FRAGE: Ergänze das Simple Past: I ___ (drink) some orange juice.
+ANTWORT: drank
+FALSCH: drunk | drinked | drinking
+
+FRAGE: Ergänze das Simple Past: The children ___ (eat) all the biscuits.
+ANTWORT: ate
+FALSCH: eaten | eated | eating
+
+FRAGE: Wie lautet das Past Participle von fall?
+ANTWORT: fallen
+
+FRAGE: Wie lautet das Simple Past von feed?
+ANTWORT: fed
+
+FRAGE: Wie lautet das Simple Past von feel?
+ANTWORT: felt
+
+FRAGE: Wie lautet das Past Participle von fight?
+ANTWORT: fought
+
+FRAGE: Wie lautet das Past Participle von forget?
+ANTWORT: forgotten
+
+FRAGE: Bilde den Satz im Simple Past: „Ich fand einen Schlüssel.“
+SATZ: I found a key.
+EXTRA: find | founded | finding
+
+FRAGE: Bilde den Satz im Simple Past: „Der Vogel flog über den Wald.“
+SATZ: The bird flew over the forest.
+EXTRA: flown | fly | flied
+
+FRAGE: Bilde den Satz im Present Perfect: „Ich habe mein Buch vergessen.“
+SATZ: I have forgotten my book.
+EXTRA: forgot | forget | forgetting
+
+FRAGE: Bilde den Satz im Simple Past: „Sie fühlte sich gestern glücklich.“
+SATZ: She felt happy yesterday.
+EXTRA: feel | feeled | feeling
+
+FRAGE: Bilde den Satz im Present Perfect: „Wir haben Pizza gegessen.“
+SATZ: We have eaten pizza.
+EXTRA: ate | eat | eated
+
+=== TRAINER 3 ===
+NAME: Pippa
+THEMA: Unregelmäßige Verben – get bis know
+HALLO: Hello! Welcome to Mushroom Marsh!
+HALLO: My basket is full of verbs and mushrooms.
+SIEG: Wonderful! You found all the right forms!
+NIEDERLAGE: Don't worry! Even mushrooms need time to grow.
+REVANCHE: Back for more? My basket is ready!
+
+FRAGE: Ergänze das Simple Past: I ___ (get) a present yesterday.
+ANTWORT: got
+FALSCH: getted | gotten | getting
+
+FRAGE: Ergänze das Simple Past: She ___ (give) me a flower.
+ANTWORT: gave
+FALSCH: given | gived | giving
+
+FRAGE: Ergänze das Simple Past: We ___ (go) to the park.
+ANTWORT: went
+FALSCH: gone | goed | going
+
+FRAGE: Ergänze das Simple Past: The little tree ___ (grow) very fast.
+ANTWORT: grew
+FALSCH: grown | growed | growing
+
+FRAGE: Ergänze das Simple Past: He ___ (hang) his coat on the hook.
+ANTWORT: hung
+FALSCH: hanged | hang | hanging
+
+FRAGE: Ergänze das Simple Past: My sister ___ (have) a cold.
+ANTWORT: had
+FALSCH: haved | has | having
+
+FRAGE: Ergänze das Simple Past: I ___ (hear) a strange noise.
+ANTWORT: heard
+FALSCH: heared | hear | hearing
+
+FRAGE: Ergänze das Simple Past: The rabbit ___ (hide) behind a tree.
+ANTWORT: hid
+FALSCH: hidden | hided | hiding
+
+FRAGE: Ergänze das Simple Past: The player ___ (hit) the ball.
+ANTWORT: hit
+FALSCH: hitted | hitting | hits
+
+FRAGE: Ergänze das Simple Past: She ___ (hold) the baby carefully.
+ANTWORT: held
+FALSCH: holded | holding | hold
+
+FRAGE: Wie lautet das Past Participle von hurt?
+ANTWORT: hurt
+
+FRAGE: Wie lautet das Simple Past von keep?
+ANTWORT: kept
+
+FRAGE: Wie lautet das Past Participle von kneel?
+ANTWORT: knelt
+AUCH RICHTIG: kneeled
+
+FRAGE: Wie lautet das Simple Past von know?
+ANTWORT: knew
+
+FRAGE: Wie lautet das Past Participle von give?
+ANTWORT: given
+
+FRAGE: Bilde den Satz im Simple Past: „Ich kannte die Antwort.“
+SATZ: I knew the answer.
+EXTRA: know | known | knowed
+
+FRAGE: Bilde den Satz im Simple Past: „Sie gab mir einen Apfel.“
+SATZ: She gave me an apple.
+EXTRA: give | given | gived
+
+FRAGE: Bilde den Satz im Present Perfect: „Wir sind nach Hause gegangen.“
+SATZ: We have gone home.
+EXTRA: went | go | goed
+
+FRAGE: Bilde den Satz im Simple Past: „Er versteckte sich unter dem Bett.“
+SATZ: He hid under the bed.
+EXTRA: hide | hidden | hided
+
+FRAGE: Bilde den Satz im Simple Past: „Sie behielt den alten Schlüssel.“
+SATZ: She kept the old key.
+EXTRA: keep | keeped | keeping
+
+=== TRAINER 4 ===
+NAME: Samir
+THEMA: Unregelmäßige Verben – lead bis put
+HALLO: Welcome to the Mirror Dunes!
+HALLO: My mirror shows the past and the present.
+SIEG: Excellent! Your answers shine like the desert sun!
+NIEDERLAGE: A long journey needs practice. Try again!
+REVANCHE: Welcome back, traveller! Show me your progress!
+
+FRAGE: Ergänze das Simple Past: The guide ___ (lead) us through the desert.
+ANTWORT: led
+FALSCH: leaded | leading | leads
+
+FRAGE: Ergänze das Simple Past: I ___ (leave) my bag at school.
+ANTWORT: left
+FALSCH: leaved | leaving | leave
+
+FRAGE: Ergänze das Simple Past: Mum ___ (let) me play outside.
+ANTWORT: let
+FALSCH: letted | letting | lets
+
+FRAGE: Ergänze das Simple Past: The cat ___ (lie) on the sofa all afternoon.
+ANTWORT: lay
+FALSCH: lain | lied | lying
+
+FRAGE: Ergänze das Simple Past: The candle ___ (light) the room.
+ANTWORT: lit
+FALSCH: lighted | lighting | lights
+
+FRAGE: Ergänze das Simple Past: Our team ___ (lose) the match.
+ANTWORT: lost
+FALSCH: losed | losing | lose
+
+FRAGE: Ergänze das Simple Past: Dad ___ (make) breakfast this morning.
+ANTWORT: made
+FALSCH: maked | making | make
+
+FRAGE: Ergänze das Simple Past: I ___ (mean) something different.
+ANTWORT: meant
+FALSCH: meaned | meaning | means
+
+FRAGE: Ergänze das Simple Past: We ___ (meet) at the station.
+ANTWORT: met
+FALSCH: meeted | meeting | meet
+
+FRAGE: Ergänze das Simple Past: She ___ (pay) for the tickets.
+ANTWORT: paid
+FALSCH: payed | paying | pays
+
+FRAGE: Wie lautet das Past Participle von lie im Sinne von „liegen“?
+ANTWORT: lain
+
+FRAGE: Wie lautet das Past Participle von lose?
+ANTWORT: lost
+
+FRAGE: Wie lautet das Simple Past von put?
+ANTWORT: put
+
+FRAGE: Wie lautet das Past Participle von make?
+ANTWORT: made
+
+FRAGE: Wie lautet das Past Participle von lead?
+ANTWORT: led
+
+FRAGE: Bilde den Satz im Simple Past: „Ich verlor meine blaue Tasche.“
+SATZ: I lost my blue bag.
+EXTRA: lose | losed | losing
+
+FRAGE: Bilde den Satz im Simple Past: „Wir trafen unsere Freunde gestern.“
+SATZ: We met our friends yesterday.
+EXTRA: meet | meeted | meeting
+
+FRAGE: Bilde den Satz im Simple Past: „Sie machte einen Schokoladenkuchen.“
+SATZ: She made a chocolate cake.
+EXTRA: make | maked | making
+
+FRAGE: Bilde den Satz im Present Perfect: „Er hat den Raum verlassen.“
+SATZ: He has left the room.
+EXTRA: leave | leaved | leaving
+
+FRAGE: Bilde den Satz im Simple Past: „Sie legten die Karten auf den Tisch.“
+SATZ: They put the cards on the table.
+EXTRA: putted | putting | puts
+
+=== TRAINER 5 ===
+NAME: Skye
+THEMA: Unregelmäßige Verben – read bis see
+HALLO: Hello from the Wind Cliffs!
+HALLO: Put on your goggles! The verbs are flying fast.
+SIEG: Amazing! You flew through every question!
+NIEDERLAGE: Keep trying! Every flight makes you stronger.
+REVANCHE: Ready to fly again? Let's go!
+
+FRAGE: Ergänze das Simple Past: Yesterday she ___ (read) a funny story.
+ANTWORT: read
+FALSCH: readed | reading | reads
+
+FRAGE: Ergänze das Simple Past: He ___ (ride) his bike to school.
+ANTWORT: rode
+FALSCH: ridden | rided | riding
+
+FRAGE: Ergänze das Simple Past: The telephone ___ (ring) at midnight.
+ANTWORT: rang
+FALSCH: rung | ringed | ringing
+
+FRAGE: Ergänze das Simple Past: The sun ___ (rise) behind the mountains.
+ANTWORT: rose
+FALSCH: risen | rised | rising
+
+FRAGE: Ergänze das Simple Past: My brother ___ (run) very fast.
+ANTWORT: ran
+FALSCH: runned | run | running
+
+FRAGE: Ergänze das Simple Past: She ___ (say) hello to the teacher.
+ANTWORT: said
+FALSCH: sayed | saying | says
+
+FRAGE: Ergänze das Simple Past: We ___ (see) a rainbow.
+ANTWORT: saw
+FALSCH: seen | seed | seeing
+
+FRAGE: Ergänze das Present Perfect: He has ___ (ride) a horse before.
+ANTWORT: ridden
+FALSCH: rode | rided | riding
+
+FRAGE: Ergänze das Present Perfect: The bell has ___ (ring) three times.
+ANTWORT: rung
+FALSCH: rang | ringed | ringing
+
+FRAGE: Ergänze das Present Perfect: I have ___ (see) that film twice.
+ANTWORT: seen
+FALSCH: saw | seed | seeing
+
+FRAGE: Wie lautet das Simple Past von rise?
+ANTWORT: rose
+
+FRAGE: Wie lautet das Past Participle von run?
+ANTWORT: run
+
+FRAGE: Wie lautet das Past Participle von say?
+ANTWORT: said
+
+FRAGE: Wie lautet das Past Participle von read?
+ANTWORT: read
+
+FRAGE: Wie lautet das Past Participle von see?
+ANTWORT: seen
+
+FRAGE: Bilde den Satz im Simple Past: „Wir rannten zum Bus.“
+SATZ: We ran to the bus.
+EXTRA: run | runned | running
+
+FRAGE: Bilde den Satz im Simple Past: „Ich sah einen großen Vogel.“
+SATZ: I saw a big bird.
+EXTRA: see | seen | seed
+
+FRAGE: Bilde den Satz im Present Perfect: „Sie hat mein Buch gelesen.“
+SATZ: She has read my book.
+EXTRA: reads | reading | readed
+
+FRAGE: Bilde den Satz im Simple Past: „Er sagte die Wahrheit.“
+SATZ: He said the truth.
+EXTRA: say | sayed | saying
+
+FRAGE: Bilde den Satz im Present Perfect: „Die Sonne ist aufgegangen.“
+SATZ: The sun has risen.
+EXTRA: rose | rise | rised
+
+=== TRAINER 6 ===
+NAME: Theo
+THEMA: Unregelmäßige Verben – sell bis take
+HALLO: Welcome to the Clockwork Ruins!
+HALLO: My machines need the right verb forms to work.
+SIEG: Perfect! You've repaired my wonderful machine!
+NIEDERLAGE: A mistake is just another invention. Try again!
+REVANCHE: My clockwork machine is ready for round two!
+
+FRAGE: Ergänze das Simple Past: The shopkeeper ___ (sell) all the apples.
+ANTWORT: sold
+FALSCH: selled | selling | sell
+
+FRAGE: Ergänze das Simple Past: I ___ (send) a postcard to my grandma.
+ANTWORT: sent
+FALSCH: sended | sending | send
+
+FRAGE: Ergänze das Simple Past: The earthquake ___ (shake) the house.
+ANTWORT: shook
+FALSCH: shaken | shaked | shaking
+
+FRAGE: Ergänze das Simple Past: The sun ___ (shine) brightly yesterday.
+ANTWORT: shone
+FALSCH: shined | shining | shines
+
+FRAGE: Ergänze das Simple Past: The children ___ (sing) a song.
+ANTWORT: sang
+FALSCH: sung | singed | singing
+
+FRAGE: Ergänze das Simple Past: We ___ (sit) near the window.
+ANTWORT: sat
+FALSCH: sitted | sitting | sit
+
+FRAGE: Ergänze das Simple Past: My little brother ___ (sleep) for ten hours.
+ANTWORT: slept
+FALSCH: sleeped | sleeping | sleep
+
+FRAGE: Ergänze das Simple Past: The inventor ___ (speak) to the visitors.
+ANTWORT: spoke
+FALSCH: spoken | speaked | speaking
+
+FRAGE: Ergänze das Simple Past: She ___ (spend) five pounds.
+ANTWORT: spent
+FALSCH: spended | spending | spend
+
+FRAGE: Ergänze das Simple Past: He ___ (spin) around quickly.
+ANTWORT: spun
+FALSCH: spinned | spinning | spin
+
+FRAGE: Wie lautet das Past Participle von spread?
+ANTWORT: spread
+
+FRAGE: Wie lautet das Simple Past von stand?
+ANTWORT: stood
+
+FRAGE: Wie lautet das Past Participle von steal?
+ANTWORT: stolen
+
+FRAGE: Wie lautet das Simple Past von stick?
+ANTWORT: stuck
+
+FRAGE: Wie lautet das Past Participle von swim?
+ANTWORT: swum
+
+FRAGE: Bilde den Satz im Simple Past: „Er nahm den kleinen Schlüssel.“
+SATZ: He took the small key.
+EXTRA: take | taken | taked
+
+FRAGE: Bilde den Satz im Present Perfect: „Sie hat das Lied gesungen.“
+SATZ: She has sung the song.
+EXTRA: sang | sing | singed
+
+FRAGE: Bilde den Satz im Simple Past: „Wir schwammen im kalten See.“
+SATZ: We swam in the cold lake.
+EXTRA: swim | swum | swimmed
+
+FRAGE: Bilde den Satz im Present Perfect: „Der Dieb hat eine Uhr gestohlen.“
+SATZ: The thief has stolen a watch.
+EXTRA: stole | steal | stealed
+
+FRAGE: Bilde den Satz im Simple Past: „Ich stand neben der Maschine.“
+SATZ: I stood next to the machine.
+EXTRA: stand | standed | standing
+
+=== TRAINER 7 ===
+NAME: Freya
+THEMA: Unregelmäßige Verben – teach bis write
+HALLO: Welcome to the Northern Light Lake!
+HALLO: The ice remembers every word you learn.
+SIEG: Beautiful! Your knowledge shines like the northern lights!
+NIEDERLAGE: Don't give up! Even thick ice melts one day.
+REVANCHE: Welcome back! Let's see what you remember.
+
+FRAGE: Ergänze das Simple Past: Our teacher ___ (teach) us a new song.
+ANTWORT: taught
+FALSCH: teached | teaching | teach
+
+FRAGE: Ergänze das Simple Past: My grandpa ___ (tell) me a story.
+ANTWORT: told
+FALSCH: telled | telling | tell
+
+FRAGE: Ergänze das Simple Past: I ___ (think) about the problem.
+ANTWORT: thought
+FALSCH: thinked | thinking | think
+
+FRAGE: Ergänze das Simple Past: The girl ___ (throw) a snowball.
+ANTWORT: threw
+FALSCH: thrown | throwed | throwing
+
+FRAGE: Ergänze das Simple Past: The horse ___ (tread) on the grass.
+ANTWORT: trod
+FALSCH: trodden | treaded | treading
+
+FRAGE: Ergänze das Simple Past: We ___ (understand) the difficult question.
+ANTWORT: understood
+FALSCH: understanded | understanding | understand
+
+FRAGE: Ergänze das Simple Past: I ___ (wake up) very early.
+ANTWORT: woke up
+FALSCH: woken up | waked up | waking up
+
+FRAGE: Ergänze das Simple Past: She ___ (wear) a warm jacket.
+ANTWORT: wore
+FALSCH: worn | weared | wearing
+
+FRAGE: Ergänze das Simple Past: Our school team ___ (win) the competition.
+ANTWORT: won
+FALSCH: winned | winning | win
+
+FRAGE: Ergänze das Simple Past: He ___ (write) a letter.
+ANTWORT: wrote
+FALSCH: written | writed | writing
+
+FRAGE: Wie lautet das Past Participle von teach?
+ANTWORT: taught
+
+FRAGE: Wie lautet das Past Participle von throw?
+ANTWORT: thrown
+
+FRAGE: Wie lautet das Past Participle von tread?
+ANTWORT: trodden
+
+FRAGE: Wie lautet das Past Participle von wear?
+ANTWORT: worn
+
+FRAGE: Wie lautet das Past Participle von write?
+ANTWORT: written
+
+FRAGE: Bilde den Satz im Simple Past: „Sie gewann das Rennen.“
+SATZ: She won the race.
+EXTRA: win | winned | winning
+
+FRAGE: Bilde den Satz im Present Perfect: „Ich habe einen Brief geschrieben.“
+SATZ: I have written a letter.
+EXTRA: wrote | write | writed
+
+FRAGE: Bilde den Satz im Simple Past: „Wir verstanden die Geschichte.“
+SATZ: We understood the story.
+EXTRA: understand | understanded | understanding
+
+FRAGE: Bilde den Satz im Simple Past: „Er trug einen roten Mantel.“
+SATZ: He wore a red coat.
+EXTRA: wear | worn | weared
+
+FRAGE: Bilde den Satz im Present Perfect: „Sie ist früh aufgewacht.“
+SATZ: She has woken up early.
+EXTRA: woke | waking | waked
+
+=== TRAINER 8 ===
+NAME: Stella
+THEMA: Unregelmäßige Verben – gemischte Formen und Anwendung
+HALLO: Welcome to the Star Meadow!
+HALLO: My telescope shows verbs from every corner of Lumara.
+HALLO: Only true verb experts can pass this final test.
+SIEG: Outstanding! You are a true master of irregular verbs!
+NIEDERLAGE: The stars still believe in you. Keep learning!
+REVANCHE: The stars have been waiting for you. Ready?
+
+FRAGE: Ergänze das Present Perfect: I have ___ (begin) my homework.
+ANTWORT: begun
+FALSCH: began | beginned | beginning
+
+FRAGE: Ergänze das Simple Past: She ___ (choose) the blue telescope yesterday.
+ANTWORT: chose
+FALSCH: chosen | choosed | choosing
+
+FRAGE: Ergänze das Present Perfect: We have ___ (drive) through the mountains.
+ANTWORT: driven
+FALSCH: drove | drived | driving
+
+FRAGE: Ergänze das Present Perfect: The plane has ___ (fly) over the island.
+ANTWORT: flown
+FALSCH: flew | flied | flying
+
+FRAGE: Ergänze das Simple Past: The stars ___ (shine) brightly last night.
+ANTWORT: shone
+FALSCH: shined | shining | shines
+
+FRAGE: Ergänze das Present Perfect: He has ___ (take) my notebook.
+ANTWORT: taken
+FALSCH: took | taked | taking
+
+FRAGE: Ergänze das Present Perfect: The children have ___ (speak) to the guide.
+ANTWORT: spoken
+FALSCH: spoke | speaked | speaking
+
+FRAGE: Ergänze das Simple Past: She ___ (forget) the secret password.
+ANTWORT: forgot
+FALSCH: forgotten | forgetted | forgetting
+
+FRAGE: Ergänze das Present Perfect: The girl has ___ (fall) into the water.
+ANTWORT: fallen
+FALSCH: fell | falled | falling
+
+FRAGE: Ergänze das Simple Past: I ___ (know) the answer immediately.
+ANTWORT: knew
+FALSCH: known | knowed | knowing
+
+FRAGE: Ergänze das Past Participle: go – went – ___
+ANTWORT: gone
+
+FRAGE: Ergänze das Simple Past: break – ___ – broken
+ANTWORT: broke
+
+FRAGE: Ergänze das Past Participle: drink – drank – ___
+ANTWORT: drunk
+
+FRAGE: Ergänze das Simple Past: ring – ___ – rung
+ANTWORT: rang
+
+FRAGE: Ergänze das Past Participle: shake – shook – ___
+ANTWORT: shaken
+
+FRAGE: Bilde den Satz im Present Perfect: „Wir haben einen Stern gesehen.“
+SATZ: We have seen a star.
+EXTRA: saw | see | seed
+
+FRAGE: Bilde den Satz im Simple Past: „Der Junge fing einen Fisch.“
+SATZ: The boy caught a fish.
+EXTRA: catch | catched | catching
+
+FRAGE: Bilde den Satz im Present Perfect: „Sie haben ein Haus gebaut.“
+SATZ: They have built a house.
+EXTRA: build | builded | building
+
+FRAGE: Bilde den Satz im Simple Past: „Ich dachte an meine Freunde.“
+SATZ: I thought about my friends.
+EXTRA: think | thinked | thinking
+
+FRAGE: Bilde den Satz im Present Perfect: „Sie hat ihr Fahrrad verloren.“
+SATZ: She has lost her bike.
+EXTRA: lose | losed | losing
+
+=== ENDGEGNER ===
+HALLO: You have come so far through the mist.
+HALLO: I am Morrow. I collect the words that others forget.
+HALLO: Will you help me remember them?
+SIEG: You remembered them all. Perhaps I will never be alone again.
+NIEDERLAGE: Some words are still hidden in the mist. Come back when you are ready.
+
+=== ZETTEL ===
+
+FRAGE: Wie lautet das Simple Past von be für I?
+ANTWORT: was
+FALSCH: were | been | am
+
+FRAGE: Wie lautet das Simple Past von buy?
+ANTWORT: bought
+FALSCH: buyed | buying | buys
+
+FRAGE: Wie lautet das Past Participle von become?
+ANTWORT: become
+FALSCH: became | becomed | becoming
+
+FRAGE: Wie lautet das Simple Past von catch?
+ANTWORT: caught
+FALSCH: catched | catching | catches
+
+FRAGE: Wie lautet das Simple Past von do?
+ANTWORT: did
+FALSCH: done | doed | doing
+
+FRAGE: Wie lautet das Simple Past von eat?
+ANTWORT: ate
+FALSCH: eaten | eated | eating
+
+FRAGE: Wie lautet das Past Participle von find?
+ANTWORT: found
+
+FRAGE: Wie lautet das Simple Past von give?
+ANTWORT: gave
+FALSCH: given | gived | giving
+
+FRAGE: Wie lautet das Simple Past von have?
+ANTWORT: had
+FALSCH: haved | having | has
+
+FRAGE: Wie lautet das Past Participle von know?
+ANTWORT: known
+FALSCH: knew | knowed | knowing
+
+FRAGE: Wie lautet das Simple Past von leave?
+ANTWORT: left
+FALSCH: leaved | leaving | leaves
+
+FRAGE: Wie lautet das Simple Past von make?
+ANTWORT: made
+FALSCH: maked | making | makes
+
+FRAGE: Wie lautet das Past Participle von pay?
+ANTWORT: paid
+
+FRAGE: Wie lautet das Simple Past von ride?
+ANTWORT: rode
+FALSCH: ridden | rided | riding
+
+FRAGE: Wie lautet das Past Participle von run?
+ANTWORT: run
+FALSCH: ran | runned | running
+
+FRAGE: Wie lautet das Simple Past von sell?
+ANTWORT: sold
+FALSCH: selled | selling | sells
+
+FRAGE: Wie lautet das Past Participle von sleep?
+ANTWORT: slept
+
+FRAGE: Wie lautet das Simple Past von take?
+ANTWORT: took
+FALSCH: taken | taked | taking
+
+FRAGE: Wie lautet das Simple Past von tell?
+ANTWORT: told
+FALSCH: telled | telling | tells
+
+FRAGE: Wie lautet das Past Participle von win?
+ANTWORT: won

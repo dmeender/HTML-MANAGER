@@ -1,0 +1,755 @@
+PAKET: Französisch Jahrgang 7 – Les verbes et le passé composé
+KENNUNG: franzoesisch7-verben
+FACH: Französisch
+ZEITDRUCK: normal
+
+=== TRAINER 1 ===
+NAME: Léa
+THEMA: être und avoir im Präsens
+HALLO: Salut ! Je garde la baie.
+SIEG: Bravo, tu as gagné !
+NIEDERLAGE: Courage ! Entraîne-toi et reviens !
+REVANCHE: Tu reviens ? On recommence !
+
+FRAGE: Ergänze: Je ___ (être) à la plage.
+ANTWORT: suis
+FALSCH: es | est | sommes
+
+FRAGE: Ergänze: Tu ___ (être) dans le jardin.
+ANTWORT: es
+FALSCH: suis | est | sommes
+
+FRAGE: Ergänze: Il ___ (être) près du lac.
+ANTWORT: est
+FALSCH: suis | es | sommes
+
+FRAGE: Ergänze: Nous ___ (être) à la plage.
+ANTWORT: sommes
+FALSCH: suis | es | est
+
+FRAGE: Ergänze: Vous ___ (être) dans le jardin.
+ANTWORT: êtes
+FALSCH: suis | es | est
+
+FRAGE: Ergänze: Ils ___ (être) près du lac.
+ANTWORT: sont
+FALSCH: suis | es | est
+
+FRAGE: Ergänze: J’ ___ (avoir) un chat.
+ANTWORT: ai
+FALSCH: as | a | avons
+
+FRAGE: Ergänze: Tu ___ (avoir) une idée.
+ANTWORT: as
+FALSCH: ai | a | avons
+
+FRAGE: Ergänze: Il ___ (avoir) un ballon.
+ANTWORT: a
+FALSCH: ai | as | avons
+
+FRAGE: Ergänze: Nous ___ (avoir) un chat.
+ANTWORT: avons
+FALSCH: ai | as | a
+
+FRAGE: Ergänze: Vous ___ (avoir) deux livres.
+ANTWORT: avez
+
+FRAGE: Ergänze: Ils ___ (avoir) un ballon.
+ANTWORT: ont
+
+FRAGE: Ergänze: Je ___ (être) dans la forêt.
+ANTWORT: suis
+
+FRAGE: Ergänze: Tu ___ (être) à la plage.
+ANTWORT: es
+
+FRAGE: Ergänze: Il ___ (être) à la maison.
+ANTWORT: est
+
+FRAGE: Bilde den Satz: „Wir haben einen kleinen Hund.“
+SATZ: Nous avons un petit chien.
+EXTRA: sommes | avez
+
+FRAGE: Bilde den Satz: „Sie sind in der Schule.“
+SATZ: Ils sont dans la classe.
+EXTRA: ont | sommes
+
+FRAGE: Bilde den Satz: „Du hast einen roten Ball.“
+SATZ: Tu as un ballon rouge.
+EXTRA: es | avons
+
+FRAGE: Bilde den Satz: „Ich bin mit meiner Freundin.“
+SATZ: Je suis avec mon amie.
+EXTRA: ai | est
+
+FRAGE: Bilde den Satz: „Ihr habt zwei Katzen.“
+SATZ: Vous avez deux petits chats.
+EXTRA: êtes | avons
+
+=== TRAINER 2 ===
+NAME: Luc
+THEMA: devoir, vouloir und pouvoir im Präsens
+HALLO: Bonjour ! Bienvenue dans ma forêt.
+SIEG: Bravo, tu peux continuer !
+NIEDERLAGE: Courage ! Entraîne-toi et reviens !
+REVANCHE: Tu reviens ? On recommence !
+
+FRAGE: Ergänze: Je ___ (devoir) travailler.
+ANTWORT: dois
+FALSCH: doit | devons | devez
+
+FRAGE: Ergänze: Tu ___ (devoir) écouter.
+ANTWORT: dois
+FALSCH: doit | devons | devez
+
+FRAGE: Ergänze: Il ___ (devoir) étudier.
+ANTWORT: doit
+FALSCH: dois | devons | devez
+
+FRAGE: Ergänze: Nous ___ (devoir) travailler.
+ANTWORT: devons
+FALSCH: dois | doit | devez
+
+FRAGE: Ergänze: Vous ___ (devoir) écouter.
+ANTWORT: devez
+FALSCH: dois | doit | devons
+
+FRAGE: Ergänze: Ils ___ (devoir) étudier.
+ANTWORT: doivent
+FALSCH: dois | doit | devons
+
+FRAGE: Ergänze: Je ___ (vouloir) jouer.
+ANTWORT: veux
+FALSCH: veut | voulons | voulez
+
+FRAGE: Ergänze: Tu ___ (vouloir) lire.
+ANTWORT: veux
+FALSCH: veut | voulons | voulez
+
+FRAGE: Ergänze: Il ___ (vouloir) voyager.
+ANTWORT: veut
+FALSCH: veux | voulons | voulez
+
+FRAGE: Ergänze: Nous ___ (vouloir) jouer.
+ANTWORT: voulons
+FALSCH: veux | veut | voulez
+
+FRAGE: Ergänze: Vous ___ (vouloir) chanter.
+ANTWORT: voulez
+
+FRAGE: Ergänze: Ils ___ (vouloir) voyager.
+ANTWORT: veulent
+
+FRAGE: Ergänze: Je ___ (pouvoir) sortir.
+ANTWORT: peux
+
+FRAGE: Ergänze: Tu ___ (pouvoir) venir.
+ANTWORT: peux
+
+FRAGE: Ergänze: Il ___ (pouvoir) rester.
+ANTWORT: peut
+
+FRAGE: Bilde den Satz: „Ich will einen kleinen Hund.“
+SATZ: Je veux un petit chien.
+EXTRA: veut | peux
+
+FRAGE: Bilde den Satz: „Wir müssen jetzt gehen.“
+SATZ: Nous devons partir maintenant.
+EXTRA: devez | voulons
+
+FRAGE: Bilde den Satz: „Ihr könnt hier spielen.“
+SATZ: Vous pouvez jouer ici.
+EXTRA: pouvons | devez
+
+FRAGE: Bilde den Satz: „Sie will ein Buch lesen.“
+SATZ: Elle veut lire un livre.
+EXTRA: veux | pouvons
+
+FRAGE: Bilde den Satz: „Sie müssen heute arbeiten.“
+SATZ: Ils doivent travailler aujourd’hui.
+EXTRA: doit | veulent
+
+=== TRAINER 3 ===
+NAME: Mila
+THEMA: savoir und voir im Präsens
+HALLO: Salut ! Regarde mes champignons !
+SIEG: Super, tu sais beaucoup de choses !
+NIEDERLAGE: Courage ! Entraîne-toi et reviens !
+REVANCHE: Tu reviens ? On recommence !
+
+FRAGE: Ergänze: Je ___ (savoir) nager.
+ANTWORT: sais
+FALSCH: sait | savons | savez
+
+FRAGE: Ergänze: Tu ___ (savoir) compter.
+ANTWORT: sais
+FALSCH: sait | savons | savez
+
+FRAGE: Ergänze: Il ___ (savoir) chanter.
+ANTWORT: sait
+FALSCH: sais | savons | savez
+
+FRAGE: Ergänze: Nous ___ (savoir) nager.
+ANTWORT: savons
+FALSCH: sais | sait | savez
+
+FRAGE: Ergänze: Vous ___ (savoir) compter.
+ANTWORT: savez
+FALSCH: sais | sait | savons
+
+FRAGE: Ergänze: Ils ___ (savoir) chanter.
+ANTWORT: savent
+FALSCH: sais | sait | savons
+
+FRAGE: Ergänze: Je ___ (voir) un oiseau.
+ANTWORT: vois
+FALSCH: voit | voyons | voyez
+
+FRAGE: Ergänze: Tu ___ (voir) un bateau.
+ANTWORT: vois
+FALSCH: voit | voyons | voyez
+
+FRAGE: Ergänze: Il ___ (voir) les arbres.
+ANTWORT: voit
+FALSCH: vois | voyons | voyez
+
+FRAGE: Ergänze: Nous ___ (voir) un oiseau.
+ANTWORT: voyons
+FALSCH: vois | voit | voyez
+
+FRAGE: Ergänze: Vous ___ (voir) la mer.
+ANTWORT: voyez
+
+FRAGE: Ergänze: Ils ___ (voir) les arbres.
+ANTWORT: voient
+
+FRAGE: Ergänze: Je ___ (savoir) danser.
+ANTWORT: sais
+
+FRAGE: Ergänze: Tu ___ (savoir) nager.
+ANTWORT: sais
+
+FRAGE: Ergänze: Il ___ (savoir) dessiner.
+ANTWORT: sait
+
+FRAGE: Bilde den Satz: „Ich sehe einen kleinen Vogel.“
+SATZ: Je vois un petit oiseau.
+EXTRA: voit | sais
+
+FRAGE: Bilde den Satz: „Wir sehen die großen Bäume.“
+SATZ: Nous voyons les grands arbres.
+EXTRA: voyez | savons
+
+FRAGE: Bilde den Satz: „Du kannst sehr gut schwimmen.“
+SATZ: Tu sais très bien nager.
+EXTRA: sait | vois
+
+FRAGE: Bilde den Satz: „Ihr seht ein weißes Pferd.“
+SATZ: Vous voyez un cheval blanc.
+EXTRA: voyons | savez
+
+FRAGE: Bilde den Satz: „Sie wissen die richtige Antwort.“
+SATZ: Ils savent la bonne réponse.
+EXTRA: savez | voient
+
+=== TRAINER 4 ===
+NAME: Sami
+THEMA: venir, sortir und aller im Präsens
+HALLO: Bonjour ! Viens dans les dunes !
+SIEG: Excellent voyage !
+NIEDERLAGE: Courage ! Entraîne-toi et reviens !
+REVANCHE: Tu reviens ? On recommence !
+
+FRAGE: Ergänze: Je ___ (venir) ce matin.
+ANTWORT: viens
+FALSCH: vient | venons | venez
+
+FRAGE: Ergänze: Tu ___ (venir) avec moi.
+ANTWORT: viens
+FALSCH: vient | venons | venez
+
+FRAGE: Ergänze: Il ___ (venir) ce soir.
+ANTWORT: vient
+FALSCH: viens | venons | venez
+
+FRAGE: Ergänze: Nous ___ (venir) ce matin.
+ANTWORT: venons
+FALSCH: viens | vient | venez
+
+FRAGE: Ergänze: Vous ___ (venir) avec moi.
+ANTWORT: venez
+FALSCH: viens | vient | venons
+
+FRAGE: Ergänze: Ils ___ (venir) ce soir.
+ANTWORT: viennent
+FALSCH: viens | vient | venons
+
+FRAGE: Ergänze: Je ___ (sortir) du jardin.
+ANTWORT: sors
+FALSCH: sort | sortons | sortez
+
+FRAGE: Ergänze: Tu ___ (sortir) ce soir.
+ANTWORT: sors
+FALSCH: sort | sortons | sortez
+
+FRAGE: Ergänze: Il ___ (sortir) du collège.
+ANTWORT: sort
+FALSCH: sors | sortons | sortez
+
+FRAGE: Ergänze: Nous ___ (sortir) du jardin.
+ANTWORT: sortons
+FALSCH: sors | sort | sortez
+
+FRAGE: Ergänze: Vous ___ (sortir) ensemble.
+ANTWORT: sortez
+
+FRAGE: Ergänze: Ils ___ (sortir) du collège.
+ANTWORT: sortent
+
+FRAGE: Ergänze: Je ___ (aller) à l’école.
+ANTWORT: vais
+
+FRAGE: Ergänze: Tu ___ (aller) au parc.
+ANTWORT: vas
+
+FRAGE: Ergänze: Il ___ (aller) à la piscine.
+ANTWORT: va
+
+FRAGE: Bilde den Satz: „Wir gehen in den Park.“
+SATZ: Nous allons dans le parc.
+EXTRA: allez | vont
+
+FRAGE: Bilde den Satz: „Sie kommen aus Frankreich.“
+SATZ: Ils viennent de France.
+EXTRA: venons | vont
+
+FRAGE: Bilde den Satz: „Ich gehe mit meiner Schwester aus.“
+SATZ: Je sors avec ma sœur.
+EXTRA: sort | vais
+
+FRAGE: Bilde den Satz: „Du kommst heute mit uns.“
+SATZ: Tu viens avec nous aujourd’hui.
+EXTRA: vient | vas
+
+FRAGE: Bilde den Satz: „Wir gehen um acht Uhr aus.“
+SATZ: Nous sortons à huit heures.
+EXTRA: sortez | allons
+
+=== TRAINER 5 ===
+NAME: Zoé
+THEMA: dire, mettre und prendre im Präsens
+HALLO: Salut ! Le vent souffle fort !
+SIEG: Bravo, tu voles haut !
+NIEDERLAGE: Courage ! Entraîne-toi et reviens !
+REVANCHE: Tu reviens ? On recommence !
+
+FRAGE: Ergänze: Je ___ (dire) bonjour.
+ANTWORT: dis
+FALSCH: dit | disons | dites
+
+FRAGE: Ergänze: Tu ___ (dire) la vérité.
+ANTWORT: dis
+FALSCH: dit | disons | dites
+
+FRAGE: Ergänze: Il ___ (dire) bonsoir.
+ANTWORT: dit
+FALSCH: dis | disons | dites
+
+FRAGE: Ergänze: Nous ___ (dire) bonjour.
+ANTWORT: disons
+FALSCH: dis | dit | dites
+
+FRAGE: Ergänze: Vous ___ (dire) la vérité.
+ANTWORT: dites
+FALSCH: dis | dit | disons
+
+FRAGE: Ergänze: Ils ___ (dire) bonsoir.
+ANTWORT: disent
+FALSCH: dis | dit | disons
+
+FRAGE: Ergänze: Je ___ (mettre) un manteau.
+ANTWORT: mets
+FALSCH: met | mettons | mettez
+
+FRAGE: Ergänze: Tu ___ (mettre) la table.
+ANTWORT: mets
+FALSCH: met | mettons | mettez
+
+FRAGE: Ergänze: Il ___ (mettre) des chaussures.
+ANTWORT: met
+FALSCH: mets | mettons | mettez
+
+FRAGE: Ergänze: Nous ___ (mettre) un manteau.
+ANTWORT: mettons
+FALSCH: mets | met | mettez
+
+FRAGE: Ergänze: Vous ___ (mettre) une veste.
+ANTWORT: mettez
+
+FRAGE: Ergänze: Ils ___ (mettre) des chaussures.
+ANTWORT: mettent
+
+FRAGE: Ergänze: Je ___ (prendre) un sac.
+ANTWORT: prends
+
+FRAGE: Ergänze: Tu ___ (prendre) un livre.
+ANTWORT: prends
+
+FRAGE: Ergänze: Il ___ (prendre) le bus.
+ANTWORT: prend
+
+FRAGE: Bilde den Satz: „Ich nehme meinen roten Rucksack.“
+SATZ: Je prends mon sac rouge.
+EXTRA: prend | mets
+
+FRAGE: Bilde den Satz: „Wir sagen immer die Wahrheit.“
+SATZ: Nous disons toujours la vérité.
+EXTRA: dites | disent
+
+FRAGE: Bilde den Satz: „Sie zieht ihren Mantel an.“
+SATZ: Elle met son manteau bleu.
+EXTRA: mets | mettent
+
+FRAGE: Bilde den Satz: „Ihr nehmt den Zug.“
+SATZ: Vous prenez le train.
+EXTRA: prenons | prend
+
+FRAGE: Bilde den Satz: „Sie sagen heute guten Tag.“
+SATZ: Ils disent bonjour aujourd’hui.
+EXTRA: disons | dit
+
+=== TRAINER 6 ===
+NAME: Émile
+THEMA: faire, écrire, demander und fermer im Präsens
+HALLO: Bonjour ! Voici mon invention !
+SIEG: Magnifique travail !
+NIEDERLAGE: Courage ! Entraîne-toi et reviens !
+REVANCHE: Tu reviens ? On recommence !
+
+FRAGE: Ergänze: Je ___ (faire) un dessin.
+ANTWORT: fais
+FALSCH: fait | faisons | faites
+
+FRAGE: Ergänze: Il ___ (faire) du vélo.
+ANTWORT: fait
+FALSCH: fais | faisons | faites
+
+FRAGE: Ergänze: Vous ___ (faire) un dessin.
+ANTWORT: faites
+FALSCH: fais | fait | faisons
+
+FRAGE: Ergänze: J’ ___ (écrire) un texte.
+ANTWORT: écris
+FALSCH: écrit | écrivons | écrivez
+
+FRAGE: Ergänze: Il ___ (écrire) une lettre.
+ANTWORT: écrit
+FALSCH: écris | écrivons | écrivez
+
+FRAGE: Ergänze: Vous ___ (écrire) un texte.
+ANTWORT: écrivez
+FALSCH: écris | écrit | écrivons
+
+FRAGE: Ergänze: Je ___ (demander) de l’aide.
+ANTWORT: demande
+FALSCH: demandes | demandons | demandez
+
+FRAGE: Ergänze: Il ___ (demander) un stylo.
+ANTWORT: demande
+FALSCH: demandes | demandons | demandez
+
+FRAGE: Ergänze: Vous ___ (demander) de l’aide.
+ANTWORT: demandez
+FALSCH: demande | demandes | demandons
+
+FRAGE: Ergänze: Je ___ (fermer) la boîte.
+ANTWORT: ferme
+FALSCH: fermes | fermons | fermez
+
+FRAGE: Ergänze: Tu ___ (faire) du vélo.
+ANTWORT: fais
+
+FRAGE: Ergänze: Nous ___ (faire) une promenade.
+ANTWORT: faisons
+
+FRAGE: Ergänze: Ils ___ (faire) mes devoirs.
+ANTWORT: font
+
+FRAGE: Ergänze: Tu ___ (écrire) une lettre.
+ANTWORT: écris
+
+FRAGE: Ergänze: Nous ___ (écrire) un message.
+ANTWORT: écrivons
+
+FRAGE: Bilde den Satz: „Wir machen unsere Hausaufgaben.“
+SATZ: Nous faisons nos devoirs.
+EXTRA: faites | font
+
+FRAGE: Bilde den Satz: „Ich schreibe einen kleinen Brief.“
+SATZ: J’écris une petite lettre.
+EXTRA: écrit | écrivons
+
+FRAGE: Bilde den Satz: „Du schließt die große Tür.“
+SATZ: Tu fermes la grande porte.
+EXTRA: ferme | fermez
+
+FRAGE: Bilde den Satz: „Sie fragen nach dem Weg.“
+SATZ: Ils demandent le chemin.
+EXTRA: demandons | demandez
+
+FRAGE: Bilde den Satz: „Ihr schreibt einen langen Text.“
+SATZ: Vous écrivez un long texte.
+EXTRA: écrivons | écrivent
+
+=== TRAINER 7 ===
+NAME: Nina
+THEMA: dormir, boire und connaître im Präsens
+HALLO: Salut ! Le lac est froid !
+SIEG: Bravo, tu connais les réponses !
+NIEDERLAGE: Courage ! Entraîne-toi et reviens !
+REVANCHE: Tu reviens ? On recommence !
+
+FRAGE: Ergänze: Je ___ (dormir) ici.
+ANTWORT: dors
+FALSCH: dort | dormons | dormez
+
+FRAGE: Ergänze: Tu ___ (dormir) longtemps.
+ANTWORT: dors
+FALSCH: dort | dormons | dormez
+
+FRAGE: Ergänze: Il ___ (dormir) à la maison.
+ANTWORT: dort
+FALSCH: dors | dormons | dormez
+
+FRAGE: Ergänze: Nous ___ (dormir) ici.
+ANTWORT: dormons
+FALSCH: dors | dort | dormez
+
+FRAGE: Ergänze: Vous ___ (dormir) longtemps.
+ANTWORT: dormez
+FALSCH: dors | dort | dormons
+
+FRAGE: Ergänze: Ils ___ (dormir) à la maison.
+ANTWORT: dorment
+FALSCH: dors | dort | dormons
+
+FRAGE: Ergänze: Je ___ (boire) de l’eau.
+ANTWORT: bois
+FALSCH: boit | buvons | buvez
+
+FRAGE: Ergänze: Tu ___ (boire) du jus.
+ANTWORT: bois
+FALSCH: boit | buvons | buvez
+
+FRAGE: Ergänze: Il ___ (boire) un chocolat chaud.
+ANTWORT: boit
+FALSCH: bois | buvons | buvez
+
+FRAGE: Ergänze: Nous ___ (boire) de l’eau.
+ANTWORT: buvons
+FALSCH: bois | boit | buvez
+
+FRAGE: Ergänze: Vous ___ (boire) du thé.
+ANTWORT: buvez
+
+FRAGE: Ergänze: Ils ___ (boire) un chocolat chaud.
+ANTWORT: boivent
+
+FRAGE: Ergänze: Je ___ (connaître) cette rue.
+ANTWORT: connais
+
+FRAGE: Ergänze: Tu ___ (connaître) cette ville.
+ANTWORT: connais
+
+FRAGE: Ergänze: Il ___ (connaître) ce garçon.
+ANTWORT: connaît
+
+FRAGE: Bilde den Satz: „Wir trinken kaltes Wasser.“
+SATZ: Nous buvons de l’eau froide.
+EXTRA: buvez | boivent
+
+FRAGE: Bilde den Satz: „Sie schlafen in einem kleinen Haus.“
+SATZ: Ils dorment dans une petite maison.
+EXTRA: dormons | dort
+
+FRAGE: Bilde den Satz: „Ich kenne dieses Mädchen gut.“
+SATZ: Je connais bien cette fille.
+EXTRA: connaît | connaissons
+
+FRAGE: Bilde den Satz: „Ihr trinkt heißen Tee.“
+SATZ: Vous buvez du thé chaud.
+EXTRA: buvons | bois
+
+FRAGE: Bilde den Satz: „Sie kennt meinen großen Bruder.“
+SATZ: Elle connaît mon grand frère.
+EXTRA: connais | connaissent
+
+=== TRAINER 8 ===
+NAME: Céleste
+THEMA: Passé composé mit avoir und être
+HALLO: Bonsoir ! Observe les étoiles !
+SIEG: Les étoiles brillent pour toi !
+NIEDERLAGE: Courage ! Entraîne-toi et reviens !
+REVANCHE: Tu reviens ? On recommence !
+
+FRAGE: Ergänze im passé composé: Je ___ (avoir) hier.
+ANTWORT: ai eu
+FALSCH: suis eu | avoirs | avoir
+
+FRAGE: Ergänze im passé composé: Tu ___ (être) hier.
+ANTWORT: as été
+FALSCH: êtres | être | ont être
+
+FRAGE: Ergänze im passé composé: Il ___ (faire) hier.
+ANTWORT: a fait
+FALSCH: faires | faire | ont faire
+
+FRAGE: Ergänze im passé composé: Nous ___ (prendre) hier.
+ANTWORT: avons pris
+FALSCH: prendres | prendre | ont prendre
+
+FRAGE: Ergänze im passé composé: Vous ___ (voir) hier.
+ANTWORT: avez vu
+FALSCH: voirs | voir | ont voir
+
+FRAGE: Ergänze im passé composé: Ils ___ (dire) hier.
+ANTWORT: ont dit
+FALSCH: dires | dire | ont dire
+
+FRAGE: Ergänze im passé composé: Il ___ (écrire) hier.
+ANTWORT: a écrit
+FALSCH: écrires | écrire | ont écrire
+
+FRAGE: Ergänze im passé composé: Il ___ (boire) hier.
+ANTWORT: a bu
+FALSCH: boires | boire | ont boire
+
+FRAGE: Ergänze im passé composé: Elle ___ (aller) hier.
+ANTWORT: est allée
+FALSCH: a allée | allers | aller
+
+FRAGE: Ergänze im passé composé: Nous ___ (venir) hier.
+ANTWORT: sommes venus
+FALSCH: avons venus | venirs | venir
+
+FRAGE: Ergänze im passé composé: Je ___ (vouloir) hier.
+ANTWORT: ai voulu
+
+FRAGE: Ergänze im passé composé: Tu ___ (pouvoir) hier.
+ANTWORT: as pu
+
+FRAGE: Ergänze im passé composé: Il ___ (devoir) hier.
+ANTWORT: a dû
+
+FRAGE: Ergänze im passé composé: Nous ___ (mettre) hier.
+ANTWORT: avons mis
+
+FRAGE: Ergänze im passé composé: Elle ___ (sortir) hier.
+ANTWORT: est sortie
+
+FRAGE: Bilde den Satz: „Ich habe einen Kuchen gemacht.“
+SATZ: J’ai fait un gâteau.
+EXTRA: fais | faire
+
+FRAGE: Bilde den Satz: „Wir haben einen Film gesehen.“
+SATZ: Nous avons vu un film.
+EXTRA: sommes | voir
+
+FRAGE: Bilde den Satz: „Sie ist nach Paris gefahren.“
+SATZ: Elle est allée à Paris.
+EXTRA: a | allé
+
+FRAGE: Bilde den Satz: „Er ist gestern Abend gekommen.“
+SATZ: Il est venu hier soir.
+EXTRA: a | venir
+
+FRAGE: Bilde den Satz: „Sie haben Wasser getrunken.“
+SATZ: Ils ont bu de l’eau.
+EXTRA: sont | boire
+
+=== ENDGEGNER ===
+HALLO: Bonsoir... Je suis Morrow.
+HALLO: Je garde les souvenirs oubliés.
+SIEG: Merci... Mes souvenirs brillent encore.
+NIEDERLAGE: Le brouillard est épais... Reviens bientôt.
+
+=== ZETTEL ===
+FRAGE: Ergänze auf dem geheimen Zettel: Je ___ (être) dans le jardin.
+ANTWORT: suis
+FALSCH: es | est | sommes
+
+FRAGE: Ergänze auf dem geheimen Zettel: Tu ___ (avoir) deux livres.
+ANTWORT: as
+FALSCH: ai | a | avons
+
+FRAGE: Ergänze auf dem geheimen Zettel: Il ___ (être) près du lac.
+ANTWORT: est
+FALSCH: suis | es | sommes
+
+FRAGE: Ergänze auf dem geheimen Zettel: Tu ___ (devoir) rentrer.
+ANTWORT: dois
+FALSCH: doit | devons | devez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Il ___ (vouloir) voyager.
+ANTWORT: veut
+FALSCH: veux | voulons | voulez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Nous ___ (pouvoir) sortir.
+ANTWORT: pouvons
+FALSCH: peux | peut | pouvez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Il ___ (savoir) chanter.
+ANTWORT: sait
+FALSCH: sais | savons | savez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Nous ___ (voir) des poissons.
+ANTWORT: voyons
+FALSCH: vois | voit | voyez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Vous ___ (savoir) nager.
+ANTWORT: savez
+FALSCH: sais | sait | savons
+
+FRAGE: Ergänze auf dem geheimen Zettel: Nous ___ (venir) ensemble.
+ANTWORT: venons
+FALSCH: viens | vient | venez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Vous ___ (sortir) du jardin.
+ANTWORT: sortez
+FALSCH: sors | sort | sortons
+
+FRAGE: Ergänze auf dem geheimen Zettel: Ils ___ (aller) à la piscine.
+ANTWORT: vont
+FALSCH: vais | vas | va
+
+FRAGE: Ergänze auf dem geheimen Zettel: Vous ___ (dire) bonjour.
+ANTWORT: dites
+FALSCH: dis | dit | disons
+
+FRAGE: Ergänze auf dem geheimen Zettel: Ils ___ (mettre) un chapeau.
+ANTWORT: mettent
+FALSCH: mets | met | mettons
+
+FRAGE: Ergänze auf dem geheimen Zettel: Je ___ (prendre) un sandwich.
+ANTWORT: prends
+FALSCH: prend | prenons | prenez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Ils ___ (faire) du sport.
+ANTWORT: font
+FALSCH: fais | fait | faisons
+
+FRAGE: Ergänze auf dem geheimen Zettel: J’ ___ (écrire) un poème.
+ANTWORT: écris
+FALSCH: écrit | écrivons | écrivez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Tu ___ (demander) un stylo.
+ANTWORT: demandes
+FALSCH: demande | demandons | demandez
+
+FRAGE: Ergänze auf dem geheimen Zettel: Je ___ (dormir) longtemps.
+ANTWORT: dors
+FALSCH: dort | dormons | dormez
+
+FRAGE: Ergänze das passé composé: Elle ___ (aller) à la plage.
+ANTWORT: est allée
+FALSCH: a allé | est allé | a allée

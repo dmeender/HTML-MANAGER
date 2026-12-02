@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code zeilenweise kommentieren</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1b2840;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}header{background:#182d52;color:white;padding:1.2rem 1.5rem}header h1{margin:0 0 .25rem;font-size:1.7rem}header p{margin:0;color:#dbe5f6;line-height:1.4}.toolbar{display:flex;gap:.7rem;align-items:end;flex-wrap:wrap;padding:1rem 1.5rem;background:white;border-bottom:1px solid #d6deeb}.toolbar label{font-weight:650;font-size:.9rem}.toolbar input[type=text]{display:block;margin-top:.25rem;padding:.55rem;width:min(22rem,90vw);border:1px solid #aebdd2;border-radius:.45rem;font:inherit}.toolbar input[type=file]{display:block;margin-top:.25rem;max-width:16rem}button{font:inherit;font-weight:650;border:0;border-radius:.5rem;padding:.65rem .9rem;background:#dfe8f7;color:#17315c;cursor:pointer}button.primary{background:#235bb8;color:white}button:hover,button:focus-visible{outline:2px solid #4d83d6}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;padding:1rem;min-height:calc(100vh - 190px)}.panel{background:white;border:1px solid #d8e1ee;border-radius:.8rem;min-width:0;overflow:hidden;display:flex;flex-direction:column}.panel-head{padding:.8rem 1rem;border-bottom:1px solid #e0e6f0}.panel-head h2{margin:0;font-size:1.2rem}.panel-head p{margin:.25rem 0 0;color:#536278;font-size:.9rem}.editor-wrap{padding:1rem;flex:1;display:flex}#code{width:100%;min-height:65vh;resize:vertical;border:1px solid #9aacc8;border-radius:.5rem;padding:.8rem;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto;background:#111b2c;color:#f0f5ff}#comments{overflow:auto;max-height:calc(100vh - 245px);padding:.5rem 1rem 1rem}.row{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.5rem;padding:.6rem 0;border-bottom:1px solid #e6ebf2}.line-no{text-align:right;color:#557098;font:700 .88rem/1.5 ui-monospace,monospace;padding-top:.15rem}.line-code{font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4fa;padding:.4rem .55rem;border-radius:.35rem;min-height:1.7rem}.row textarea{font:inherit;line-height:1.35;width:100%;min-height:3.3rem;resize:vertical;border:1px solid #b6c4d8;border-radius:.4rem;padding:.45rem;margin-top:.4rem}.status{padding:0 1.5rem 1rem;color:#35527a;min-height:1.5rem}.empty{color:#607088;padding:1.5rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:800px){.layout{grid-template-columns:1fr}#comments{max-height:none}#code{min-height:35vh}}@media print{header{background:white;color:black}header p{color:black}.toolbar,.status{display:none}.layout{display:block}.panel{break-inside:avoid;margin-bottom:1rem}#code{color:black;background:white;min-height:0;border:0}.row textarea{border:0}}
+
+.highlight-box{position:relative;min-width:0}.highlight-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;white-space:pre;tab-size:4}.highlight-layer mark{color:inherit;border-radius:2px}.mark-yellow{background:#ffe27a}.mark-green{background:#91e7b5}.mark-pink{background:#f8a9d1}.code-box{width:100%;display:flex}.code-layer{border:1px solid transparent;border-radius:.5rem;padding:.8rem;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#f0f5ff}.code-layer .mark-yellow,.code-layer .mark-green,.code-layer .mark-pink{color:#142038}#code{position:relative;background:transparent;color:transparent;caret-color:white;z-index:1}#code::placeholder{color:#9eabc1}#code::selection,.comment-box textarea::selection{background:#78a7f780}.code-box{background:#111b2c;border-radius:.5rem}.comment-box{margin-top:.4rem}.comment-layer{padding:.45rem;border:1px solid transparent;border-radius:.4rem;font:inherit;line-height:1.35;color:#1b2840;white-space:pre-wrap;overflow-wrap:break-word}.comment-box textarea{position:relative;margin:0;background:transparent;color:transparent;caret-color:#1b2840;z-index:1}.comment-box textarea::placeholder{color:#75839a}.marker-group{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}.marker-group span{font-weight:650;font-size:.9rem}.marker-group button{min-width:2.5rem;padding:.55rem .65rem}.marker-yellow{background:#ffe27a}.marker-green{background:#91e7b5}.marker-pink{background:#f8a9d1}
+.comment-toggle{font-size:.8rem;padding:.3rem .55rem;margin-top:.35rem;background:#e8eef8;color:#284e82}.comment-box[hidden]{display:none}
+.code-box{display:flex;align-items:stretch;overflow:hidden}.code-input-wrap{flex:1;min-width:0;display:flex}.code-gutter{width:3.3rem;flex:none;overflow:hidden;padding:.85rem .5rem .8rem 0;text-align:right;border-right:1px solid #42536e;background:#1a2a43;color:#b8c8e0;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;user-select:none}.code-gutter div{height:21px}.code-input-wrap #code{border-radius:0 .5rem .5rem 0;border-left:0}.code-input-wrap .code-layer{border-radius:0 .5rem .5rem 0}
+.blank-filter{display:inline-flex;align-items:center;gap:.3rem;margin-top:.5rem;font-size:.9rem;font-weight:650}.blank-filter input{width:1rem;height:1rem}.syntax-keyword{color:#c792ea}.syntax-string{color:#c3e88d}.syntax-number{color:#f7b976}.syntax-comment{color:#8aa2bd}.syntax-builtin{color:#82cfff}
+
+#connector{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:20;overflow:visible}#connector-path{display:none}.gutter-number{display:block;width:100%;height:21px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;text-align:right;font:inherit;line-height:21px}.gutter-number:hover,.gutter-number.selected{background:#2b5b95;color:white}.line-no{border:0;background:transparent;cursor:pointer;height:max-content}.line-no:hover,.row.selected .line-no{background:#c9def8;color:#184d8e;border-radius:.3rem}.row.selected{background:#eef6ff;outline:2px solid #6aa2e8;outline-offset:-2px}.line-visibility{font-size:.77rem;padding:.25rem .45rem;margin-top:.35rem;background:#edf2f8;color:#405c7f}.row.will-hide{opacity:.55}.row.will-hide .line-visibility{opacity:1}.present-code{width:100%;overflow:auto;background:#111b2c;color:#f0f5ff;border-radius:.5rem;padding:.7rem;max-height:70vh;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.present-row{display:grid;grid-template-columns:3rem minmax(0,1fr);white-space:pre;min-height:21px;border-radius:.25rem}.present-row button{font:inherit;text-align:right;padding:0 .55rem 0 0;border-radius:0;background:#1a2a43;color:#b8c8e0}.present-row .present-line{padding:0 .5rem;overflow:hidden}.present-row.selected,.present-row:hover{background:#2b486e}.present-row.selected button{background:#2874c9;color:white}body.presenting .line-visibility,body.presenting .comment-toggle{display:none}body.presenting .comment-box textarea{cursor:default}
+.code-box[hidden],#present-code[hidden]{display:none}
+[hidden]{display:none!important}.more-menu{position:relative}.more-menu summary{list-style:none;background:#dfe8f7;color:#17315c;border-radius:.5rem;padding:.45rem .8rem;font-size:1.4rem;line-height:1;cursor:pointer}.more-menu summary::-webkit-details-marker{display:none}.more-list{position:absolute;right:0;top:calc(100% + .35rem);min-width:12rem;padding:.35rem;background:white;border:1px solid #cbd7e8;border-radius:.6rem;box-shadow:0 10px 24px #172a4a30;z-index:30;display:grid;gap:.25rem}.more-list button{text-align:left;background:white}.more-list button:hover{background:#edf3fb}
+/* Kompakte Eingabe- und Aktionsleiste */
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:20px;row-gap:0;padding-top:12px;padding-bottom:12px;min-height:0}
+.identity-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px;min-width:0}
+.identity-fields label{min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.identity-fields input[type=text]{width:100%;margin-top:4px;min-width:0}
+.toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap;position:relative;min-width:0}
+.toolbar-actions .primary,.toolbar-actions #show-all-present{min-height:40px}
+.toolbar-actions .marker-group{position:absolute;top:calc(100% + 9px);right:0;z-index:40;box-shadow:0 12px 30px #11182720;white-space:normal}
+.more-list{min-width:250px;padding:10px;gap:6px;max-width:min(90vw,300px)}
+.more-list label{display:block;padding:6px 8px;white-space:normal}
+.more-list input[type=file]{display:block;width:100%;max-width:100%;margin-top:6px}
+.more-list button{width:100%;min-height:36px}
+@media(max-width:900px){.toolbar{grid-template-columns:1fr;gap:10px}.identity-fields{max-width:none}.toolbar-actions{justify-content:flex-end}}
+@media(max-width:540px){.identity-fields{grid-template-columns:1fr;gap:8px}.toolbar{padding-top:10px;padding-bottom:10px}.toolbar-actions{justify-content:space-between}.toolbar-actions .primary{flex:1;justify-content:center}.more-list{right:0}}
+
+/* Lange Dateien bleiben in zwei getrennt scrollbaren Bereichen */
+.layout{height:var(--workspace-height,640px);min-height:0;padding-top:12px;padding-bottom:12px;align-items:stretch}
+.panel{height:100%;min-height:0;overflow:hidden}
+.panel-head{flex:none;padding-top:14px;padding-bottom:14px}
+.panel-head p{margin-top:5px}
+.editor-wrap{min-height:0;overflow:hidden}
+.code-box,.code-input-wrap{height:100%;min-height:0}
+#code{height:100%;min-height:0;resize:none}
+.present-code{height:100%;max-height:none}
+#comments{flex:1;min-height:0;max-height:none;overflow:auto}
+.filter-controls{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.filter-controls .blank-filter{margin-top:0;font-weight:550}
+@media(max-width:800px){.layout{height:auto;min-height:0}.panel{height:auto}.editor-wrap{height:55vh;min-height:300px}#code{height:100%;min-height:0}#comments{height:55vh;min-height:300px;flex:none;max-height:none}}
+@media print{.layout{height:auto}.panel{height:auto}.editor-wrap{height:auto;overflow:visible}#comments{height:auto;overflow:visible}.present-code{height:auto}}
+
+/* Dauerhaft sichtbare Marker und bildschirmfüllende Arbeitsfläche */
+#marker-tools{position:fixed;top:auto;right:24px;bottom:18px;z-index:60;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:8px 10px;background:rgba(255,255,255,.94);border:1px solid #99F6E4;border-radius:14px;box-shadow:0 12px 32px #0F766E2b;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#marker-tools span{font-size:12px;font-weight:700;color:#0F766E;white-space:nowrap;margin-right:3px}
+#marker-tools button{min-width:auto;padding:7px 9px;border:1px solid #D1D5DB;border-radius:8px}
+#marker-tools.ready{box-shadow:0 12px 32px #0F766E3b,0 0 0 3px #14B8A622}
+#comments{padding-bottom:84px}
+@media(max-width:540px){#marker-tools{right:12px;bottom:12px;gap:4px;padding:7px;flex-wrap:wrap;justify-content:center}#marker-tools span{width:100%;text-align:center;margin:0}#marker-tools button{font-size:12px;padding:6px 7px}}
+@media print{#marker-tools{display:none!important}}
+.mark-blue{background:#BFDBFE}.mark-orange{background:#FED7AA}.marker-blue{background:#DBEAFE}.marker-orange{background:#FFEDD5}.code-layer .mark-blue,.code-layer .mark-orange{color:#111827}
+
+/* Rückkehr zum ursprünglichen dunkelblauen Erscheinungsbild */
+body{background:#f2f5fa;color:#1b2840;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#182d52;color:white;padding:1.2rem max(1rem,calc((100vw - 1200px)/2))}
+header h1{font-size:1.7rem;color:white;margin:0 0 .25rem}
+header p{color:#dbe5f6;margin:0;line-height:1.4}
+header .download-meta{margin-top:.7rem;color:#dbe5f6}
+.toolbar,.mode-tabs,.layout,.status{max-width:1280px;margin-left:auto;margin-right:auto}
+.toolbar{background:white;border-bottom:1px solid #d6deeb}
+.toolbar input[type=text]{border:1px solid #aebdd2;border-radius:.45rem;background:white;color:#1b2840}
+button{background:#dfe8f7;color:#17315c;border:0;border-radius:.5rem}
+button:hover{background:#d2e0f6;color:#17315c}
+button.primary{display:inline-flex;align-items:center;gap:.45rem;background:#235bb8;color:white}
+button.primary:hover{background:#174994;color:white}
+button.primary svg{width:18px;height:18px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #4777d2;outline-offset:2px}
+.mode-tabs{display:flex;gap:1.3rem;padding:0 12px;border-bottom:1px solid #d6deeb;background:white}
+.mode-tabs button{position:relative;background:transparent;border:0;border-radius:0;color:#596b85;padding:.7rem .25rem;font-weight:700}
+.mode-tabs button.active{color:#2357a0}
+.mode-tabs button.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#4777d2;border-radius:3px}
+.panel{background:white;border:1px solid #d8e1ee;border-radius:.8rem;box-shadow:0 3px 14px #192c4b0d}
+.panel-head{background:#fff}
+.code-box,.present-code{background:#111b2c;color:#f0f5ff;border:1px solid #334665}
+.code-gutter{background:#1a2a43;color:#b8c8e0;border-right:1px solid #42536e}
+.code-layer{color:#f0f5ff}
+#code{caret-color:white}
+.syntax-keyword{color:#c792ea}.syntax-string{color:#c3e88d}.syntax-number{color:#f7b976}.syntax-comment{color:#8aa2bd}.syntax-builtin{color:#82cfff}
+.gutter-number:hover,.gutter-number.selected{background:#2b5b95;color:white}
+.present-row button{background:#1a2a43;color:#b8c8e0}.present-row.selected,.present-row:hover{background:#2b486e}.present-row.selected button{background:#2874c9;color:white}
+.row.selected{background:#eef6ff;outline:2px solid #6aa2e8;box-shadow:none}
+.line-no:hover,.row.selected .line-no{background:#c9def8;color:#184d8e}
+.comment-toggle,.line-visibility{background:#e8eef8;color:#284e82}
+.more-menu summary{background:#dfe8f7;color:#17315c;border:0;border-radius:.5rem;display:grid;place-items:center;min-height:40px;padding:5px 12px}
+.more-list{background:white;border-color:#cbd7e8;box-shadow:0 10px 24px #172a4a30}
+.more-list button{background:white;text-align:left}.more-list button:hover{background:#edf3fb}
+.filter-controls{display:flex;flex-wrap:wrap;gap:4px 16px}.filter-controls .blank-filter{margin-top:0}
+#marker-tools{background:#f8fbff;border-color:#b9ccea;box-shadow:0 12px 32px #192c4b29}
+#marker-tools span{color:#17315c}#marker-tools.ready{box-shadow:0 12px 32px #192c4b40,0 0 0 3px #4777d233}
+#connector-lines path{stroke:#F59E0B;stroke-width:4;stroke-linecap:round;fill:none;filter:drop-shadow(0 1px 2px #92400e88)}
+#connector-lines circle{fill:#F59E0B;stroke:#92400E;stroke-width:1}
+.row.pinned,.row.selected{background:#FFF7E6;outline:2px solid #F59E0B}
+.present-row.pinned,.present-row.selected{background:#5b3b16}
+.present-row.pinned button,.present-row.selected button{background:#F59E0B;color:#231600}
+.gutter-number.selected{background:#F59E0B;color:#231600}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+@media print{.mode-tabs,#marker-tools{display:none!important}.layout{height:auto}.panel{box-shadow:none}}
+#clear-connections{font-size:.8rem;padding:.3rem .55rem;background:#fff3dd;color:#7a4200;border:1px solid #f4c66d;border-radius:.5rem}#clear-connections:disabled{opacity:.55;cursor:default}
+
+/* Vollbild für die beiden Präsentationsspalten */
+.layout:fullscreen,.layout.presentation-expanded{width:100%;max-width:none;height:100dvh!important;min-height:0;margin:0;padding:16px;gap:16px;background:#f2f5fa;overflow:hidden}
+.layout:fullscreen .panel,.layout.presentation-expanded .panel{height:100%;min-height:0}
+.layout.presentation-expanded{position:fixed;inset:0;z-index:100}
+body.presentation-fallback{overflow:hidden}
+#presentation-controls{position:fixed;right:24px;bottom:18px;z-index:80;display:flex;gap:8px;padding:7px;background:#182d52e8;border:1px solid #6f8db6;border-radius:10px;box-shadow:0 10px 24px #111b2c55;backdrop-filter:blur(8px)}
+#presentation-controls button{background:#e8eef8;color:#17315c;white-space:nowrap}
+#presentation-controls button:hover{background:#d2e0f6}
+.layout:fullscreen #connector,.layout.presentation-expanded #connector{z-index:70}
+@media(max-width:800px){.layout:fullscreen,.layout.presentation-expanded{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);padding:8px;gap:8px}.layout:fullscreen .panel,.layout.presentation-expanded .panel{height:100%}.layout:fullscreen .editor-wrap,.layout.presentation-expanded .editor-wrap{height:auto;min-height:0}.layout:fullscreen #comments,.layout.presentation-expanded #comments{height:auto;min-height:0;flex:1}}
+@media print{#presentation-controls{display:none!important}.layout.presentation-expanded{position:static;height:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Code zeilenweise kommentieren</h1><p>Links Code eingeben oder einfügen, rechts jede Zeile kommentieren. Text auswählen und unten rechts mit einem Textmarker einfärben. Für Vorträge in die Präsentationsansicht wechseln. Alles funktioniert ohne Internet.</p><p id="download-meta" class="download-meta" hidden></p></header>
+<div class="toolbar">
+<div class="identity-fields">
+<label for="student">Schülername<input id="student" type="text" autocomplete="name" placeholder="Vor- und Nachname"></label>
+<label for="title">Programmsegment<input id="title" type="text" placeholder="z. B. Mein Lernspiel"></label>
+</div>
+<div class="toolbar-actions">
+
+<button id="show-all-present" type="button" hidden>Alle Zeilen zeigen</button>
+<button class="primary" id="download" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>HTML herunterladen</button>
+<details id="more-menu" class="more-menu"><summary aria-label="Weitere Aktionen" title="Weitere Aktionen">⋯</summary><div class="more-list"><label for="import">Codedatei einlesen<input id="import" type="file" accept=".py,.js,.ts,.java,.html,.css,.txt,.cpp,.c,.cs,.json,.sql,text/plain"></label><button id="show-all-menu" type="button">Alle Zeilen zeigen</button><button id="clear" type="button">Neues Dokument</button></div></details>
+</div>
+</div>
+<nav class="mode-tabs" role="tablist" aria-label="Ansicht"><button id="edit-tab" type="button" role="tab" aria-selected="true">Bearbeiten</button><button id="present-tab" type="button" role="tab" aria-selected="false">Präsentieren</button></nav>
+<main class="layout">
+<section class="panel"><div class="panel-head"><h2>Code</h2><p>Zeilennummer anklicken, um den Kommentar zu finden. Tab fügt vier Leerzeichen ein.</p></div><div class="editor-wrap"><label class="sr-only" for="code">Code eingeben</label><div class="code-box"><div id="code-gutter" class="code-gutter" aria-label="Codezeilennummern"></div><div class="highlight-box code-input-wrap"><div id="code-layer" class="highlight-layer code-layer" aria-hidden="true"></div><textarea id="code" spellcheck="false" placeholder="Code hier eingeben oder einfügen …"></textarea></div></div><div id="present-code" class="present-code" hidden aria-label="Code in der Präsentationsansicht"></div></div></section>
+<section class="panel"><div class="panel-head"><h2>Kommentare zu den Codezeilen</h2><div class="filter-controls"><button id="clear-connections" type="button" hidden>Verbindungen ausblenden</button><label class="blank-filter"><input id="only-comments" type="checkbox"> Nur kommentierte Zeilen</label><label class="blank-filter"><input id="hide-blank" type="checkbox"> Leere Codezeilen ausblenden</label></div><p>Zeilennummer anklicken, um Code und Kommentar zu verbinden; ein weiterer Klick löst die Verbindung. In der Präsentation bleiben mehrere orange Verbindungen gleichzeitig sichtbar. Zeilen kannst du dort einzeln ausblenden.</p></div><div id="comments" aria-live="polite"></div></section>
+<div id="presentation-controls" hidden><button id="show-all-fullscreen" type="button">Alle Zeilen</button><button id="exit-presentation" type="button">Beenden (Esc)</button></div>
+<svg id="connector" aria-hidden="true"><g id="connector-lines"></g></svg>
+</main>
+<div class="marker-group" id="marker-tools" hidden><span id="marker-label">Textmarker · Text auswählen</span><button type="button" class="marker-yellow" data-marker="yellow" aria-label="Gelb markieren" title="Gelb markieren">Gelb</button><button type="button" class="marker-green" data-marker="green" aria-label="Grün markieren" title="Grün markieren">Grün</button><button type="button" class="marker-pink" data-marker="pink" aria-label="Rosa markieren" title="Rosa markieren">Rosa</button><button type="button" class="marker-blue" data-marker="blue" aria-label="Blau markieren" title="Blau markieren">Blau</button><button type="button" class="marker-orange" data-marker="orange" aria-label="Orange markieren" title="Orange markieren">Orange</button><button type="button" data-marker="" title="Markierung entfernen">Entfernen</button></div>
+<div id="status" class="status" role="status">Eingaben werden lokal im Browser zwischengespeichert. Für eine weiterverwendbare Datei bitte herunterladen.</div>
+<textarea id="embedded-state" hidden aria-hidden="true"></textarea>
+<script>
+(()=>{'use strict';
+const key='codekommentierung-offline-v2';
+const codeEl=document.getElementById('code'),titleEl=document.getElementById('title'),studentEl=document.getElementById('student'),listEl=document.getElementById('comments'),statusEl=document.getElementById('status'),codeLayer=document.getElementById('code-layer'),codeGutter=document.getElementById('code-gutter'),hideBlankEl=document.getElementById('hide-blank'),onlyCommentsEl=document.getElementById('only-comments');
+const encoded=document.getElementById('embedded-state').value;
+let state={downloadedAt:"",downloadedAtLabel:"",student:'',title:'',code:'',comments:[],codeMarks:[],commentMarks:[],hideBlankRows:false,onlyComments:false,hiddenLines:[],pinnedLines:[],presentationMode:false};
+function decode(value){return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(value),c=>c.charCodeAt(0))))}
+function encode(value){const bytes=new TextEncoder().encode(JSON.stringify(value));let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);return btoa(binary)}
+try{if(encoded)state=decode(encoded);else state=JSON.parse(localStorage.getItem(key))||state}catch{state={downloadedAt:'',downloadedAtLabel:'',student:'',title:'',code:'',comments:[],codeMarks:[],commentMarks:[]}}
+if(typeof state.title!=='string'||typeof state.code!=='string'||!Array.isArray(state.comments))state={downloadedAt:'',downloadedAtLabel:'',student:'',title:'',code:'',comments:[],codeMarks:[],commentMarks:[],hideBlankRows:false,onlyComments:false,hiddenLines:[],pinnedLines:[],presentationMode:false};
+state.student=typeof state.student==='string'?state.student:'';
+state.downloadedAt=typeof state.downloadedAt==='string'?state.downloadedAt:'';
+state.downloadedAtLabel=typeof state.downloadedAtLabel==='string'?state.downloadedAtLabel:'';
+state.hideBlankRows=state.hideBlankRows===true;hideBlankEl.checked=state.hideBlankRows;
+state.onlyComments=state.onlyComments===true;onlyCommentsEl.checked=state.onlyComments;
+state.presentationMode=state.presentationMode===true;
+let lines=state.code?state.code.split('\n'):[];
+state.comments=lines.map((_,i)=>typeof state.comments[i]==='string'?state.comments[i]:'');
+state.codeMarks=Array.isArray(state.codeMarks)?state.codeMarks:[];
+state.commentMarks=lines.map((_,i)=>Array.isArray(state.commentMarks?.[i])?state.commentMarks[i]:[]);
+state.hiddenLines=lines.map((_,i)=>state.hiddenLines?.[i]===true);
+state.pinnedLines=lines.map((_,i)=>state.pinnedLines?.[i]===true);
+studentEl.value=state.student;titleEl.value=state.title;codeEl.value=state.code;
+function showDownloadMeta(){const meta=document.getElementById('download-meta');meta.hidden=!state.downloadedAt;if(!meta.hidden)meta.textContent='Schüler: '+state.student+' · Programm: '+(state.title||'ohne Titel')+' · Datei heruntergeladen: '+state.downloadedAtLabel}
+showDownloadMeta();
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{statusEl.textContent='Lokale Zwischenspeicherung nicht verfügbar. Bitte die HTML-Datei herunterladen.'}}
+function validMarks(marks,length){return marks.filter(m=>Number.isInteger(m.start)&&Number.isInteger(m.end)&&m.start>=0&&m.end>m.start&&m.end<=length&&['yellow','green','pink','blue','orange'].includes(m.color)).sort((a,b)=>a.start-b.start)}
+function paint(layer,value,marks){layer.replaceChildren();let pos=0;for(const m of validMarks(marks,value.length)){if(m.start<pos)continue;layer.append(document.createTextNode(value.slice(pos,m.start)));const mark=document.createElement('mark');mark.className='mark-'+m.color;mark.textContent=value.slice(m.start,m.end);layer.append(mark);pos=m.end}layer.append(document.createTextNode(value.slice(pos)||' '))}
+function syntaxTokens(value){
+  const tokens=[];
+  const pattern=/#[^\n]*|\/\/[^\n]*|\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*'?|`(?:\\.|[^`\\])*`?|\b(?:def|class|if|elif|else|for|while|in|not|and|or|return|import|from|as|with|try|except|finally|raise|pass|break|continue|lambda|yield|async|await|True|False|None|function|const|let|var|new|this|switch|case|default|public|private|static|void|int|float|double|boolean|null|undefined|true|false)\b|\b(?:print|input|range|len|sum|min|max|str|list|dict|set|open|enumerate|zip|Number|String|console|Math)\b|\b\d+(?:\.\d+)?\b/g;
+  for(const match of value.matchAll(pattern)){
+    const text=match[0];let kind='number';
+    if(text.startsWith('#')||text.startsWith('//')||text.startsWith('/*'))kind='comment';
+    else if(/^["'`]/.test(text))kind='string';
+    else if(/^\p{L}/u.test(text))kind=/^(print|input|range|len|sum|min|max|str|list|dict|set|open|enumerate|zip|Number|String|console|Math)$/.test(text)?'builtin':'keyword';
+    tokens.push({start:match.index,end:match.index+text.length,kind});
+  }
+  return tokens
+}
+function paintCode(layer,value,marks){
+  layer.replaceChildren();if(!value){layer.textContent=' ';return}
+  const tokens=syntaxTokens(value),highlights=validMarks(marks,value.length);
+  const points=new Set([0,value.length]);for(const item of [...tokens,...highlights]){points.add(item.start);points.add(item.end)}
+  const cuts=[...points].sort((a,b)=>a-b);let ti=0,hi=0;
+  for(let i=0;i<cuts.length-1;i++){
+    const start=cuts[i],end=cuts[i+1];if(start===end)continue;
+    while(ti<tokens.length&&tokens[ti].end<=start)ti++;
+    while(hi<highlights.length&&highlights[hi].end<=start)hi++;
+    const token=tokens[ti]?.start<=start&&tokens[ti]?.end>=end?tokens[ti]:null;
+    const mark=highlights[hi]?.start<=start&&highlights[hi]?.end>=end?highlights[hi]:null;
+    const segment=value.slice(start,end);
+    if(token||mark){const span=document.createElement('span');span.className=[token?'syntax-'+token.kind:'',mark?'mark-'+mark.color:''].filter(Boolean).join(' ');span.textContent=segment;layer.append(span)}else layer.append(document.createTextNode(segment))
+  }
+}
+function sync(textarea,layer){layer.scrollTop=textarea.scrollTop;layer.scrollLeft=textarea.scrollLeft;if(textarea===codeEl)codeGutter.scrollTop=textarea.scrollTop}
+function updateMarkerVisibility(){const ready=!presentationMode&&active&&document.contains(active)&&document.activeElement===active&&active.selectionStart<active.selectionEnd;const tools=document.getElementById('marker-tools');tools.hidden=presentationMode;tools.classList.toggle('ready',Boolean(ready));document.getElementById('marker-label').textContent=ready?'Textmarker':'Textmarker · Text auswählen'}
+function register(textarea,layer){textarea.addEventListener('scroll',()=>sync(textarea,layer));textarea.addEventListener('focus',()=>{active=textarea;updateMarkerVisibility()});for(const event of ['mouseup','keyup','select','input'])textarea.addEventListener(event,()=>{active=textarea;updateMarkerVisibility()});textarea.addEventListener('blur',()=>setTimeout(updateMarkerVisibility,0))}
+let active=null,selectedLine=null,presentationMode=state.presentationMode;register(codeEl,codeLayer);
+function applyPresentationMode(){
+  document.body.classList.toggle('presenting',presentationMode);
+  document.querySelector('.code-box').hidden=presentationMode;
+  document.getElementById('present-code').hidden=!presentationMode;
+  for(const [id,on] of [['edit-tab',!presentationMode],['present-tab',presentationMode]]){const tab=document.getElementById(id);tab.classList.toggle('active',on);tab.setAttribute('aria-selected',String(on))}
+  document.getElementById('show-all-present').hidden=!presentationMode;
+  document.getElementById('more-menu').hidden=presentationMode;
+  document.getElementById('clear-connections').hidden=!presentationMode;
+  document.getElementById('presentation-controls').hidden=!presentationMode;
+  if(presentationMode)document.getElementById('more-menu').open=false;
+  updateMarkerVisibility();
+}
+function renderPresentation(){
+  const view=document.getElementById('present-code');view.replaceChildren();
+  if(!lines.length){view.textContent='Noch kein Code vorhanden.';return}
+  let offset=0,visible=0;const fragment=document.createDocumentFragment();
+  lines.forEach((line,i)=>{
+    const lineStart=offset;offset+=line.length+1;
+    if(state.hiddenLines[i])return;
+    visible++;
+    const row=document.createElement('div');row.className='present-row';row.dataset.index=String(i);
+    const number=document.createElement('button');number.type='button';number.className='present-line-no';number.textContent=String(i+1);number.setAttribute('aria-label','Codezeile '+(i+1)+' und Kommentar hervorheben');
+    const content=document.createElement('div');content.className='present-line';
+    const marks=state.codeMarks.filter(m=>m.end>lineStart&&m.start<lineStart+line.length).map(m=>({start:Math.max(0,m.start-lineStart),end:Math.min(line.length,m.end-lineStart),color:m.color}));
+    paintCode(content,line||' ',marks);
+    row.append(number,content);row.addEventListener('click',()=>focusLine(i));fragment.append(row)
+  });
+  if(!visible){view.textContent='Alle Codezeilen sind für die Präsentation ausgeblendet. Über „Alle Codezeilen zeigen“ kannst du sie wieder einblenden.';return}
+  view.append(fragment)
+}
+function refreshSelection(){
+  document.querySelectorAll('.gutter-number,.present-row,.row').forEach(el=>{
+    const index=Number(el.dataset.index);
+    el.classList.toggle('selected',!presentationMode&&index===selectedLine);
+    el.classList.toggle('pinned',presentationMode&&state.pinnedLines[index]===true)
+  });
+  document.getElementById('clear-connections').disabled=!state.pinnedLines.some(Boolean)
+}
+function updateConnector(){
+  const group=document.getElementById('connector-lines');group.replaceChildren();
+  const indices=presentationMode?state.pinnedLines.flatMap((on,i)=>on?[i]:[]):selectedLine===null?[]:[selectedLine];
+  const svg=document.getElementById('connector');svg.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
+  const leftPanel=document.querySelector('.layout .panel:first-child').getBoundingClientRect();
+  const rightPanel=document.querySelector('.layout .panel:last-child').getBoundingClientRect();
+  for(const index of indices){
+    const left=presentationMode?document.querySelector('.present-row[data-index="'+index+'"]'):document.querySelector('.gutter-number[data-index="'+index+'"]');
+    const right=listEl.querySelector('.row[data-index="'+index+'"]');
+    if(!left||!right)continue;
+    const a=left.getBoundingClientRect(),b=right.getBoundingClientRect();let d,x1,y1,x2,y2;
+    if(rightPanel.left>leftPanel.right){
+      x1=leftPanel.right-4;x2=rightPanel.left+4;y1=a.top+a.height/2;y2=b.top+Math.min(b.height,45)/2;
+      if(y1<0||y1>innerHeight||y2<0||y2>innerHeight)continue;
+      const mid=(x1+x2)/2;d=`M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`
+    }else{
+      x1=a.left+a.width/2;x2=b.left+Math.min(b.width,50)/2;y1=leftPanel.bottom-4;y2=rightPanel.top+4;
+      if(y1<0||y1>innerHeight||y2<0||y2>innerHeight)continue;
+      const mid=(y1+y2)/2;d=`M ${x1} ${y1} C ${x1} ${mid}, ${x2} ${mid}, ${x2} ${y2}`
+    }
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',d);group.append(path);
+    for(const [x,y] of [[x1,y1],[x2,y2]]){const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','5');group.append(dot)}
+  }
+}
+function focusLine(index){
+  if(index<0||index>=lines.length||presentationMode&&state.hiddenLines[index])return;
+  if(state.onlyComments&&!(state.comments[index]||'').trim()){state.onlyComments=false;onlyCommentsEl.checked=false;save();render()}
+  if(state.hideBlankRows&&!lines[index].trim()&&!(state.comments[index]||'').trim()){state.hideBlankRows=false;hideBlankEl.checked=false;save();render()}
+  if(presentationMode){state.pinnedLines[index]=!state.pinnedLines[index];selectedLine=null;save()}
+  else selectedLine=selectedLine===index?null:index;
+  refreshSelection();
+  if(presentationMode){const view=document.getElementById('present-code'),target=view.querySelector('.present-row[data-index="'+index+'"]');if(target)view.scrollTop+=target.getBoundingClientRect().top-view.getBoundingClientRect().top-view.clientHeight/2}
+  else if(selectedLine!==null){codeEl.scrollTop=Math.max(0,index*21-codeEl.clientHeight/2);sync(codeEl,codeLayer)}
+  const right=listEl.querySelector('.row[data-index="'+index+'"]');if(right&&(!presentationMode||state.pinnedLines[index]))listEl.scrollTop+=right.getBoundingClientRect().top-listEl.getBoundingClientRect().top-listEl.clientHeight/2;
+  requestAnimationFrame(updateConnector)
+}
+function renderGutter(){const count=Math.max(1,lines.length),fragment=document.createDocumentFragment();for(let i=1;i<=count;i++){const number=document.createElement('button');number.type='button';number.className='gutter-number';number.dataset.index=String(i-1);number.textContent=String(i);number.setAttribute('aria-label','Codezeile '+i+' mit Kommentar verbinden');number.addEventListener('click',()=>focusLine(i-1));fragment.append(number)}codeGutter.replaceChildren(fragment);codeGutter.scrollTop=codeEl.scrollTop}
+function render(){
+  listEl.replaceChildren();paintCode(codeLayer,state.code,state.codeMarks);renderGutter();renderPresentation();
+  if(!lines.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='Sobald links Code steht, erscheinen hier die Zeilen mit Kommentarschaltflächen.';listEl.append(empty);updateConnector();return}
+  const fragment=document.createDocumentFragment();
+  lines.forEach((line,i)=>{
+    if(presentationMode&&state.hiddenLines[i])return;
+    if(state.onlyComments&&!(state.comments[i]||'').trim())return;
+    if(state.hideBlankRows&&!line.trim()&&!(state.comments[i]||'').trim())return;
+    const row=document.createElement('div');row.className='row';row.dataset.index=String(i);
+    if(state.hiddenLines[i])row.classList.add('will-hide');
+    const number=document.createElement('button');number.type='button';number.className='line-no';number.textContent=String(i+1);number.setAttribute('aria-label','Kommentar zu Codezeile '+(i+1)+' anzeigen');number.addEventListener('click',()=>focusLine(i));
+    const content=document.createElement('div');
+    const snippet=document.createElement('div');snippet.className='line-code';snippet.textContent=line||' ';
+    const label=document.createElement('label');label.className='sr-only';label.textContent='Kommentar zu Zeile '+(i+1);label.htmlFor='comment-'+i;
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='comment-toggle';
+    const visibility=document.createElement('button');visibility.type='button';visibility.className='line-visibility';visibility.textContent=state.hiddenLines[i]?'Für Präsentation einblenden':'Für Präsentation ausblenden';visibility.addEventListener('click',()=>{state.hiddenLines[i]=!state.hiddenLines[i];if(state.hiddenLines[i]&&selectedLine===i)selectedLine=null;save();render();statusEl.textContent=state.hiddenLines[i]?'Zeile '+(i+1)+' wird in der Präsentation ausgeblendet.':'Zeile '+(i+1)+' wird in der Präsentation gezeigt.'});
+    const wrap=document.createElement('div');wrap.className='highlight-box comment-box';wrap.hidden=!(state.comments[i]||'').trim();
+    const layer=document.createElement('div');layer.className='highlight-layer comment-layer';layer.setAttribute('aria-hidden','true');
+    const field=document.createElement('textarea');field.id='comment-'+i;field.dataset.index=i;field.placeholder='Kommentar zu Zeile '+(i+1);field.value=state.comments[i]||'';field.readOnly=presentationMode;field.addEventListener('focus',()=>{if(!presentationMode&&selectedLine!==i)focusLine(i)});
+    function updateToggle(){toggle.textContent=wrap.hidden?'Kommentar hinzufügen':field.value.trim()?'Kommentar entfernen':'Leeres Feld schließen';toggle.setAttribute('aria-expanded',String(!wrap.hidden));toggle.setAttribute('aria-controls',field.id)}
+    toggle.addEventListener('click',()=>{
+      if(wrap.hidden){wrap.hidden=false;updateToggle();field.focus();return}
+      if(field.value.trim()&&!confirm('Kommentar zu Zeile '+(i+1)+' wirklich löschen?'))return;
+      if(active===field)active=null;
+      field.value='';state.comments[i]='';state.commentMarks[i]=[];wrap.hidden=true;paint(layer,'',[]);updateToggle();save()
+    });
+    register(field,layer);paint(layer,field.value,state.commentMarks[i]);
+    field.addEventListener('input',()=>{state.commentMarks[i]=adjustMarks(state.comments[i],field.value,state.commentMarks[i]);state.comments[i]=field.value;paint(layer,field.value,state.commentMarks[i]);updateToggle();save()});
+    wrap.append(layer,field);content.append(snippet,visibility,toggle,label,wrap);row.append(number,content);fragment.append(row);updateToggle()
+  });
+  listEl.append(fragment);if(!listEl.children.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='Noch keine kommentierte Zeile. Schalte „Nur kommentierte Zeilen“ aus, um Kommentare hinzuzufügen.';listEl.append(empty)}refreshSelection();updateConnector()
+}
+function remap(oldLines,newLines,oldValues,empty){const n=oldLines.length,m=newLines.length;if(n*m>250000)return newLines.map((_,i)=>oldValues[i]??empty());const table=Array.from({length:n+1},()=>new Uint32Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)table[i][j]=oldLines[i]===newLines[j]?table[i+1][j+1]+1:Math.max(table[i+1][j],table[i][j+1]);const result=Array.from({length:m},empty),matchedOld=new Set(),matchedNew=new Set();let i=0,j=0;while(i<n&&j<m){if(oldLines[i]===newLines[j]){result[j]=oldValues[i]??empty();matchedOld.add(i);matchedNew.add(j);i++;j++}else if(table[i+1][j]>=table[i][j+1])i++;else j++}const remainingOld=[],remainingNew=[];for(let k=0;k<n;k++)if(!matchedOld.has(k))remainingOld.push(k);for(let k=0;k<m;k++)if(!matchedNew.has(k))remainingNew.push(k);for(let k=0;k<Math.min(remainingOld.length,remainingNew.length);k++)result[remainingNew[k]]=oldValues[remainingOld[k]]??empty();return result}
+function adjustMarks(before,after,marks){if(before===after)return marks;let start=0;while(start<before.length&&start<after.length&&before[start]===after[start])start++;let oldEnd=before.length,newEnd=after.length;while(oldEnd>start&&newEnd>start&&before[oldEnd-1]===after[newEnd-1]){oldEnd--;newEnd--}const shift=newEnd-oldEnd;return marks.flatMap(m=>{if(m.end<=start)return [m];if(m.start>=oldEnd)return [{...m,start:m.start+shift,end:m.end+shift}];const newStart=Math.min(m.start,start),newStop=Math.max(start,m.end+shift);return newStop>newStart?[{...m,start:newStart,end:newStop}]:[]}).filter(m=>m.end<=after.length)}
+let timer;codeEl.addEventListener('input',()=>{clearTimeout(timer);const next=codeEl.value?codeEl.value.split('\n'):[];state.codeMarks=adjustMarks(state.code,codeEl.value,state.codeMarks);state.commentMarks=remap(lines,next,state.commentMarks,()=>[]);state.comments=remap(lines,next,state.comments,()=>'');state.hiddenLines=remap(lines,next,state.hiddenLines,()=>false);state.pinnedLines=remap(lines,next,state.pinnedLines,()=>false);lines=next;state.code=codeEl.value;paintCode(codeLayer,state.code,state.codeMarks);renderGutter();sync(codeEl,codeLayer);save();timer=setTimeout(render,100)});
+codeEl.addEventListener('keydown',event=>{if(event.key!=='Tab')return;event.preventDefault();codeEl.setRangeText('    ',codeEl.selectionStart,codeEl.selectionEnd,'end');codeEl.dispatchEvent(new Event('input',{bubbles:true}))});
+function getMarks(textarea){if(textarea===codeEl)return state.codeMarks;const index=Number(textarea.dataset.index);return state.commentMarks[index]}
+function applyMark(color){if(presentationMode){statusEl.textContent='Zum Markieren bitte die Bearbeitung öffnen.';return}const field=active;if(!field||!document.contains(field)){statusEl.textContent='Bitte zuerst Text im Code oder in einer Bemerkung auswählen.';return}const start=field.selectionStart,end=field.selectionEnd;if(start===end){statusEl.textContent='Bitte zuerst eine Textstelle auswählen.';return}const marks=getMarks(field),next=[];for(const m of marks){if(m.end<=start||m.start>=end){next.push(m);continue}if(m.start<start)next.push({...m,end:start});if(m.end>end)next.push({...m,start:end})}if(color)next.push({start,end,color});next.sort((a,b)=>a.start-b.start);if(field===codeEl){state.codeMarks=next;paintCode(codeLayer,field.value,next);sync(field,codeLayer)}else{const index=Number(field.dataset.index);state.commentMarks[index]=next;const layer=field.previousElementSibling;paint(layer,field.value,next);sync(field,layer)}save();field.focus();field.setSelectionRange(start,end);statusEl.textContent=color?'Textstelle markiert.':'Markierung entfernt.'}
+document.querySelectorAll('[data-marker]').forEach(button=>{button.addEventListener('mousedown',e=>e.preventDefault());button.addEventListener('click',()=>applyMark(button.dataset.marker||null))});
+studentEl.addEventListener('input',()=>{state.student=studentEl.value;save()});
+titleEl.addEventListener('input',()=>{state.title=titleEl.value;save()});
+hideBlankEl.addEventListener('change',()=>{state.hideBlankRows=hideBlankEl.checked;save();render()});
+onlyCommentsEl.addEventListener('change',()=>{state.onlyComments=onlyCommentsEl.checked;save();render()});
+function setPresentationMode(value){if(presentationMode===value)return;presentationMode=value;state.presentationMode=value;selectedLine=null;applyPresentationMode();save();render();requestAnimationFrame(updateConnector)}
+async function enterPresentation(){
+  const layout=document.querySelector('.layout');setPresentationMode(true);
+  try{if(!layout.requestFullscreen)throw new Error('Fullscreen API nicht verfügbar');await layout.requestFullscreen()}
+  catch{layout.classList.add('presentation-expanded');document.body.classList.add('presentation-fallback');statusEl.textContent='Der Browser-Vollbildmodus war nicht verfügbar. Die Präsentation füllt stattdessen das Browserfenster.'}
+  sizeWorkspace();requestAnimationFrame(updateConnector)
+}
+async function leavePresentation(){
+  const layout=document.querySelector('.layout');layout.classList.remove('presentation-expanded');document.body.classList.remove('presentation-fallback');
+  if(document.fullscreenElement===layout)try{await document.exitFullscreen()}catch{}
+  setPresentationMode(false);sizeWorkspace()
+}
+document.getElementById('edit-tab').addEventListener('click',leavePresentation);
+document.getElementById('present-tab').addEventListener('click',enterPresentation);
+document.getElementById('exit-presentation').addEventListener('click',leavePresentation);
+document.getElementById('show-all-fullscreen').addEventListener('click',showAllLines);
+document.addEventListener('fullscreenchange',()=>{const layout=document.querySelector('.layout');if(!document.fullscreenElement&&presentationMode&&!layout.classList.contains('presentation-expanded'))setPresentationMode(false);sizeWorkspace();requestAnimationFrame(updateConnector)});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('presentation-fallback'))leavePresentation()});
+function showAllLines(){state.hiddenLines=lines.map(()=>false);document.getElementById('more-menu').open=false;save();render();statusEl.textContent='Alle Codezeilen sind wieder sichtbar.'}
+document.getElementById('show-all-menu').addEventListener('click',showAllLines);
+document.getElementById('show-all-present').addEventListener('click',showAllLines);
+document.getElementById('clear-connections').addEventListener('click',()=>{state.pinnedLines=lines.map(()=>false);save();refreshSelection();updateConnector();statusEl.textContent='Alle Verbindungen sind ausgeblendet.'});
+listEl.addEventListener('scroll',updateConnector);document.getElementById('present-code').addEventListener('scroll',updateConnector);window.addEventListener('resize',()=>{sizeWorkspace();updateConnector()});window.addEventListener('scroll',updateConnector);
+document.getElementById('import').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const imported=await file.text();lines=[];state.comments=[];state.commentMarks=[];state.codeMarks=[];state.hiddenLines=[];state.pinnedLines=[];state.code='';codeEl.value=imported;codeEl.dispatchEvent(new Event('input',{bubbles:true}));if(!titleEl.value){titleEl.value=file.name;titleEl.dispatchEvent(new Event('input',{bubbles:true}))}statusEl.textContent=file.name+' eingelesen. Bitte Code und Kommentare prüfen.'}catch{statusEl.textContent='Die Datei konnte nicht gelesen werden.'}});
+document.getElementById('download').addEventListener('click',()=>{state.student=studentEl.value.trim();if(!state.student){statusEl.textContent='Bitte vor dem Download den Schülernamen eingeben.';studentEl.focus();return}state.code=codeEl.value;state.title=titleEl.value;const now=new Date();state.downloadedAt=now.toISOString();state.downloadedAtLabel=new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZoneName:'short'}).format(now);showDownloadMeta();sizeWorkspace();save();const clone=document.documentElement.cloneNode(true);clone.querySelector('#embedded-state').textContent=encode(state);const html='<!doctype html>\n'+clone.outerHTML;const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob);const safe=(state.student+'_'+(state.title||'Codekommentierung')).normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,90)||'Codekommentierung';const link=document.createElement('a');link.href=url;link.download=safe+'_kommentiert.html';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);statusEl.textContent='HTML-Datei heruntergeladen. Datum und Uhrzeit stehen im Kopf der Datei.'});
+document.getElementById('clear').addEventListener('click',()=>{if(!confirm('Code, Kommentare und Markierungen für ein neues Dokument löschen?'))return;state={downloadedAt:'',downloadedAtLabel:'',student:'',title:'',code:'',comments:[],codeMarks:[],commentMarks:[],hideBlankRows:false,onlyComments:false,hiddenLines:[],pinnedLines:[],presentationMode:false};lines=[];active=null;studentEl.value='';titleEl.value='';codeEl.value='';document.getElementById('import').value='';hideBlankEl.checked=false;onlyCommentsEl.checked=false;presentationMode=false;state.presentationMode=false;selectedLine=null;applyPresentationMode();save();showDownloadMeta();render();sizeWorkspace();document.getElementById('more-menu').open=false;statusEl.textContent='Neues Dokument begonnen.'});
+function sizeWorkspace(){const layout=document.querySelector('.layout');if(matchMedia('(max-width:800px)').matches){layout.style.removeProperty('--workspace-height');return}layout.style.setProperty('--workspace-height',Math.max(520,innerHeight-12)+'px')}
+applyPresentationMode();render();sizeWorkspace();
+})();
+</script>
+</body>
+</html>

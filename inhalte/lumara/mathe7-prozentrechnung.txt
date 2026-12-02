@@ -1,0 +1,652 @@
+PAKET: Mathematik Jahrgang 7 – Prozentrechnung
+KENNUNG: mathe7-prozentrechnung
+FACH: Mathematik
+ZEITDRUCK: normal
+
+=== TRAINER 1 ===
+NAME: Mara
+THEMA: Grundbegriffe
+HALLO: In meiner Bucht zählt jeder Teil des Fangs.
+SIEG: Du hast den Überblick behalten!
+NIEDERLAGE: Fast! Übe weiter und versuche es erneut.
+REVANCHE: Noch eine Runde in der Bucht?
+
+FRAGE: Wie heißt das Ganze in der Prozentrechnung?
+ANTWORT: Grundwert
+FALSCH: Prozentwert | Prozentsatz | Restwert
+
+FRAGE: Welche Größe beschreibt einen Anteil in Prozent?
+ANTWORT: Prozentsatz
+FALSCH: Grundwert | Prozentwert | Gesamtwert
+
+FRAGE: Wie heißt der Teil des Ganzen?
+ANTWORT: Prozentwert
+FALSCH: Grundwert | Prozentsatz | Ausgangswert
+
+FRAGE: Wie viel Prozent entspricht der Grundwert?
+ANTWORT: 100 %
+FALSCH: 10 % | 1 % | 50 %
+
+FRAGE: In einer Klasse sind 25 Kinder, 5 fahren Rad. Was ist der Grundwert?
+ANTWORT: 25 Kinder
+FALSCH: 5 Kinder | 20 Kinder | 30 Kinder
+
+FRAGE: Von 40 Murmeln sind 8 blau. Was ist der Prozentwert?
+ANTWORT: 8 Murmeln
+FALSCH: 40 Murmeln | 32 Murmeln | 20 Murmeln
+
+FRAGE: 30 % von 50 € sind 15 €. Welche Angabe ist der Prozentsatz?
+ANTWORT: 30 %
+FALSCH: 50 € | 15 € | 35 %
+
+FRAGE: Eine Tüte enthält 60 Bonbons, 12 sind rot. Was ist das Ganze?
+ANTWORT: 60 Bonbons
+FALSCH: 12 Bonbons | 48 Bonbons | 20 Bonbons
+
+FRAGE: 75 % von 200 m sind 150 m. Welche Angabe ist der Prozentwert?
+ANTWORT: 150 m
+FALSCH: 200 m | 75 % | 50 m
+
+FRAGE: Was bezeichnet G in der Prozentrechnung?
+ANTWORT: Grundwert
+FALSCH: Gesamtprozentsatz | Geldwert | Grenzwert
+
+FRAGE: Wofür steht W in der Prozentrechnung?
+ANTWORT: Prozentwert
+
+FRAGE: Wofür steht p % in der Prozentrechnung?
+ANTWORT: Prozentsatz
+
+FRAGE: Wie viel Prozent sind ein Ganzes?
+ANTWORT: 100 %
+
+FRAGE: Wie heißt der Wert, auf den sich der Prozentsatz bezieht?
+ANTWORT: Grundwert
+
+FRAGE: Wie heißt der berechnete Teil eines Ganzen?
+ANTWORT: Prozentwert
+
+FRAGE: Bilde einen Satz über den Grundwert.
+SATZ: Der Grundwert bezeichnet immer das Ganze.
+EXTRA: Teil | halb
+
+FRAGE: Bilde einen Satz über den Prozentwert.
+SATZ: Der Prozentwert ist ein Teil des Ganzen.
+EXTRA: Grundwert | immer
+
+FRAGE: Bilde einen Satz über den Prozentsatz.
+SATZ: Der Prozentsatz beschreibt einen Anteil in Prozent.
+EXTRA: Euro | Ganzen
+
+FRAGE: Bilde einen Satz über 100 %.
+SATZ: Das Ganze entspricht immer genau 100 %.
+EXTRA: Teil | 50
+
+FRAGE: Bilde einen Satz zu einem Anteil.
+SATZ: Ein Anteil kann kleiner als das Ganze sein.
+EXTRA: größer | muss
+
+=== TRAINER 2 ===
+NAME: Falk
+THEMA: Formeln
+HALLO: Im Wald erkenne ich Muster und Formeln.
+SIEG: Deine Formeln sitzen!
+NIEDERLAGE: Fast! Übe weiter und versuche es erneut.
+REVANCHE: Ein neuer Pfad wartet auf dich.
+
+FRAGE: Berechne W: 20 % von 50 €. 
+ANTWORT: 10 €
+FALSCH: 60 € | 70 € | 15 €
+
+FRAGE: Berechne W: 25 % von 80 €. 
+ANTWORT: 20 €
+FALSCH: 100 € | 105 € | 25 €
+
+FRAGE: Berechne W: 10 % von 120 €. 
+ANTWORT: 12 €
+FALSCH: 132 € | 130 € | 17 €
+
+FRAGE: Berechne W: 35 % von 200 €. 
+ANTWORT: 70 €
+FALSCH: 270 € | 235 € | 75 €
+
+FRAGE: Berechne W: 50 % von 60 €. 
+ANTWORT: 30 €
+FALSCH: 90 € | 110 € | 35 €
+
+FRAGE: Berechne p: 10 € von 50 €. 
+ANTWORT: 20 %
+FALSCH: 25 % | 80 % | 30 %
+
+FRAGE: Berechne p: 15 € von 60 €. 
+ANTWORT: 25 %
+FALSCH: 30 % | 75 % | 35 %
+
+FRAGE: Berechne p: 18 € von 90 €. 
+ANTWORT: 20 %
+FALSCH: 25 % | 80 % | 30 %
+
+FRAGE: Berechne p: 30 € von 120 €. 
+ANTWORT: 25 %
+FALSCH: 30 % | 75 % | 35 %
+
+FRAGE: Berechne p: 12 € von 80 €. 
+ANTWORT: 15 %
+FALSCH: 20 % | 85 % | 25 %
+
+FRAGE: Schreibe 40 % als Dezimalzahl.
+ANTWORT: 0,4
+
+FRAGE: Schreibe 75 % als Dezimalzahl.
+ANTWORT: 0,75
+
+FRAGE: Berechne G: 24 € sind 30 %.
+ANTWORT: 80 €
+
+FRAGE: Berechne W: 15 % von 200 m.
+ANTWORT: 30 m
+
+FRAGE: Berechne p: 9 von 36 Kindern.
+ANTWORT: 25 %
+
+FRAGE: Bilde den Satz zur Prozentwertformel.
+SATZ: Der Prozentwert ist Grundwert mal Dezimalzahl.
+EXTRA: geteilt | Prozentsatz
+
+FRAGE: Bilde den Satz zur Prozentsatzformel.
+SATZ: Der Prozentsatz ist Prozentwert geteilt durch Grundwert.
+EXTRA: mal | hundert
+
+FRAGE: Bilde den Satz zur Grundwertformel.
+SATZ: Der Grundwert ist Prozentwert geteilt durch Dezimalzahl.
+EXTRA: mal | Prozentsatz
+
+FRAGE: Bilde den Satz zur Umwandlung von Prozent.
+SATZ: Vor dem Multiplizieren wandle Prozent in Dezimalzahlen um.
+EXTRA: Addieren | Euro
+
+FRAGE: Bilde den Satz zur Zahl 60 %.
+SATZ: Sechzig Prozent entsprechen der Dezimalzahl null Komma sechs.
+EXTRA: hundert | acht
+
+=== TRAINER 3 ===
+NAME: Lina
+THEMA: Dreisatz
+HALLO: Im Moor gehe ich jeden Rechenschritt in Ruhe.
+SIEG: Gut gerechnet, Schritt für Schritt!
+NIEDERLAGE: Fast! Übe weiter und versuche es erneut.
+REVANCHE: Komm, wir rechnen noch einmal.
+
+FRAGE: Dreisatz: 80 € entsprechen 100 %. Wie viel Euro sind 10 %?
+ANTWORT: 8 €
+FALSCH: 18 € | 72 € | 13 €
+
+FRAGE: Dreisatz: 60 € entsprechen 100 %. Wie viel Euro sind 20 %?
+ANTWORT: 12 €
+FALSCH: 22 € | 48 € | 17 €
+
+FRAGE: Dreisatz: 120 € entsprechen 100 %. Wie viel Euro sind 25 %?
+ANTWORT: 30 €
+FALSCH: 40 € | 90 € | 35 €
+
+FRAGE: Dreisatz: 90 € entsprechen 100 %. Wie viel Euro sind 30 %?
+ANTWORT: 27 €
+FALSCH: 37 € | 63 € | 32 €
+
+FRAGE: Dreisatz: 150 € entsprechen 100 %. Wie viel Euro sind 40 %?
+ANTWORT: 60 €
+FALSCH: 70 € | 90 € | 65 €
+
+FRAGE: Dreisatz: 60 Stück sind 100 %. Wie viel Prozent sind 12 Stück?
+ANTWORT: 20 %
+FALSCH: 30 % | 12 % | 80 %
+
+FRAGE: Dreisatz: 90 Stück sind 100 %. Wie viel Prozent sind 18 Stück?
+ANTWORT: 20 %
+FALSCH: 30 % | 18 % | 80 %
+
+FRAGE: Dreisatz: 75 Stück sind 100 %. Wie viel Prozent sind 15 Stück?
+ANTWORT: 20 %
+FALSCH: 30 % | 15 % | 80 %
+
+FRAGE: Dreisatz: 80 Stück sind 100 %. Wie viel Prozent sind 24 Stück?
+ANTWORT: 30 %
+FALSCH: 40 % | 24 % | 70 %
+
+FRAGE: Dreisatz: 70 Stück sind 100 %. Wie viel Prozent sind 21 Stück?
+ANTWORT: 30 %
+FALSCH: 40 % | 21 % | 70 %
+
+FRAGE: Dreisatz: 5 % von 200 € sind wie viel?
+ANTWORT: 10 €
+
+FRAGE: Dreisatz: 1 % von 300 m sind wie viel?
+ANTWORT: 3 m
+
+FRAGE: Dreisatz: 10 % von 70 kg sind wie viel?
+ANTWORT: 7 kg
+
+FRAGE: Dreisatz: 25 % entsprechen 30 €. Wie groß ist der Grundwert?
+ANTWORT: 120 €
+
+FRAGE: Dreisatz: 20 % entsprechen 18 l. Wie viel sind 100 %?
+ANTWORT: 90 l
+
+FRAGE: Bilde einen Satz zum ersten Dreisatzschritt.
+SATZ: Zuerst ordne ich dem Ganzen 100 % zu.
+EXTRA: 10 | Teil
+
+FRAGE: Bilde einen Satz zum Zwischenschritt.
+SATZ: Von 100 % rechne ich auf 10 %.
+EXTRA: plus | 200
+
+FRAGE: Bilde einen Satz zum Rechenweg.
+SATZ: Beide Spalten werden immer gleich umgerechnet.
+EXTRA: verschieden | addiert
+
+FRAGE: Bilde einen Satz zum Grundwert.
+SATZ: Vom bekannten Anteil rechne ich auf 100 %.
+EXTRA: ab | fünf
+
+FRAGE: Bilde einen Satz zur Kontrolle im Dreisatz.
+SATZ: Ein kleinerer Prozentsatz ergibt einen kleineren Wert.
+EXTRA: größeren | immer
+
+=== TRAINER 4 ===
+NAME: Sami
+THEMA: Prozentuale Zunahme
+HALLO: In den Dünen wächst meine Karawane.
+SIEG: Dein Ergebnis ist gewachsen!
+NIEDERLAGE: Fast! Übe weiter und versuche es erneut.
+REVANCHE: Die Karawane ist wieder bereit.
+
+FRAGE: Ein Wert von 80 € steigt um 50 %. Wie hoch ist der neue Wert?
+ANTWORT: 120 €
+FALSCH: 40 € | 80 € | 130 €
+
+FRAGE: Ein Wert von 100 € steigt um 20 %. Wie hoch ist der neue Wert?
+ANTWORT: 120 €
+FALSCH: 20 € | 100 € | 130 €
+
+FRAGE: Ein Wert von 60 € steigt um 25 %. Wie hoch ist der neue Wert?
+ANTWORT: 75 €
+FALSCH: 15 € | 60 € | 85 €
+
+FRAGE: Ein Wert von 200 € steigt um 10 %. Wie hoch ist der neue Wert?
+ANTWORT: 220 €
+FALSCH: 20 € | 200 € | 230 €
+
+FRAGE: Ein Wert von 40 € steigt um 75 %. Wie hoch ist der neue Wert?
+ANTWORT: 70 €
+FALSCH: 30 € | 40 € | 80 €
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Zunahme um 10 %?
+ANTWORT: 110 %
+FALSCH: 10 % | 90 % | 210 %
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Zunahme um 20 %?
+ANTWORT: 120 %
+FALSCH: 20 % | 80 % | 220 %
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Zunahme um 30 %?
+ANTWORT: 130 %
+FALSCH: 30 % | 70 % | 230 %
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Zunahme um 40 %?
+ANTWORT: 140 %
+FALSCH: 40 % | 60 % | 240 %
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Zunahme um 60 %?
+ANTWORT: 160 %
+FALSCH: 60 % | 40 % | 260 %
+
+FRAGE: Welcher Faktor gehört zu einer Zunahme um 15 %?
+ANTWORT: 1,15
+
+FRAGE: Welcher Faktor gehört zu einer Zunahme um 50 %?
+ANTWORT: 1,5
+
+FRAGE: Ein Preis steigt von 40 € auf 50 €. Wie groß ist die Zunahme in Euro?
+ANTWORT: 10 €
+
+FRAGE: Ein Wert steigt von 80 auf 100. Wie groß ist die Zunahme in Prozent?
+ANTWORT: 25 %
+
+FRAGE: Ein Preis von 120 € steigt um 10 %. Wie hoch ist der Zuschlag?
+ANTWORT: 12 €
+
+FRAGE: Bilde einen Satz zum Ausgangswert.
+SATZ: Der alte Wert entspricht vor der Zunahme 100 %.
+EXTRA: neue | 50
+
+FRAGE: Bilde einen Satz zum Zuschlag.
+SATZ: Bei einer Zunahme wird ein Anteil addiert.
+EXTRA: subtrahiert | geteilt
+
+FRAGE: Bilde einen Satz zum neuen Wert.
+SATZ: Nach 20 % Zunahme gelten 120 % des Ausgangswerts.
+EXTRA: 80 | Abnahme
+
+FRAGE: Bilde einen Satz zum Faktor.
+SATZ: Eine Zunahme um 50 % hat den Faktor 1,5.
+EXTRA: 0,5 | Abnahme
+
+FRAGE: Bilde einen Satz zur Kontrolle.
+SATZ: Nach einer Zunahme ist der neue Wert größer.
+EXTRA: kleiner | gleich
+
+=== TRAINER 5 ===
+NAME: Nika
+THEMA: Prozentuale Abnahme
+HALLO: Der Wind nimmt manchmal etwas mit.
+SIEG: Du hast den Verlust richtig erkannt!
+NIEDERLAGE: Fast! Übe weiter und versuche es erneut.
+REVANCHE: Der Wind dreht sich erneut.
+
+FRAGE: Ein Wert von 80 € sinkt um 25 %. Wie hoch ist der neue Wert?
+ANTWORT: 60 €
+FALSCH: 100 € | 80 € | 70 €
+
+FRAGE: Ein Wert von 100 € sinkt um 40 %. Wie hoch ist der neue Wert?
+ANTWORT: 60 €
+FALSCH: 140 € | 100 € | 70 €
+
+FRAGE: Ein Wert von 60 € sinkt um 50 %. Wie hoch ist der neue Wert?
+ANTWORT: 30 €
+FALSCH: 90 € | 60 € | 40 €
+
+FRAGE: Ein Wert von 200 € sinkt um 10 %. Wie hoch ist der neue Wert?
+ANTWORT: 180 €
+FALSCH: 220 € | 200 € | 190 €
+
+FRAGE: Ein Wert von 120 € sinkt um 25 %. Wie hoch ist der neue Wert?
+ANTWORT: 90 €
+FALSCH: 150 € | 120 € | 100 €
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Abnahme um 10 %?
+ANTWORT: 90 %
+FALSCH: 10 % | 110 % | 190 %
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Abnahme um 20 %?
+ANTWORT: 80 %
+FALSCH: 20 % | 120 % | 180 %
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Abnahme um 30 %?
+ANTWORT: 70 %
+FALSCH: 30 % | 130 % | 170 %
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Abnahme um 40 %?
+ANTWORT: 60 %
+FALSCH: 40 % | 140 % | 160 %
+
+FRAGE: Auf wie viel Prozent des alten Werts führt eine Abnahme um 60 %?
+ANTWORT: 40 %
+FALSCH: 60 % | 160 % | 140 %
+
+FRAGE: Welcher Faktor gehört zu einer Abnahme um 15 %?
+ANTWORT: 0,85
+
+FRAGE: Welcher Faktor gehört zu einer Abnahme um 40 %?
+ANTWORT: 0,6
+
+FRAGE: Ein Preis fällt von 50 € auf 40 €. Wie groß ist der Rabatt in Euro?
+ANTWORT: 10 €
+
+FRAGE: Ein Wert sinkt von 80 auf 60. Wie groß ist die Abnahme in Prozent?
+ANTWORT: 25 %
+
+FRAGE: Ein Preis von 120 € sinkt um 10 %. Wie hoch ist der Rabatt?
+ANTWORT: 12 €
+
+FRAGE: Bilde einen Satz zum alten Wert.
+SATZ: Der alte Wert entspricht vor der Abnahme 100 %.
+EXTRA: neue | 60
+
+FRAGE: Bilde einen Satz zum Rabatt.
+SATZ: Bei einem Rabatt wird ein Anteil abgezogen.
+EXTRA: addiert | verdoppelt
+
+FRAGE: Bilde einen Satz zum Rest.
+SATZ: Nach 40 % Abnahme bleiben 60 % übrig.
+EXTRA: 140 | Zunahme
+
+FRAGE: Bilde einen Satz zum Abnahmefaktor.
+SATZ: Eine Abnahme um 25 % hat den Faktor 0,75.
+EXTRA: 1,25 | Zunahme
+
+FRAGE: Bilde einen Satz zur Kontrolle einer Abnahme.
+SATZ: Nach einer Abnahme ist der neue Wert kleiner.
+EXTRA: größer | gleich
+
+=== TRAINER 6 ===
+NAME: Timo
+THEMA: Sachaufgaben
+HALLO: Meine Werkzeuge helfen bei kniffligen Aufgaben.
+SIEG: Sauber gelöst!
+NIEDERLAGE: Fast! Übe weiter und versuche es erneut.
+REVANCHE: Meine nächste Aufgabe liegt bereit.
+
+FRAGE: Ein Rucksack kostet 80 €. Es gibt 25 % Rabatt. Wie hoch ist der neue Preis?
+ANTWORT: 60 €
+FALSCH: 20 € | 75 € | 100 €
+
+FRAGE: Ein Fahrrad kostet 200 €. Der Preis steigt um 10 %. Wie hoch ist der neue Preis?
+ANTWORT: 220 €
+FALSCH: 210 € | 180 € | 20 €
+
+FRAGE: Von 30 Heften sind 6 kariert. Wie viel Prozent sind kariert?
+ANTWORT: 20 %
+FALSCH: 6 % | 24 % | 30 %
+
+FRAGE: Ein Beutel enthält 80 Perlen. 25 % sind gelb. Wie viele gelbe Perlen sind es?
+ANTWORT: 20 Perlen
+FALSCH: 25 Perlen | 40 Perlen | 60 Perlen
+
+FRAGE: Ein Trikot kostet nach 20 % Rabatt 40 €. Wie hoch war der alte Preis?
+ANTWORT: 50 €
+FALSCH: 48 € | 60 € | 32 €
+
+FRAGE: Ein Preis von 60 € steigt auf 75 €. Um wie viel Prozent steigt er?
+ANTWORT: 25 %
+FALSCH: 15 % | 20 % | 75 %
+
+FRAGE: Ein Preis von 90 € sinkt auf 72 €. Um wie viel Prozent sinkt er?
+ANTWORT: 20 %
+FALSCH: 18 % | 25 % | 80 %
+
+FRAGE: Von 40 Sitzplätzen sind 30 besetzt. Wie viel Prozent sind besetzt?
+ANTWORT: 75 %
+FALSCH: 30 % | 70 % | 25 %
+
+FRAGE: Ein Preis steigt um 50 % auf 120 €. Wie hoch war der alte Preis?
+ANTWORT: 80 €
+FALSCH: 60 € | 70 € | 180 €
+
+FRAGE: Ein Preis sinkt um 25 % auf 45 €. Wie hoch war der alte Preis?
+ANTWORT: 60 €
+FALSCH: 20 € | 55 € | 75 €
+
+FRAGE: Eine Jacke kostet 100 €. Nach 30 % Rabatt: neuer Preis?
+ANTWORT: 70 €
+
+FRAGE: Eine Gruppe mit 40 Kindern wächst um 25 %. Wie viele Kinder sind es jetzt?
+ANTWORT: 50 Kinder
+
+FRAGE: 12 von 48 Büchern sind ausgeliehen. Wie viel Prozent sind das?
+ANTWORT: 25 %
+
+FRAGE: Ein Preis steigt von 50 € auf 65 €. Wie groß ist der Zuschlag in Euro?
+ANTWORT: 15 €
+
+FRAGE: Ein Artikel kostet nach 10 % Rabatt 81 €. Was kostete er vorher?
+ANTWORT: 90 €
+
+FRAGE: Bilde einen Satz zur Angabe „insgesamt“.
+SATZ: Das Wort insgesamt weist auf den Grundwert hin.
+EXTRA: Prozentwert | Rabatt
+
+FRAGE: Bilde einen Satz zur Angabe „davon“.
+SATZ: Das Wort davon bezeichnet häufig einen Teil.
+EXTRA: Ganze | Zuschlag
+
+FRAGE: Bilde einen Satz zur Angabe „um“.
+SATZ: Um 20 % teurer bedeutet einen Zuschlag.
+EXTRA: Rabatt | Rest
+
+FRAGE: Bilde einen Satz zur Angabe „auf“.
+SATZ: Auf 80 % gesunken beschreibt den neuen Anteil.
+EXTRA: alten | Zuschlag
+
+FRAGE: Bilde einen Satz zum Bezug bei Preisänderungen.
+SATZ: Bei Preisänderungen sind alte Preise immer 100 %.
+EXTRA: neue | 50
+
+=== TRAINER 7 ===
+NAME: Elva
+THEMA: Formeldreieck
+HALLO: Unter den Sternen finde ich die gesuchte Größe.
+SIEG: Du hast das Dreieck gemeistert!
+NIEDERLAGE: Fast! Übe weiter und versuche es erneut.
+REVANCHE: Die Sterne zeigen eine neue Aufgabe.
+
+FRAGE: Im Formeldreieck steht W oben. Welche Rechnung ergibt W?
+ANTWORT: G · p
+FALSCH: G : p | W : G | p : W
+
+FRAGE: Welche Rechnung ergibt G, wenn W und p gegeben sind?
+ANTWORT: W : p
+FALSCH: W · p | p : W | W + p
+
+FRAGE: Welche Rechnung ergibt p als Dezimalzahl?
+ANTWORT: W : G
+FALSCH: W · G | G : W | W + G
+
+FRAGE: W = 18 €, p = 0,3. Berechne G.
+ANTWORT: 60 €
+FALSCH: 6 € | 54 € | 18,3 €
+
+FRAGE: W = 24 m, G = 80 m. Berechne p.
+ANTWORT: 0,3
+FALSCH: 3 | 0,03 | 0,8
+
+FRAGE: G = 150 €, p = 0,2. Berechne W.
+ANTWORT: 30 €
+FALSCH: 75 € | 150 € | 300 €
+
+FRAGE: W = 35 kg, p = 0,7. Berechne G.
+ANTWORT: 50 kg
+FALSCH: 24,5 kg | 42 kg | 70 kg
+
+FRAGE: W = 16 €, G = 40 €. Berechne p in Prozent.
+ANTWORT: 40 %
+FALSCH: 16 % | 24 % | 60 %
+
+FRAGE: G = 240 m, p = 0,125. Berechne W.
+ANTWORT: 30 m
+FALSCH: 12 m | 24 m | 120 m
+
+FRAGE: W = 45 €, p = 0,75. Berechne G.
+ANTWORT: 60 €
+FALSCH: 33,75 € | 75 € | 120 €
+
+FRAGE: W = 27 €, G = 90 €. Berechne p in Prozent.
+ANTWORT: 30 %
+
+FRAGE: G = 320 g, p = 0,05. Berechne W.
+ANTWORT: 16 g
+
+FRAGE: W = 14 l, p = 0,2. Berechne G.
+ANTWORT: 70 l
+
+FRAGE: W = 72 €, G = 120 €. Berechne p als Dezimalzahl.
+ANTWORT: 0,6
+
+FRAGE: G = 180 m, p = 0,15. Berechne W.
+ANTWORT: 27 m
+
+FRAGE: Bilde einen Satz zur oberen Dreiecksgröße.
+SATZ: Oben steht W als gesuchter Prozentwert.
+EXTRA: Grundwert | unten
+
+FRAGE: Bilde einen Satz zum Abdecken von W.
+SATZ: Für W multipliziere ich G mit p.
+EXTRA: dividiere | addiere
+
+FRAGE: Bilde einen Satz zum Abdecken von G.
+SATZ: Für G dividiere ich W durch p.
+EXTRA: multipliziere | minus
+
+FRAGE: Bilde einen Satz zum Abdecken von p.
+SATZ: Für p dividiere ich W durch G.
+EXTRA: multipliziere | plus
+
+FRAGE: Bilde einen Satz zum Einsetzen von p.
+SATZ: Im Dreieck setze ich p als Dezimalzahl ein.
+EXTRA: Prozentzeichen | Grundwert
+
+=== ENDGEGNER ===
+HALLO: Tief im Berg bewahre ich, was vergessen wurde.
+HALLO: Zeig mir, woran du dich erinnerst.
+SIEG: Du hast so viel behalten. Der Nebel wird ein wenig heller.
+NIEDERLAGE: Ruh dich aus. Ich warte hier auf deinen nächsten Versuch.
+
+=== ZETTEL ===
+FRAGE: Bei 40 Karten sind 10 blau. Wie heißt die Größe 40?
+ANTWORT: Grundwert
+
+FRAGE: Wie viel Prozent entspricht das Ganze?
+ANTWORT: 100 %
+
+FRAGE: Bei 20 bunten Steinen sind 5 rot. Wie heißt die Größe 5?
+ANTWORT: Prozentwert
+
+FRAGE: Schreibe 25 % als Dezimalzahl.
+ANTWORT: 0,25
+
+FRAGE: Berechne 10 % von 50 €.
+ANTWORT: 5 €
+
+FRAGE: Berechne 50 % von 80 €.
+ANTWORT: 40 €
+
+FRAGE: Wie viel Prozent sind 5 von 20?
+ANTWORT: 25 %
+
+FRAGE: Wie viel Prozent sind 3 von 30?
+ANTWORT: 10 %
+
+FRAGE: Dreisatz: Wie viel sind 1 % von 200 €?
+ANTWORT: 2 €
+
+FRAGE: Dreisatz: Wie viel sind 10 % von 90 kg?
+ANTWORT: 9 kg
+
+FRAGE: Ein Wert steigt um 20 %. Auf wie viel Prozent steigt er?
+ANTWORT: 120 %
+
+FRAGE: Ein Wert steigt um 50 %. Welcher Faktor passt?
+ANTWORT: 1,5
+
+FRAGE: 80 € steigen um 25 %. Wie hoch ist der neue Wert?
+ANTWORT: 100 €
+
+FRAGE: Ein Wert sinkt um 20 %. Wie viel Prozent bleiben?
+ANTWORT: 80 %
+
+FRAGE: Ein Wert sinkt um 50 %. Welcher Faktor passt?
+ANTWORT: 0,5
+
+FRAGE: 100 € sinken um 10 %. Wie hoch ist der neue Wert?
+ANTWORT: 90 €
+
+FRAGE: Ein Preis von 40 € sinkt um 5 €. Wie hoch ist der neue Preis?
+ANTWORT: 35 €
+
+FRAGE: Von 20 Plätzen sind 10 frei. Wie viel Prozent sind frei?
+ANTWORT: 50 %
+
+FRAGE: Formeldreieck: Was ergibt G mal p?
+ANTWORT: W
+
+FRAGE: Formeldreieck: Was ergibt W geteilt durch G?
+ANTWORT: p

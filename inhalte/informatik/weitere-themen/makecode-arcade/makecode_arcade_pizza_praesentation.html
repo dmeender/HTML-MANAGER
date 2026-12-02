@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>MakeCode Arcade - Dein erstes Retro-Spiel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- reveal.js via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/black.css">
+
+  <style>
+    :root {
+      --bg0: #050816;
+      --bg1: #101b3f;
+      --cyan: #00e5ff;
+      --pink: #ff3bd4;
+      --yellow: #ffd84d;
+      --green: #59ff7a;
+      --sprite: #1e88e5;
+      --controller: #e53935;
+      --info: #fb8c00;
+      --food: #43a047;
+      --event: #8e24aa;
+      --panel: rgba(255,255,255,0.085);
+      --line: rgba(255,255,255,0.18);
+    }
+
+    html, body {
+      background: radial-gradient(circle at 50% 0%, var(--bg1) 0%, var(--bg0) 62%);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .reveal {
+      color: #f5f7ff;
+      font-size: clamp(22px, 2.25vw, 34px);
+    }
+
+    .reveal .slides {
+      text-align: left;
+    }
+
+    .reveal section {
+      padding: 18px 28px;
+      box-sizing: border-box;
+    }
+
+    .reveal h1,
+    .reveal h2,
+    .reveal h3 {
+      font-family: "Consolas", "Courier New", monospace;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(0,229,255,0.55);
+      margin-bottom: 0.45em;
+    }
+
+    .reveal h1 {
+      font-size: clamp(1.8em, 5vw, 3em);
+    }
+
+    .reveal h2 {
+      font-size: clamp(1.35em, 3.5vw, 2.1em);
+    }
+
+    .reveal h3 {
+      font-size: clamp(0.85em, 2vw, 1.1em);
+      color: var(--yellow);
+    }
+
+    .reveal p,
+    .reveal li {
+      line-height: 1.35;
+    }
+
+    .reveal ul {
+      margin-left: 1em;
+    }
+
+    .title-wrap {
+      min-height: 72vh;
+      display: grid;
+      align-content: center;
+      gap: 0.7rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--yellow);
+      font-size: 0.82em;
+      margin-top: 0;
+    }
+
+    .pixel-row {
+      font-size: clamp(2rem, 7vw, 5rem);
+      text-align: center;
+      filter: drop-shadow(0 0 12px rgba(255,255,255,0.35));
+      line-height: 1;
+      margin: 0.2em 0;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 0.75em;
+      box-shadow: 0 0 22px rgba(0,229,255,0.14);
+    }
+
+    .panel.glow {
+      border-color: rgba(0,229,255,0.8);
+      box-shadow: 0 0 28px rgba(0,229,255,0.32);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65em;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55em;
+      align-items: stretch;
+    }
+
+    .compact-list {
+      font-size: 0.74em;
+    }
+
+    .compact-list li {
+      margin: 0.28em 0;
+    }
+
+    .makeblock {
+      display: inline-block;
+      max-width: 100%;
+      color: white;
+      padding: 0.55em 0.8em;
+      border-radius: 14px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-weight: 700;
+      font-size: 0.62em;
+      line-height: 1.25;
+      box-shadow: inset 0 -5px rgba(0,0,0,0.23), 0 5px 0 rgba(0,0,0,0.32);
+      word-break: normal;
+    }
+
+    .sprite { background: var(--sprite); }
+    .controller { background: var(--controller); }
+    .info { background: var(--info); }
+    .food { background: var(--food); }
+    .event { background: var(--event); }
+
+    .block-stack {
+      display: grid;
+      gap: 0.45em;
+      justify-items: start;
+      margin: 0.45em 0;
+    }
+
+    .keyword {
+      color: var(--green);
+      background: rgba(89,255,122,0.13);
+      border: 1px solid rgba(89,255,122,0.25);
+      padding: 0.05em 0.35em;
+      border-radius: 0.35em;
+      font-family: "Consolas", "Courier New", monospace;
+      white-space: nowrap;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 0.3em;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 0.5em;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 2px solid var(--pink);
+      color: var(--pink);
+      border-radius: 999px;
+      padding: 0.28em 0.65em;
+      font-size: 0.5em;
+      font-weight: 700;
+      background: rgba(255,59,212,0.08);
+    }
+
+    .flow {
+      display: flex;
+      gap: 0.35em;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-align: center;
+      margin-top: 0.6em;
+    }
+
+    .step {
+      min-width: 6.3em;
+      flex: 1 1 6.3em;
+      max-width: 8.2em;
+      padding: 0.55em;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.18);
+      font-size: 0.58em;
+    }
+
+    .arrow {
+      color: var(--cyan);
+      font-size: 0.9em;
+      font-weight: 900;
+    }
+
+    .note {
+      border-left: 8px solid var(--yellow);
+      background: rgba(255,216,77,0.12);
+      border-radius: 14px;
+      padding: 0.65em 0.8em;
+      font-size: 0.72em;
+    }
+
+    .mini {
+      font-size: 0.62em;
+      opacity: 0.92;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .two-lines {
+      display: grid;
+      gap: 0.35em;
+    }
+
+    .simulator {
+      width: min(52vw, 390px);
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      border: 8px solid #20273f;
+      border-radius: 18px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        #111827;
+      background-size: 20px 20px;
+      position: relative;
+      box-shadow: 0 0 26px rgba(0,229,255,0.28);
+    }
+
+    .sim-player,
+    .sim-pizza {
+      position: absolute;
+      font-size: clamp(1.5rem, 4vw, 2.8rem);
+    }
+
+    .sim-player { left: 24%; top: 48%; }
+    .sim-pizza { right: 20%; top: 27%; }
+
+    .footer {
+      font-size: 0.46em;
+      color: #aebcff;
+      margin-top: 1em;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .reveal {
+        font-size: clamp(18px, 3.2vw, 27px);
+      }
+
+      .reveal section {
+        padding: 12px 18px;
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 0.5em;
+      }
+
+      .panel {
+        padding: 0.6em;
+      }
+
+      .compact-list {
+        font-size: 0.66em;
+      }
+
+      .makeblock {
+        font-size: 0.54em;
+        padding: 0.5em 0.65em;
+      }
+
+      .simulator {
+        width: min(72vw, 360px);
+      }
+
+      .step {
+        flex-basis: 7em;
+      }
+    }
+
+    @media (orientation: portrait) and (max-width: 900px) {
+      .reveal h1 {
+        font-size: 1.75em;
+      }
+
+      .reveal h2 {
+        font-size: 1.35em;
+      }
+
+      .pixel-row {
+        font-size: 2.4rem;
+      }
+
+      .title-wrap {
+        min-height: 65vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <section>
+    <div class="title-wrap">
+      <div class="pixel-row">🍕 🕹️ 👾</div>
+      <h1>MakeCode Arcade<br>Dein erstes Retro-Spiel</h1>
+      <p class="subtitle">Heute bauen wir ein Pizza-Sammel-Spiel.</p>
+      <div class="tag-row">
+        <span class="tag">Sprites</span>
+        <span class="tag">Steuerung</span>
+        <span class="tag">Ereignisse</span>
+        <span class="tag">Punkte</span>
+        <span class="tag">Countdown</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Was ist MakeCode Arcade?</h2>
+    <div class="grid-2">
+      <div class="panel glow">
+        <h3>Arcade ist eine Spiele-Werkstatt</h3>
+        <ul class="compact-list">
+          <li>Du programmierst mit Blöcken.</li>
+          <li>Der Simulator zeigt dein Spiel sofort.</li>
+          <li>Du erstellst eigene Figuren als Pixel-Art.</li>
+          <li>Die Spielfläche hat <span class="keyword">160 × 120</span> Pixel.</li>
+        </ul>
+      </div>
+      <div class="panel center">
+        <div class="simulator">
+          <div class="sim-player">🧑‍🚀</div>
+          <div class="sim-pizza">🍕</div>
+        </div>
+        <p class="mini">Simulator: testen, verbessern, erneut testen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Die wichtigsten Bereiche</h2>
+    <div class="grid-3">
+      <div class="panel">
+        <h3>Blöcke</h3>
+        <p class="mini">Hier findest du Kategorien wie <span class="keyword">Sprites</span>, <span class="keyword">Controller</span> und <span class="keyword">Info</span>.</p>
+      </div>
+      <div class="panel">
+        <h3>Arbeitsfläche</h3>
+        <p class="mini">Hier baust du dein Programm zusammen. Das Spiel beginnt im Block <span class="keyword">beim Start</span>.</p>
+      </div>
+      <div class="panel">
+        <h3>Simulator</h3>
+        <p class="mini">Hier prüfst du, ob Steuerung, Punkte und Ereignisse funktionieren.</p>
+      </div>
+    </div>
+    <p class="footer">Tipp: Kleine Änderungen sofort testen.</p>
+  </section>
+
+  <section>
+    <h2>Ziel: Pizza sammeln</h2>
+    <div class="flow">
+      <div class="step">Spieler<br>erstellen</div>
+      <div class="arrow">➜</div>
+      <div class="step">Tasten<br>aktivieren</div>
+      <div class="arrow">➜</div>
+      <div class="step">Pizza<br>erstellen</div>
+      <div class="arrow">➜</div>
+      <div class="step">Berührung<br>erkennen</div>
+      <div class="arrow">➜</div>
+      <div class="step">Punkte<br>geben</div>
+    </div>
+    <div class="pixel-row">🧑‍🚀 ➜ 🍕 ➜ ⭐</div>
+  </section>
+
+  <section>
+    <h2>Schritt 1: Sprites erschaffen</h2>
+    <p class="mini">Ein <span class="keyword">Sprite</span> ist ein Objekt im Spiel: Spieler, Pizza, Gegner oder Münze.</p>
+
+    <div class="block-stack">
+      <div class="makeblock sprite">setze mySprite auf Sprite von der Art Player</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>mySprite</h3>
+        <p class="mini">Das ist die Variable für den Spieler. Sie merkt sich, welches Objekt gesteuert wird.</p>
+      </div>
+      <div class="panel">
+        <h3>Art Player</h3>
+        <p class="mini">Die Art beschreibt die Rolle des Sprites. <span class="keyword">Player</span> bedeutet Spielfigur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pixel-Art: eigene Figur zeichnen</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Bild im Sprite-Block</h3>
+        <ul class="compact-list">
+          <li>Klicke auf das kleine Bild im Block.</li>
+          <li>Zeichne eine einfache Figur.</li>
+          <li>Nutze wenige Farben und klare Formen.</li>
+          <li>Retro-Spiele leben von einfachen Pixeln.</li>
+        </ul>
+      </div>
+      <div class="panel center glow">
+        <div class="pixel-row">⬛⬛🟦⬛⬛<br>⬛🟦🟨🟦⬛<br>⬛⬛🟦⬛⬛</div>
+        <p class="mini">Nicht perfekt zeichnen — erkennbar zeichnen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Schritt 2: Steuerung</h2>
+    <p class="mini">Der Controller-Block verbindet deinen Spieler mit den Pfeiltasten.</p>
+
+    <div class="block-stack">
+      <div class="makeblock controller">bewege mySprite mit Tasten</div>
+    </div>
+
+    <div class="panel glow center">
+      <div class="pixel-row">⬅️ ⬆️ ⬇️ ➡️</div>
+      <p class="mini">Wichtig: Der Block muss auf dieselbe Variable zeigen: <span class="keyword">mySprite</span>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Schritt 3: Pizza als Sammelobjekt</h2>
+    <p class="mini">Für die Pizza verwenden wir eine neue Variable und die Sprite-Art <span class="keyword">Food</span>.</p>
+
+    <div class="block-stack">
+      <div class="makeblock food">setze pizza auf Sprite von der Art Food</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>pizza</h3>
+        <p class="mini">Diese Variable merkt sich das Sammelobjekt.</p>
+      </div>
+      <div class="panel">
+        <h3>Art Food</h3>
+        <p class="mini">Damit kann MakeCode später erkennen: Der Spieler berührt etwas Essbares.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pizza zufällig platzieren</h2>
+    <p class="mini">Damit das Spiel spannend bleibt, soll die Pizza immer wieder an eine neue Position springen.</p>
+
+    <div class="block-stack">
+      <div class="makeblock food">setze pizza Position auf zufällige Position</div>
+    </div>
+
+    <div class="note">
+      Gute Spielregel: Nach jedem Einsammeln erscheint die Pizza an einer anderen Stelle.
+    </div>
+  </section>
+
+  <section>
+    <h2>Schritt 4: Ereignisse</h2>
+    <p class="mini">Ein Ereignis startet automatisch, wenn im Spiel etwas passiert.</p>
+
+    <div class="block-stack">
+      <div class="makeblock event">auf Sprite von der Art Player überlappt mit otherSprite von der Art Food</div>
+    </div>
+
+    <div class="panel">
+      <p class="mini">
+        Bedeutung: Sobald ein Sprite der Art <span class="keyword">Player</span> ein Sprite der Art
+        <span class="keyword">Food</span> berührt, werden die Blöcke im Ereignis ausgeführt.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Was passiert beim Einsammeln?</h2>
+    <div class="block-stack">
+      <div class="makeblock event">auf Sprite von der Art Player überlappt mit otherSprite von der Art Food</div>
+      <div class="makeblock info">ändere Punktzahl um 1</div>
+      <div class="makeblock food">setze pizza Position auf zufällige Position</div>
+    </div>
+
+    <div class="note">
+      Spiellogik: Berührung erkennen → Punkt geben → Pizza neu platzieren.
+    </div>
+  </section>
+
+  <section>
+    <h2>Schritt 5: Punkte & Zeit</h2>
+    <p class="mini">Die Kategorie <span class="keyword">Info</span> zeigt Spielstand, Leben und Zeit an.</p>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="makeblock info">ändere Punktzahl um 1</div>
+        <p class="mini">Kommt in das Überlappungs-Ereignis.</p>
+      </div>
+      <div class="panel">
+        <div class="makeblock info">starte Countdown 30</div>
+        <p class="mini">Kommt in <span class="keyword">beim Start</span>.</p>
+      </div>
+    </div>
+
+    <div class="pixel-row">⭐ ⏱️</div>
+  </section>
+
+  <section>
+    <h2>Programmstruktur</h2>
+    <div class="grid-2">
+      <div class="panel glow">
+        <h3>beim Start</h3>
+        <div class="two-lines">
+          <div class="makeblock sprite">setze mySprite auf Sprite von der Art Player</div>
+          <div class="makeblock controller">bewege mySprite mit Tasten</div>
+          <div class="makeblock food">setze pizza auf Sprite von der Art Food</div>
+          <div class="makeblock info">starte Countdown 30</div>
+        </div>
+      </div>
+      <div class="panel glow">
+        <h3>Ereignis</h3>
+        <div class="two-lines">
+          <div class="makeblock event">Player überlappt mit Food</div>
+          <div class="makeblock info">ändere Punktzahl um 1</div>
+          <div class="makeblock food">setze pizza Position auf zufällige Position</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Debugging: Wenn etwas nicht klappt</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Problem</h3>
+        <ul class="compact-list">
+          <li>Figur bewegt sich nicht.</li>
+          <li>Pizza gibt keine Punkte.</li>
+          <li>Countdown startet nicht.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Prüfen</h3>
+        <ul class="compact-list">
+          <li>Ist die richtige Variable ausgewählt?</li>
+          <li>Stimmen die Sprite-Arten?</li>
+          <li>Liegt der Block im richtigen Bereich?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mini-Check</h2>
+    <div class="panel glow">
+      <p class="mini">Welche Aussage ist richtig?</p>
+      <p class="fragment mini">A: <span class="keyword">Food</span> ist der Spieler.</p>
+      <p class="fragment mini">B: <span class="keyword">bewege mySprite mit Tasten</span> gehört zur Steuerung.</p>
+      <p class="fragment mini">C: <span class="keyword">starte Countdown</span> gehört zu Sprites.</p>
+    </div>
+    <p class="fragment center">✅ Richtig: B</p>
+  </section>
+
+  <section>
+    <h2>Zusammenfassung</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <ul class="compact-list">
+          <li><span class="keyword">Sprites</span> sind Objekte im Spiel.</li>
+          <li><span class="keyword">Player</span> ist die gesteuerte Spielfigur.</li>
+          <li><span class="keyword">Food</span> ist unser Sammelobjekt.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <ul class="compact-list">
+          <li><span class="keyword">Controller</span> bewegt den Spieler.</li>
+          <li><span class="keyword">Ereignisse</span> reagieren auf Berührungen.</li>
+          <li><span class="keyword">Info</span> verwaltet Punkte und Countdown.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Deine Aufgabe</h2>
+    <div class="note">
+      <h3>Erweitere dein Pizza-Spiel</h3>
+      <ul class="compact-list">
+        <li>Füge einen Sound beim Einsammeln hinzu.</li>
+        <li>Gestalte eigene Pixel-Art für Spieler und Pizza.</li>
+        <li>Baue eine Tilemap als Spielfeld.</li>
+        <li>Bonus: Füge Gegner, Leben oder Power-Ups hinzu.</li>
+      </ul>
+    </div>
+    <div class="pixel-row">🚀 🍕 🎮</div>
+  </section>
+
+  <section>
+    <div class="title-wrap">
+      <div class="pixel-row">🍕 ⭐ 🕹️</div>
+      <h2>Jetzt bist du dran!</h2>
+      <p class="subtitle">Öffne MakeCode Arcade und baue dein erstes Retro-Spiel.</p>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    center: true,
+    transition: "slide",
+    backgroundTransition: "fade",
+    width: 1100,
+    height: 720,
+    margin: 0.04,
+    minScale: 0.45,
+    maxScale: 1.3,
+    touch: true
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243d">
+  <title>Das Induktionsproblem – Karteikartenquiz</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#10243d;background:#edf3f7}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#dceef0,transparent 38%),linear-gradient(145deg,#f6fafb,#e8eff5);display:grid;place-items:center;padding:24px}.app{width:min(100%,760px)}header{text-align:center;margin-bottom:28px}.eyebrow{color:#126a70;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.08;margin:10px 0;color:#10243d}header p{margin:0;color:#53677b}.status{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px;font-weight:700;font-size:.95rem}.count{color:#126a70}.progress{height:10px;border-radius:100px;background:#d1e0e8;overflow:hidden;margin-bottom:22px}.progress span{display:block;height:100%;width:10%;border-radius:inherit;background:linear-gradient(90deg,#1e8c87,#83bd71);transition:width .25s}.card{width:100%;min-height:340px;border:0;border-radius:24px;padding:clamp(24px,5vw,44px);background:#fff;box-shadow:0 18px 55px #163a5730;cursor:pointer;text-align:left;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 23px 60px #163a573b}.card:focus-visible,button:focus-visible{outline:3px solid #d08029;outline-offset:4px}.card.answer{background:#12394d;color:#fff}.tag{display:inline-block;width:fit-content;border-radius:100px;padding:7px 12px;background:#e3f3ef;color:#176e67;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.answer .tag{background:#d9efe0;color:#145145}.card-main{font-size:clamp(1.3rem,3.2vw,2rem);font-weight:750;line-height:1.4;max-width:32ch}.answer .card-main{font-size:clamp(1.15rem,2.7vw,1.55rem);font-weight:550;max-width:55ch}.hint{font-size:.9rem;opacity:.7;font-weight:650}.controls{display:flex;gap:12px;justify-content:space-between;margin-top:22px}.controls button{border:0;border-radius:14px;padding:13px 19px;font:inherit;font-weight:750;cursor:pointer;min-height:48px}.secondary{background:#fff;color:#173c50;box-shadow:0 4px 18px #163a571c}.primary{background:#126a70;color:#fff}.controls button:hover:not(:disabled){filter:brightness(.94)}.controls button:disabled{opacity:.42;cursor:not-allowed}.footer{text-align:center;color:#647789;font-size:.82rem;margin-top:22px}@media(max-width:520px){body{padding:18px}.card{min-height:390px}.controls{flex-wrap:wrap}.controls button{flex:1}.controls #restart{order:3;flex-basis:100%}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header><div class="eyebrow">Werte und Normen · Klasse 10</div><h1>Das Induktionsproblem</h1><p>Denke erst selbst nach. Klicke dann auf die Karte, um die Musterlösung zu sehen.</p></header>
+    <div class="status"><span id="position">Karte 1 von 10</span><span class="count" id="revealed">0 von 10 Lösungen angesehen</span></div>
+    <div class="progress" role="progressbar" aria-label="Fortschritt durch die Karten" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><span id="progress-fill"></span></div>
+    <button class="card" id="card" type="button" aria-label="Karte umdrehen" aria-pressed="false"><span class="tag" id="tag">Frage · Grundlagen</span><span class="card-main" id="content"></span><span class="hint" id="hint">Klicken oder Enter drücken: Lösung zeigen ↻</span></button>
+    <nav class="controls" aria-label="Kartensteuerung"><button class="secondary" id="previous" type="button">← Zurück</button><button class="secondary" id="restart" type="button">↺ Neustart</button><button class="primary" id="next" type="button">Weiter →</button></nav>
+    <div class="footer">Auch ohne Internetverbindung nutzbar · Mit Tab und Enter bedienbar</div>
+  </main>
+  <script>
+    "use strict";
+    const cards = [
+      {group:"Grundlagen",question:"Was versteht man unter Induktion? Erkläre den Begriff in eigenen Worten.",answer:"Induktion bedeutet: Aus einzelnen Beobachtungen wird eine allgemeine Aussage oder Regel abgeleitet."},
+      {group:"Grundlagen",question:"Wie gelangen Wissenschaftler durch einzelne Beobachtungen zu allgemeinen Aussagen?",answer:"Sie untersuchen mehrere Fälle, erkennen eine Gemeinsamkeit und formulieren daraus eine allgemeine Vermutung oder Regel. Diese kann anschließend weiter geprüft werden."},
+      {group:"Grundlagen",question:"Warum können einzelne Beobachtungen eine allgemeine Aussage nicht mit absoluter Sicherheit beweisen?",answer:"Eine allgemeine Aussage betrifft auch Fälle, die noch nicht beobachtet wurden. Selbst viele passende Beobachtungen schließen eine spätere Ausnahme nicht sicher aus."},
+      {group:"Anwendung",question:"Du beobachtest zehn weiße Schwäne. Darfst du daraus schließen, dass alle Schwäne weiß sind? Begründe.",answer:"Du kannst vermuten, dass Schwäne weiß sind. Sicher beweisen kannst du es damit nicht: Ein einziger andersfarbiger Schwan würde die Aussage „Alle Schwäne sind weiß“ widerlegen."},
+      {group:"Anwendung",question:"Ein Schüler sagt: „Die Sonne ist bisher jeden Morgen aufgegangen. Deshalb wird sie auch morgen aufgehen.“ Inwiefern handelt es sich hierbei um einen Induktionsschluss?",answer:"Er schließt von vielen bisherigen Beobachtungen auf ein zukünftiges Ereignis. Die Vergangenheit macht die Erwartung gut begründet, beweist sie aber nicht allein logisch."},
+      {group:"Anwendung",question:"Ein Wissenschaftler untersucht 1.000 Metalle und stellt fest, dass sie sich bei Wärme ausdehnen. Kann er daraus sicher schließen, dass sich alle Metalle bei Wärme ausdehnen? Erkläre.",answer:"Nein. Die 1.000 Beobachtungen stützen die Vermutung stark. Sie beweisen jedoch nicht mit absoluter Sicherheit, dass jedes Metall unter allen Bedingungen genauso reagiert."},
+      {group:"Reflexion",question:"Warum kann bereits eine einzige neue Beobachtung ausreichen, um eine allgemeine Aussage zu widerlegen?",answer:"Eine Aussage wie „Alle X sind Y“ gilt für jeden einzelnen Fall. Ein gesicherter Fall, bei dem X nicht Y ist, zeigt, dass die Aussage in dieser Form falsch ist."},
+      {group:"Reflexion",question:"Wenn wissenschaftliche Aussagen nie vollständig sicher sind, warum ist die Induktion für die Wissenschaft trotzdem wichtig?",answer:"Sie hilft, aus Beobachtungen Muster, Hypothesen und Vorhersagen zu gewinnen. Diese lassen sich prüfen und bei neuen Erkenntnissen verbessern."},
+      {group:"Reflexion",question:"Ist eine Aussage, die durch 1.000 Beobachtungen bestätigt wurde, glaubwürdiger als eine Aussage, die nur durch zehn Beobachtungen bestätigt wurde? Begründe deine Meinung.",answer:"Oft ja, wenn die Beobachtungen zuverlässig und vielfältig sind. Entscheidend ist auch, wie die Fälle ausgewählt wurden. Selbst 1.000 Bestätigungen sind kein absoluter Beweis."},
+      {group:"Diskussion",question:"Können wir überhaupt sicheres Wissen über die Welt erlangen, wenn wir uns auf unsere Beobachtungen nicht vollständig verlassen können? Diskutiert.",answer:"Mögliche Antwort: Absolut sichere allgemeine Aussagen über die erfahrbare Welt sind schwer zu begründen. Trotzdem können wir gut geprüftes, verlässliches Wissen gewinnen und es bei Gegenbeispielen korrigieren. Andere begründete Positionen sind möglich."}
+    ];
+    let index=0, flipped=false;
+    const seen=new Set();
+    const el=id=>document.getElementById(id);
+    function render(){
+      const item=cards[index];
+      el("position").textContent=`Karte ${index+1} von ${cards.length}`;
+      el("revealed").textContent=`${seen.size} von ${cards.length} Lösungen angesehen`;
+      el("progress-fill").style.width=`${(index+1)/cards.length*100}%`;
+      document.querySelector(".progress").setAttribute("aria-valuenow",String(index+1));
+      el("card").classList.toggle("answer",flipped);
+      el("card").setAttribute("aria-pressed",String(flipped));
+      el("card").setAttribute("aria-label",flipped?"Karte umdrehen und Frage zeigen":"Karte umdrehen und Lösung zeigen");
+      el("tag").textContent=`${flipped?"Musterlösung":"Frage"} · ${item.group}`;
+      el("content").textContent=flipped?item.answer:item.question;
+      el("hint").textContent=flipped?"Klicken oder Enter drücken: Frage zeigen ↻":"Klicken oder Enter drücken: Lösung zeigen ↻";
+      el("previous").disabled=index===0;
+      el("next").disabled=index===cards.length-1;
+    }
+    el("card").addEventListener("click",()=>{flipped=!flipped;if(flipped)seen.add(index);render()});
+    el("previous").addEventListener("click",()=>{if(index>0){index--;flipped=false;render()}});
+    el("next").addEventListener("click",()=>{if(index<cards.length-1){index++;flipped=false;render()}});
+    el("restart").addEventListener("click",()=>{index=0;flipped=false;seen.clear();render();el("card").focus()});
+    render();
+  </script>
+</body>
+</html>

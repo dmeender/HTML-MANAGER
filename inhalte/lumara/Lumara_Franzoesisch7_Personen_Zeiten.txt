@@ -1,0 +1,856 @@
+PAKET: Französisch Klasse 7 – Personen und Zeiten
+KENNUNG: franzoesisch7-personen-zeiten
+FACH: Französisch
+ZEITDRUCK: normal
+SPIELSPRACHE: deutsch
+
+=== TRAINER 1 ===
+NAME: Maren
+THEMA: Personen beschreiben: Aussehen und Eigenschaften
+HALLO: Mein Netz ist bereit. Beschreibe die Menschen an der Bucht!
+SIEG: Du hast einen guten Blick für Menschen.
+NIEDERLAGE: Schau noch einmal genau hin. Du schaffst das!
+REVANCHE: Da bist du wieder. Zeig mir, was du entdeckt hast!
+
+FRAGE: Wie heißt „groß“ auf Französisch?
+ANTWORT: grand
+FALSCH: petit | jeune | vieux
+FORM: auswahl
+
+FRAGE: Wie heißt „klein“ auf Französisch?
+ANTWORT: petit
+FALSCH: grand | blond | fort
+FORM: auswahl
+
+FRAGE: Wie heißt „jung“ auf Französisch?
+ANTWORT: jeune
+FALSCH: vieux | grand | brun
+FORM: auswahl
+
+FRAGE: Wie heißt „alt“ auf Französisch?
+ANTWORT: vieux
+FALSCH: jeune | petit | mince
+FORM: auswahl
+
+FRAGE: Er ist blond. Ergänze: Il est ___.
+ANTWORT: blond
+FALSCH: brune | petite | grand
+FORM: auswahl
+
+FRAGE: Sie ist blond. Ergänze: Elle est ___.
+ANTWORT: blonde
+FALSCH: blond | brun | grande
+FORM: auswahl
+
+FRAGE: Er hat blaue Augen: Il a les yeux ___.
+ANTWORT: bleus
+FALSCH: bleu | verts | bruns
+FORM: auswahl
+
+FRAGE: Sie hat braune Haare: Elle a les cheveux ___.
+ANTWORT: bruns
+FALSCH: brunes | blonds | courts
+FORM: auswahl
+
+FRAGE: Sie ist freundlich: Elle est ___.
+ANTWORT: gentille
+FALSCH: gentil | méchant | petit
+FORM: auswahl
+
+FRAGE: Er ist sportlich: Il est ___.
+ANTWORT: sportif
+FALSCH: sportive | timide | gentille
+FORM: auswahl
+
+FRAGE: Wie heißt „schüchtern“ auf Französisch?
+ANTWORT: timide
+FORM: eintippen
+
+FRAGE: Wie heißt „stark“ auf Französisch?
+ANTWORT: fort
+FORM: eintippen
+
+FRAGE: Er ist lustig. Ergänze: Il est ___.
+ANTWORT: drôle
+FORM: eintippen
+
+FRAGE: Sie ist groß. Ergänze: Elle est ___.
+ANTWORT: grande
+FORM: eintippen
+
+FRAGE: Wie heißt „kurze Haare“ auf Französisch?
+ANTWORT: les cheveux courts
+FORM: eintippen
+
+FRAGE: Bilde den Satz: „Er ist sehr groß.“
+SATZ: Il est très grand.
+EXTRA: elle | petit
+
+FRAGE: Bilde den Satz: „Sie hat grüne Augen.“
+SATZ: Elle a les yeux verts.
+EXTRA: bleus | est
+
+FRAGE: Bilde den Satz: „Mein Bruder ist sehr lustig.“
+SATZ: Mon frère est très drôle.
+EXTRA: sœur | petit
+
+FRAGE: Bilde den Satz: „Ihre Haare sind sehr lang.“
+SATZ: Ses cheveux sont très longs.
+EXTRA: courts | a
+
+FRAGE: Bilde den Satz: „Das Mädchen ist ziemlich schüchtern.“
+SATZ: La fille est assez timide.
+EXTRA: garçon | grand
+
+=== TRAINER 2 ===
+NAME: Noé
+THEMA: Kleidung: Kleidungsstücke und Farben
+HALLO: Unter meiner Kapuze verstecken sich viele Kleidungswörter.
+SIEG: Du kennst dich gut mit Kleidung aus.
+NIEDERLAGE: Der Wald wartet. Versuch es noch einmal!
+REVANCHE: Meine Kapuze sitzt. Bist du bereit?
+
+FRAGE: Wie heißt „Hemd“ auf Französisch?
+ANTWORT: une chemise
+FALSCH: un pantalon | une robe | un manteau
+FORM: auswahl
+
+FRAGE: Wie heißt „Hose“ auf Französisch?
+ANTWORT: un pantalon
+FALSCH: une jupe | une veste | un chapeau
+FORM: auswahl
+
+FRAGE: Wie heißt „Kleid“ auf Französisch?
+ANTWORT: une robe
+FALSCH: une chemise | un pull | des chaussures
+FORM: auswahl
+
+FRAGE: Wie heißt „Rock“ auf Französisch?
+ANTWORT: une jupe
+FALSCH: un pantalon | une robe | un manteau
+FORM: auswahl
+
+FRAGE: Wie heißt „Schuhe“ auf Französisch?
+ANTWORT: des chaussures
+FALSCH: des chaussettes | des lunettes | des gants
+FORM: auswahl
+
+FRAGE: Wie heißt „Mantel“ auf Französisch?
+ANTWORT: un manteau
+FALSCH: un chapeau | un pull | un pantalon
+FORM: auswahl
+
+FRAGE: Er trägt ein T-Shirt: Il porte ___.
+ANTWORT: un tee-shirt
+FALSCH: une jupe | des bottes | une robe
+FORM: auswahl
+
+FRAGE: Sie trägt eine rote Jacke: Elle porte une veste ___.
+ANTWORT: rouge
+FALSCH: rouges | vert | bleus
+FORM: auswahl
+
+FRAGE: Blaue Schuhe heißen ___.
+ANTWORT: des chaussures bleues
+FALSCH: des chaussures bleus | des chaussettes bleues | des chaussures rouges
+FORM: auswahl
+
+FRAGE: Ein grüner Pullover heißt ___.
+ANTWORT: un pull vert
+FALSCH: un pull verte | une robe verte | un manteau rouge
+FORM: auswahl
+
+FRAGE: Wie heißt „Mütze“ auf Französisch?
+ANTWORT: un bonnet
+FORM: eintippen
+
+FRAGE: Wie heißt „Socken“ auf Französisch?
+ANTWORT: des chaussettes
+FORM: eintippen
+
+FRAGE: Er trägt einen Hut: Il porte ___.
+ANTWORT: un chapeau
+FORM: eintippen
+
+FRAGE: Sie trägt einen Schal: Elle porte ___.
+ANTWORT: une écharpe
+FORM: eintippen
+
+FRAGE: Wie heißt „schwarze Hose“ auf Französisch?
+ANTWORT: un pantalon noir
+FORM: eintippen
+
+FRAGE: Bilde den Satz: „Sie trägt ein blaues Kleid.“
+SATZ: Elle porte une robe bleue.
+EXTRA: bleu | jupe
+
+FRAGE: Bilde den Satz: „Er trägt einen roten Mantel.“
+SATZ: Il porte un manteau rouge.
+EXTRA: verte | robe
+
+FRAGE: Bilde den Satz: „Meine Schwester trägt weiße Schuhe.“
+SATZ: Ma sœur porte des chaussures blanches.
+EXTRA: blancs | frère
+
+FRAGE: Bilde den Satz: „Heute trage ich einen grünen Pullover.“
+SATZ: Aujourd’hui je porte un pull vert.
+EXTRA: portes | robe
+
+FRAGE: Bilde den Satz: „Der Junge trägt eine schwarze Mütze.“
+SATZ: Le garçon porte un bonnet noir.
+EXTRA: fille | noire
+
+=== TRAINER 3 ===
+NAME: Lina
+THEMA: Verben im Präsens: être, avoir, aller und faire
+HALLO: In meinem Korb liegen Verben. Such die passende Form!
+SIEG: Alle Verbformen sind an ihrem Platz.
+NIEDERLAGE: Sammle noch ein paar Formen und komm wieder.
+REVANCHE: Mein Korb ist wieder offen. Los geht’s!
+
+FRAGE: Ich bin: je ___.
+ANTWORT: suis
+FALSCH: es | est | sommes
+FORM: auswahl
+
+FRAGE: Du bist: tu ___.
+ANTWORT: es
+FALSCH: suis | est | êtes
+FORM: auswahl
+
+FRAGE: Wir sind: nous ___.
+ANTWORT: sommes
+FALSCH: sont | êtes | suis
+FORM: auswahl
+
+FRAGE: Ich habe: j’___.
+ANTWORT: ai
+FALSCH: as | a | avons
+FORM: auswahl
+
+FRAGE: Sie haben: ils ___.
+ANTWORT: ont
+FALSCH: a | avez | avons
+FORM: auswahl
+
+FRAGE: Du gehst: tu ___.
+ANTWORT: vas
+FALSCH: vais | va | allez
+FORM: auswahl
+
+FRAGE: Wir gehen: nous ___.
+ANTWORT: allons
+FALSCH: allez | vont | vais
+FORM: auswahl
+
+FRAGE: Er macht: il ___.
+ANTWORT: fait
+FALSCH: fais | font | faites
+FORM: auswahl
+
+FRAGE: Ihr macht: vous ___.
+ANTWORT: faites
+FALSCH: fais | fait | font
+FORM: auswahl
+
+FRAGE: Sie geht: elle ___.
+ANTWORT: va
+FALSCH: vais | vas | vont
+FORM: auswahl
+
+FRAGE: Ich gehe: je ___.
+ANTWORT: vais
+FORM: eintippen
+
+FRAGE: Sie sind: elles ___.
+ANTWORT: sont
+FORM: eintippen
+
+FRAGE: Wir haben: nous ___.
+ANTWORT: avons
+FORM: eintippen
+
+FRAGE: Du machst: tu ___.
+ANTWORT: fais
+FORM: eintippen
+
+FRAGE: Ihr seid: vous ___.
+ANTWORT: êtes
+FORM: eintippen
+
+FRAGE: Bilde den Satz: „Wir sind heute im Wald.“
+SATZ: Nous sommes dans la forêt aujourd’hui.
+EXTRA: êtes | ville
+
+FRAGE: Bilde den Satz: „Ich habe einen kleinen grünen Korb.“
+SATZ: J’ai un petit panier vert.
+EXTRA: as | grand
+
+FRAGE: Bilde den Satz: „Du gehst mit deiner Schwester.“
+SATZ: Tu vas avec ta sœur.
+EXTRA: vais | frère
+
+FRAGE: Bilde den Satz: „Sie machen heute einen Kuchen.“
+SATZ: Ils font un gâteau aujourd’hui.
+EXTRA: fait | pain
+
+FRAGE: Bilde den Satz: „Ihr habt zwei rote Bücher.“
+SATZ: Vous avez deux livres rouges.
+EXTRA: avons | bleus
+
+=== TRAINER 4 ===
+NAME: Sami
+THEMA: Passé composé mit avoir
+HALLO: Mein Spiegel zeigt, was gestern passiert ist.
+SIEG: Du hast die Vergangenheit klar erkannt.
+NIEDERLAGE: Ein Blick zurück hilft. Versuche es wieder!
+REVANCHE: Der Spiegel zeigt neue Erinnerungen.
+
+FRAGE: J’ai ___ (manger) une pomme.
+ANTWORT: mangé
+FALSCH: manger | mange | mangeons
+FORM: auswahl
+
+FRAGE: Tu as ___ (regarder) le film.
+ANTWORT: regardé
+FALSCH: regarder | regardes | regardons
+FORM: auswahl
+
+FRAGE: Il a ___ (jouer) au foot.
+ANTWORT: joué
+FALSCH: jouer | joue | jouons
+FORM: auswahl
+
+FRAGE: Nous avons ___ (parler) français.
+ANTWORT: parlé
+FALSCH: parler | parlons | parles
+FORM: auswahl
+
+FRAGE: Vous avez ___ (finir) le travail.
+ANTWORT: fini
+FALSCH: finir | finis | finissons
+FORM: auswahl
+
+FRAGE: Elles ont ___ (choisir) une robe.
+ANTWORT: choisi
+FALSCH: choisir | choisissent | choisis
+FORM: auswahl
+
+FRAGE: J’ai ___ (prendre) le bus.
+ANTWORT: pris
+FALSCH: prendre | prends | prend
+FORM: auswahl
+
+FRAGE: Elle a ___ (voir) son ami.
+ANTWORT: vu
+FALSCH: voir | voit | vois
+FORM: auswahl
+
+FRAGE: Nous avons ___ (faire) un dessin.
+ANTWORT: fait
+FALSCH: faire | fais | font
+FORM: auswahl
+
+FRAGE: Ils ont ___ (lire) un livre.
+ANTWORT: lu
+FALSCH: lire | lis | lit
+FORM: auswahl
+
+FRAGE: J’ai ___ (écouter) la radio.
+ANTWORT: écouté
+FORM: eintippen
+
+FRAGE: Tu as ___ (vendre) ton vélo.
+ANTWORT: vendu
+FORM: eintippen
+
+FRAGE: Elle a ___ (attendre) le train.
+ANTWORT: attendu
+FORM: eintippen
+
+FRAGE: Nous avons ___ (écrire) une lettre.
+ANTWORT: écrit
+FORM: eintippen
+
+FRAGE: Ils ont ___ (boire) de l’eau.
+ANTWORT: bu
+FORM: eintippen
+
+FRAGE: Bilde den Satz: „Ich habe gestern einen Film angeschaut.“
+SATZ: J’ai regardé un film hier.
+EXTRA: regarde | demain
+
+FRAGE: Bilde den Satz: „Sie hat ein Buch gelesen.“
+SATZ: Elle a lu un livre.
+EXTRA: lire | ont
+
+FRAGE: Bilde den Satz: „Wir haben ein Lied gesungen.“
+SATZ: Nous avons chanté une chanson.
+EXTRA: chanter | avez
+
+FRAGE: Bilde den Satz: „Du hast die Tür geöffnet.“
+SATZ: Tu as ouvert la porte.
+EXTRA: ouvres | avons
+
+FRAGE: Bilde den Satz: „Sie haben den Kuchen gegessen.“
+SATZ: Ils ont mangé le gâteau.
+EXTRA: mangent | est
+
+=== TRAINER 5 ===
+NAME: Éva
+THEMA: Passé composé mit être und Angleichung
+HALLO: Der Wind trägt Geschichten von gestern heran.
+SIEG: Du hast jede Bewegung richtig verfolgt.
+NIEDERLAGE: Atme durch und probiere es erneut!
+REVANCHE: Ich bin wieder gelandet. Und du?
+
+FRAGE: Elle est ___ (aller) au parc.
+ANTWORT: allée
+FALSCH: allé | aller | allés
+FORM: auswahl
+
+FRAGE: Il est ___ (aller) au cinéma.
+ANTWORT: allé
+FALSCH: allée | allés | aller
+FORM: auswahl
+
+FRAGE: Ils sont ___ (arriver) tôt.
+ANTWORT: arrivés
+FALSCH: arrivé | arrivées | arriver
+FORM: auswahl
+
+FRAGE: Elles sont ___ (partir) ensemble.
+ANTWORT: parties
+FALSCH: partis | partie | partir
+FORM: auswahl
+
+FRAGE: Nous (zwei Mädchen) sommes ___ (rentrer).
+ANTWORT: rentrées
+FALSCH: rentrés | rentrée | rentrer
+FORM: auswahl
+
+FRAGE: Mon frère est ___ (venir).
+ANTWORT: venu
+FALSCH: venue | venus | venir
+FORM: auswahl
+
+FRAGE: Ma sœur est ___ (venir).
+ANTWORT: venue
+FALSCH: venu | venues | venir
+FORM: auswahl
+
+FRAGE: Les garçons sont ___ (tomber).
+ANTWORT: tombés
+FALSCH: tombé | tombées | tomber
+FORM: auswahl
+
+FRAGE: La fille est ___ (sortir).
+ANTWORT: sortie
+FALSCH: sorti | sorties | sortir
+FORM: auswahl
+
+FRAGE: Les filles sont ___ (entrer).
+ANTWORT: entrées
+FALSCH: entrés | entrée | entrer
+FORM: auswahl
+
+FRAGE: Il est ___ (rester) ici.
+ANTWORT: resté
+FORM: eintippen
+
+FRAGE: Elle est ___ (monter) dans le bus.
+ANTWORT: montée
+FORM: eintippen
+
+FRAGE: Ils sont ___ (descendre) du train.
+ANTWORT: descendus
+FORM: eintippen
+
+FRAGE: Elle est ___ (naître) en mai.
+ANTWORT: née
+FORM: eintippen
+
+FRAGE: Nous (zwei Jungen) sommes ___ (partir).
+ANTWORT: partis
+FORM: eintippen
+
+FRAGE: Bilde den Satz: „Sie ist gestern Morgen angekommen.“
+SATZ: Elle est arrivée hier matin.
+EXTRA: arrivé | a
+
+FRAGE: Bilde den Satz: „Er ist nach Hause gegangen.“
+SATZ: Il est allé à la maison.
+EXTRA: allée | a
+
+FRAGE: Bilde den Satz: „Die Mädchen sind sehr früh gegangen.“
+SATZ: Les filles sont parties très tôt.
+EXTRA: partis | ont
+
+FRAGE: Bilde den Satz: „Mein Bruder ist im Park geblieben.“
+SATZ: Mon frère est resté au parc.
+EXTRA: restée | a
+
+FRAGE: Bilde den Satz: „Wir Mädchen sind sehr spät zurückgekommen.“
+SATZ: Nous sommes rentrées très tard.
+EXTRA: rentrés | avons
+
+=== TRAINER 6 ===
+NAME: Luc
+THEMA: Futur composé: Pläne mit aller und Infinitiv
+HALLO: Meine Uhr zeigt die nächsten Pläne.
+SIEG: Du kannst gut in die Zukunft schauen.
+NIEDERLAGE: Die nächste Runde wartet auf dich.
+REVANCHE: Die Zahnräder drehen sich wieder. Bereit?
+
+FRAGE: Je ___ (aller) jouer demain.
+ANTWORT: vais
+FALSCH: vas | va | allons
+FORM: auswahl
+
+FRAGE: Tu ___ (aller) lire ce soir.
+ANTWORT: vas
+FALSCH: vais | va | allez
+FORM: auswahl
+
+FRAGE: Il ___ (aller) partir lundi.
+ANTWORT: va
+FALSCH: vas | vont | vais
+FORM: auswahl
+
+FRAGE: Nous ___ (aller) manger bientôt.
+ANTWORT: allons
+FALSCH: allez | vont | vais
+FORM: auswahl
+
+FRAGE: Vous ___ (aller) visiter Paris.
+ANTWORT: allez
+FALSCH: allons | vont | va
+FORM: auswahl
+
+FRAGE: Elles ___ (aller) chanter.
+ANTWORT: vont
+FALSCH: va | allez | allons
+FORM: auswahl
+
+FRAGE: Nach „je vais“ folgt ein ___.
+ANTWORT: infinitif
+FALSCH: participe passé | adjectif | article
+FORM: auswahl
+
+FRAGE: Sie wird morgen schwimmen: Elle va ___.
+ANTWORT: nager
+FALSCH: nagé | nage | nages
+FORM: auswahl
+
+FRAGE: Wir werden arbeiten: Nous allons ___.
+ANTWORT: travailler
+FALSCH: travaillé | travaillons | travaillez
+FORM: auswahl
+
+FRAGE: Ihr werdet wählen: Vous allez ___.
+ANTWORT: choisir
+FALSCH: choisi | choisissez | choisissent
+FORM: auswahl
+
+FRAGE: Ich werde schlafen: Je vais ___.
+ANTWORT: dormir
+FORM: eintippen
+
+FRAGE: Er wird schreiben: Il va ___.
+ANTWORT: écrire
+FORM: eintippen
+
+FRAGE: Sie werden spielen: Ils vont ___.
+ANTWORT: jouer
+FORM: eintippen
+
+FRAGE: Wir werden ausgehen: Nous allons ___.
+ANTWORT: sortir
+FORM: eintippen
+
+FRAGE: Du wirst lernen: Tu vas ___.
+ANTWORT: apprendre
+FORM: eintippen
+
+FRAGE: Bilde den Satz: „Morgen werde ich Tennis spielen.“
+SATZ: Demain je vais jouer au tennis.
+EXTRA: joué | hier
+
+FRAGE: Bilde den Satz: „Sie wird ein Buch kaufen.“
+SATZ: Elle va acheter un livre.
+EXTRA: achète | as
+
+FRAGE: Bilde den Satz: „Wir werden am Samstagabend kochen.“
+SATZ: Nous allons cuisiner samedi soir.
+EXTRA: cuisiné | avez
+
+FRAGE: Bilde den Satz: „Ihr werdet den Film sehen.“
+SATZ: Vous allez regarder le film.
+EXTRA: regardé | allons
+
+FRAGE: Bilde den Satz: „Meine Freunde werden morgen kommen.“
+SATZ: Mes amis vont venir demain.
+EXTRA: venus | vas
+
+=== TRAINER 7 ===
+NAME: Nora
+THEMA: Zeitformen unterscheiden: heute, gestern und morgen
+HALLO: Im Eis sehe ich drei Zeiten. Ordne sie richtig zu!
+SIEG: Du erkennst Gegenwart, Vergangenheit und Zukunft.
+NIEDERLAGE: Das Eis wird klarer. Versuch es wieder!
+REVANCHE: Ich habe neue Spuren im Schnee gefunden.
+
+FRAGE: Gestern: Hier, j’___ un livre. (lire)
+ANTWORT: ai lu
+FALSCH: vais lire | lis | as lu
+FORM: auswahl
+
+FRAGE: Morgen: Demain, je ___ un livre. (lire)
+ANTWORT: vais lire
+FALSCH: ai lu | lis | va lire
+FORM: auswahl
+
+FRAGE: Heute: Aujourd’hui, je ___ un livre. (lire)
+ANTWORT: lis
+FALSCH: ai lu | vais lire | lit
+FORM: auswahl
+
+FRAGE: Gestern: Elle ___ au parc. (aller)
+ANTWORT: est allée
+FALSCH: va aller | est allé | a allé
+FORM: auswahl
+
+FRAGE: Morgen: Elle ___ au parc. (aller)
+ANTWORT: va aller
+FALSCH: est allée | vais aller | va allée
+FORM: auswahl
+
+FRAGE: Heute: Elle ___ au parc. (aller)
+ANTWORT: va
+FALSCH: est allée | va aller | vas
+FORM: auswahl
+
+FRAGE: Gestern: Nous ___ un gâteau. (faire)
+ANTWORT: avons fait
+FALSCH: allons faire | faisons | avez fait
+FORM: auswahl
+
+FRAGE: Morgen: Nous ___ un gâteau. (faire)
+ANTWORT: allons faire
+FALSCH: avons fait | faisons | allons fait
+FORM: auswahl
+
+FRAGE: Heute: Nous ___ un gâteau. (faire)
+ANTWORT: faisons
+FALSCH: avons fait | allons faire | faites
+FORM: auswahl
+
+FRAGE: Gestern: Ils ___ tôt. (partir)
+ANTWORT: sont partis
+FALSCH: vont partir | sont parties | ont parti
+FORM: auswahl
+
+FRAGE: Morgen: Ils ___ tôt. (partir)
+ANTWORT: vont partir
+FORM: eintippen
+
+FRAGE: Heute: Ils ___ tôt. (partir)
+ANTWORT: partent
+FORM: eintippen
+
+FRAGE: Gestern: Tu ___ la radio. (écouter)
+ANTWORT: as écouté
+FORM: eintippen
+
+FRAGE: Morgen: Tu ___ la radio. (écouter)
+ANTWORT: vas écouter
+FORM: eintippen
+
+FRAGE: Heute: Tu ___ la radio. (écouter)
+ANTWORT: écoutes
+FORM: eintippen
+
+FRAGE: Bilde den Satz: „Heute trägt er eine Jacke.“
+SATZ: Aujourd’hui il porte une veste.
+EXTRA: porté | demain
+
+FRAGE: Bilde den Satz: „Gestern hat sie lange getanzt.“
+SATZ: Hier elle a dansé longtemps.
+EXTRA: danse | va
+
+FRAGE: Bilde den Satz: „Morgen werde ich früh aufstehen.“
+SATZ: Demain je vais me lever tôt.
+EXTRA: levé | hier
+
+FRAGE: Bilde den Satz: „Heute gehen wir zur Schule.“
+SATZ: Nous allons à l’école aujourd’hui.
+EXTRA: sommes | hier
+
+FRAGE: Bilde den Satz: „Gestern sind sie spät gekommen.“
+SATZ: Ils sont venus tard hier.
+EXTRA: vont | venues
+
+=== TRAINER 8 ===
+NAME: Ariane
+THEMA: Personen und Handlungen in mehreren Zeiten beschreiben
+HALLO: Mein Fernrohr zeigt Menschen und ihre Geschichten.
+SIEG: Du hast alle Geschichten klar erzählt.
+NIEDERLAGE: Die Sterne geben dir eine zweite Chance.
+REVANCHE: Die Sterne leuchten wieder. Erzähle weiter!
+
+FRAGE: Gestern trug sie ein rotes Kleid: Hier, elle a ___ une robe rouge. (porter)
+ANTWORT: porté
+FALSCH: porter | porte | portée
+FORM: auswahl
+
+FRAGE: Morgen wird er einen Hut tragen: Demain, il va ___ un chapeau. (porter)
+ANTWORT: porter
+FALSCH: porté | porte | portera
+FORM: auswahl
+
+FRAGE: Sie hat blonde Haare: Elle a les cheveux ___.
+ANTWORT: blonds
+FALSCH: blondes | bleus | longues
+FORM: auswahl
+
+FRAGE: Gestern ist die sportliche Frau gegangen: La femme sportive est ___. (partir)
+ANTWORT: partie
+FALSCH: parti | parties | partir
+FORM: auswahl
+
+FRAGE: Morgen wird der junge Mann kommen: Le jeune homme va ___. (venir)
+ANTWORT: venir
+FALSCH: venu | vient | venue
+FORM: auswahl
+
+FRAGE: Die Mädchen sind gestern angekommen: Les filles sont ___. (arriver)
+ANTWORT: arrivées
+FALSCH: arrivés | arrivée | arriver
+FORM: auswahl
+
+FRAGE: Er hat einen blauen Pullover gekauft: Il a ___ un pull bleu. (acheter)
+ANTWORT: acheté
+FALSCH: acheter | achète | achetée
+FORM: auswahl
+
+FRAGE: Morgen werden wir unsere Freunde sehen: Nous allons ___ nos amis. (voir)
+ANTWORT: voir
+FALSCH: vu | voyons | voient
+FORM: auswahl
+
+FRAGE: Sie trägt heute schwarze Schuhe: Elle porte des chaussures ___.
+ANTWORT: noires
+FALSCH: noirs | noire | blanches
+FORM: auswahl
+
+FRAGE: Gestern sind die Jungen zurückgekommen: Les garçons sont ___. (rentrer)
+ANTWORT: rentrés
+FALSCH: rentrées | rentré | rentrer
+FORM: auswahl
+
+FRAGE: Sie wird morgen eine grüne Jacke tragen: Elle va porter une veste ___.
+ANTWORT: verte
+FORM: eintippen
+
+FRAGE: Er hat gestern seine Schwester gesehen: Il a ___ sa sœur hier. (voir)
+ANTWORT: vu
+FORM: eintippen
+
+FRAGE: Die Frau ist spät gekommen: La femme est ___ tard. (venir)
+ANTWORT: venue
+FORM: eintippen
+
+FRAGE: Wir werden heute Abend lernen: Nous allons ___ ce soir. (étudier)
+ANTWORT: étudier
+FORM: eintippen
+
+FRAGE: Der Junge hat kurze Haare: Le garçon a les cheveux ___.
+ANTWORT: courts
+FORM: eintippen
+
+FRAGE: Bilde den Satz: „Der blonde Junge hat gestern gesungen.“
+SATZ: Le garçon blond a chanté hier.
+EXTRA: chante | demain
+
+FRAGE: Bilde den Satz: „Morgen wird meine Schwester ein Kleid tragen.“
+SATZ: Demain ma sœur va porter une robe.
+EXTRA: porté | frère
+
+FRAGE: Bilde den Satz: „Die sportlichen Mädchen sind früh angekommen.“
+SATZ: Les filles sportives sont arrivées tôt.
+EXTRA: arrivés | ont
+
+FRAGE: Bilde den Satz: „Heute trägt der Mann einen schwarzen Mantel.“
+SATZ: Aujourd’hui l’homme porte un manteau noir.
+EXTRA: porté | blanche
+
+FRAGE: Bilde den Satz: „Gestern hat sie ihre Freundin gesehen.“
+SATZ: Hier elle a vu son amie.
+EXTRA: voir | demain
+
+=== ENDGEGNER ===
+HALLO: Ich bin Morrow. Tief im Berg bewahre ich vergessene Worte auf.
+HALLO: Magst du mir erzählen, was du noch weißt?
+SIEG: Du erinnerst dich an so viel. Vielleicht bin ich nicht mehr allein.
+NIEDERLAGE: Der Nebel ist dicht. Ruh dich aus und komm wieder.
+
+=== ZETTEL ===
+FRAGE: Wie heißt „freundlich“ auf Französisch?
+ANTWORT: gentil
+
+FRAGE: Wie heißt „Hut“ auf Französisch?
+ANTWORT: un chapeau
+
+FRAGE: Wie heißt „Kleid“ auf Französisch?
+ANTWORT: une robe
+
+FRAGE: Wie heißt „braun“ auf Französisch?
+ANTWORT: brun
+
+FRAGE: Ich bin: je ___.
+ANTWORT: suis
+
+FRAGE: Wir haben: nous ___.
+ANTWORT: avons
+
+FRAGE: Sie gehen: ils ___.
+ANTWORT: vont
+
+FRAGE: Er macht: il ___.
+ANTWORT: fait
+
+FRAGE: J’ai ___ (jouer).
+ANTWORT: joué
+
+FRAGE: Elle a ___ (parler).
+ANTWORT: parlé
+
+FRAGE: Nous avons ___ (finir).
+ANTWORT: fini
+
+FRAGE: Il a ___ (voir).
+ANTWORT: vu
+
+FRAGE: Elle est ___ (arriver).
+ANTWORT: arrivée
+
+FRAGE: Il est ___ (partir).
+ANTWORT: parti
+
+FRAGE: Elles sont ___ (aller).
+ANTWORT: allées
+
+FRAGE: Je ___ (aller) lire demain.
+ANTWORT: vais
+
+FRAGE: Nous ___ (aller) chanter.
+ANTWORT: allons
+
+FRAGE: Elle va ___ (manger).
+ANTWORT: manger
+
+FRAGE: Gestern heißt auf Französisch ___.
+ANTWORT: hier
+
+FRAGE: Morgen heißt auf Französisch ___.
+ANTWORT: demain
