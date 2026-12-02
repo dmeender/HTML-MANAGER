@@ -59,8 +59,8 @@
         {title:'Stationenlernen: Gleichartige Terme zusammenfassen',file:'inhalte/mathematik/klasse-8/terme/stationenlernen-terme-klasse-8.html'},
         {title:'Term-Eisenbahn',file:'inhalte/mathematik/klasse-8/terme/term-eisenbahn.html'},
         {title:'Termzusammenfasser',file:'inhalte/mathematik/klasse-8/terme/termzusammenfasser.html'},
-        {title:'Terme sicher vereinfachen – Schüler-Lernweg',file:'inhalte/mathematik/klasse-8/terme/Schueler_Terme_Klasse8.html'},
-        {title:'Terme 8 – Lehrer-Dashboard',file:'inhalte/lehrkraft-werkzeuge/Lehrer_Dashboard_Mathe8.html'}
+        {title:'Terme sicher vereinfachen – Schüler-Lernweg',file:'inhalte/mathematik/klasse-8/terme/Schueler_Terme_Klasse8.html',bundle:'Mathewerkstatt 8 · Terme',bundleRole:'Schüler-Lernweg'},
+        {title:'Terme 8 – Lehrer-Dashboard',file:'inhalte/lehrkraft-werkzeuge/Lehrer_Dashboard_Mathe8.html',bundle:'Mathewerkstatt 8 · Terme',bundleRole:'Lehrer-Dashboard'}
       ]},{name:'Lernkarten',pages:[
         {title:'30 Lernkarten: Zahlen, Gleichungen und Terme',file:'inhalte/mathematik/klasse-8/lernkarten/mathe-lernkarten-klasse-8.html'}
       ]}]}]},
@@ -111,7 +111,9 @@
           const label=document.createElement('h3');label.textContent=group.name;row.append(label);
           const topics=document.createElement('div');topics.className='topics';
           for(const [topicIndex,topic] of group.topics.entries()){
-            const matching=topic.pages.filter(page=>[subject.name,group.name,topic.name,page.title].some(v=>v.toLocaleLowerCase('de').includes(query)));
+            const baseMatches=topic.pages.filter(page=>[subject.name,group.name,topic.name,page.title,page.bundle||''].some(v=>v.toLocaleLowerCase('de').includes(query)));
+            const matchingBundles=new Set(baseMatches.map(page=>page.bundle).filter(Boolean));
+            const matching=topic.pages.filter(page=>baseMatches.includes(page)||(page.bundle&&matchingBundles.has(page.bundle)));
             if(!matching.length)continue;
             visible+=matching.length;
             const card=document.createElement('div');card.className='topic-card';
@@ -121,7 +123,18 @@
             const detail=document.createElement('span');detail.className='topic-detail';detail.textContent=topic.pages.length===1?'1 Seite':topic.pages.length+' Seiten';
             const chevron=document.createElement('span');chevron.className='topic-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='⌄';
             button.append(name,detail,chevron);card.append(button);
-            for(const page of matching){const link=document.createElement('a');link.textContent=page.title;link.href=page.file;link.target='_blank';link.rel='noopener';list.append(link)}
+            const bundles=new Map();
+            for(const page of matching){if(page.bundle){if(!bundles.has(page.bundle))bundles.set(page.bundle,[]);bundles.get(page.bundle).push(page)}}
+            for(const [bundleName,bundlePages] of bundles){
+              const bundle=document.createElement('div');bundle.className='page-bundle';
+              const badge=document.createElement('span');badge.className='bundle-badge';badge.textContent='Zusammengehöriges Paket';
+              const heading=document.createElement('strong');heading.className='bundle-title';heading.textContent=bundleName;
+              const description=document.createElement('p');description.textContent='Schüler-Lernweg und passende Auswertung für die Lehrkraft.';
+              const links=document.createElement('div');links.className='bundle-links';
+              for(const page of bundlePages){const link=document.createElement('a');link.textContent=page.bundleRole+' öffnen';link.setAttribute('aria-label',page.title+' öffnen');link.href=page.file;link.target='_blank';link.rel='noopener';links.append(link)}
+              bundle.append(badge,heading,description,links);list.append(bundle);
+            }
+            for(const page of matching.filter(page=>!page.bundle)){const link=document.createElement('a');link.textContent=page.title;link.href=page.file;link.target='_blank';link.rel='noopener';list.append(link)}
             card.append(list);topics.append(card);
             button.addEventListener('click',()=>{list.hidden=!list.hidden;button.setAttribute('aria-expanded',String(!list.hidden))});
           }
