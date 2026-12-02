@@ -1,0 +1,121 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proportionale Zuordnungen - Klasse 7</title><style>
+      :root{--ink:#17212b;--teal:#0b7285;--orange:#d95d1a;--pale:#e8f4f6;--warm:#fff0e7;--grey:#f4f6f7;--line:#a8b0b7}
+      *{box-sizing:border-box} html{background:#dfe4e7;scroll-behavior:smooth} body{margin:0;color:var(--ink);font:15px/1.42 Arial,Helvetica,sans-serif}
+      nav{position:sticky;top:0;z-index:9;background:#17212bf2;color:#fff;padding:10px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 10px #0004}
+      nav b{margin-right:auto} button{border:1px solid #fff7;background:transparent;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer} button:hover{background:#fff2}
+      .deck{padding:28px 0 60px}.page{position:relative;width:210mm;min-height:297mm;margin:0 auto 28px;background:white;padding:25mm 18mm 20mm;box-shadow:0 8px 30px #17212b33;overflow:hidden}
+      header{position:absolute;left:18mm;right:18mm;top:9mm;height:10mm;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:8px;font-size:11px;font-weight:bold}
+      .badge{display:inline-grid;place-items:center;width:8mm;height:8mm;background:var(--teal);color:white}.eyebrow{padding-top:2px}.count{margin-left:auto;color:#6b7280;font-weight:normal}.count:after{content:"Seite " counter(page) " von 9"}
+      .page{counter-increment:page} footer{position:absolute;left:18mm;right:18mm;bottom:8mm;border-top:1px solid var(--line);padding-top:4px;color:#6b7280;font-size:9px}
+      h1{font-size:29px;line-height:1.05;margin:0 0 12px}h2{font-size:18px;line-height:1.15;color:var(--teal);margin:16px 0 7px}p{margin:5px 0 9px}.meta{color:#555}.intro{color:#59636d;margin-top:-4px}.label{font-size:12px;font-weight:bold;color:var(--teal);margin-bottom:0}
+      .goal,.warn{border:1px solid var(--teal);background:var(--pale);padding:11px 13px;border-radius:3px;margin:12px 0}.warn{border-color:var(--orange);background:var(--warm)}
+      table{border-collapse:collapse;width:100%;margin:9px 0 12px;table-layout:fixed}th,td{border:1px solid var(--line);padding:7px;text-align:center;vertical-align:middle}th{background:var(--pale)}table.work td{height:43px}
+      .lines{margin:0 0 10px}.lines i{display:block;height:25px;border-bottom:1px solid var(--line)}
+      .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three table{font-size:12px}.offers{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);text-align:center;margin:10px 0}.offers div{padding:12px}.offers div:first-child{background:var(--pale);border-right:1px solid var(--line)}.offers div:last-child{background:var(--warm)}
+      .helpgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.help{background:var(--grey);border:1px solid var(--line);padding:10px 12px;min-height:142px}.help h2{margin-top:0;font-size:16px}.teacher h2,.audit h2{color:var(--orange)}
+      ul{margin-top:4px}.checks{display:grid;gap:7px}.check{border:1px solid var(--line);display:grid;grid-template-columns:38px 1fr;align-items:center}.check>b{align-self:stretch;display:grid;place-items:center;background:var(--pale);font-size:18px}.check p{padding:5px 8px;margin:0}
+      @media(max-width:900px){.deck{padding:0}.page{width:100%;min-height:auto;margin:0;border-bottom:8px solid #dfe4e7;padding:72px 24px 58px;box-shadow:none}.helpgrid,.three{grid-template-columns:1fr}.help{min-height:0}header{left:24px;right:24px;top:24px}footer{left:24px;right:24px;bottom:18px}}
+      @media print{@page{size:A4;margin:0}html,body{background:#fff}.screen-only{display:none!important}.deck{padding:0}.page{width:210mm;height:297mm;min-height:297mm;margin:0;box-shadow:none;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}}
+    </style></head><body>
+      <nav class="screen-only"><b>Proportionale Zuordnungen · Klasse 7</b><button id="prev" aria-label="Vorherige Seite">← Zurück</button><button id="next" aria-label="Nächste Seite">Weiter →</button><button id="print">Drucken / PDF</button></nav>
+      <div class="deck"><section class="page ">
+      <header><span class="badge">A</span><span class="eyebrow">Arbeitsblatt - Einstieg und Berechnen</span><span class="count"></span></header>
+      <main><h1>Proportionale Zuordnungen</h1>
+      <p class="meta">Name: ________________________________ &nbsp;&nbsp; Datum: ________________</p>
+      <div class="goal"><b>Lernziel:</b> Ich kann proportionale Zusammenhänge erkennen, fehlende Werte berechnen und meine Entscheidung mit einem konstanten Faktor begründen.</div>
+      <h2>1. Mit demselben Faktor weiterrechnen</h2>
+      <p>Ein Fahrrad fährt gleichmäßig. In 12 Minuten legt es 3 km zurück. <b>Ergänze</b> die Tabelle. <b>Notiere</b> zu jeder Spalte den Rechenfaktor, den du verwendest.</p>
+      <table class="work"><thead><tr><th>Zeit in min</th><th>4</th><th>8</th><th>12</th><th>20</th></tr></thead><tbody><tr><td>Strecke in km</td><td></td><td></td><td>3</td><td></td></tr></tbody></table>
+      <p class="label">Rechenfaktoren / Rechenwege:</p><div class="lines"><i></i><i></i><i></i></div>
+      <h2>2. Über den Einheitswert berechnen</h2>
+      <p>3 kg Äpfel kosten 7,20 €. <b>Bestimme</b> zuerst den Preis für 1 kg. <b>Berechne</b> anschließend die fehlenden Preise und <b>ergänze</b> die Tabelle.</p>
+      <table class="work"><thead><tr><th>Menge in kg</th><th>0,5</th><th>1</th><th>2</th><th>5</th></tr></thead><tbody><tr><td>Preis in €</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+      <p class="label">Einheitswert und Rechenwege:</p><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section><section class="page ">
+      <header><span class="badge">A</span><span class="eyebrow">Arbeitsblatt - Prüfen und Begründen</span><span class="count"></span></header>
+      <main><h1>Prüfen und begründen</h1>
+      <h2>3. Proportional oder nicht proportional?</h2>
+      <p><b>Prüfe</b> jede Tabelle. <b>Berechne</b> mindestens zwei Quotienten <i>zweite Größe : erste Größe</i>. <b>Entscheide</b> und <b>begründe</b> in einem vollständigen Satz.</p>
+      <div class="three"><table class=""><thead><tr><th>Hefte</th><th>Preis in €</th></tr></thead><tbody><tr><td>2</td><td>3,60</td></tr><tr><td>5</td><td>9,00</td></tr><tr><td>8</td><td>14,40</td></tr></tbody></table><table class=""><thead><tr><th>Besuche</th><th>Kosten in €</th></tr></thead><tbody><tr><td>1</td><td>6</td></tr><tr><td>3</td><td>14</td></tr><tr><td>5</td><td>22</td></tr></tbody></table><table class=""><thead><tr><th>Alter in J.</th><th>Größe in cm</th></tr></thead><tbody><tr><td>2</td><td>90</td></tr><tr><td>4</td><td>108</td></tr><tr><td>8</td><td>132</td></tr></tbody></table></div>
+      <p class="label">a) Hefte / Preis:</p><div class="lines"><i></i><i></i></div><p class="label">b) Besuche / Kosten:</p><div class="lines"><i></i><i></i></div><p class="label">c) Alter / Größe:</p><div class="lines"><i></i><i></i></div>
+      <h2>4. Hin und zurück rechnen</h2>
+      <p>2,5 kg Weintrauben kosten 8,00 €. Die Zuordnung ist proportional.</p>
+      <p>a) <b>Berechne</b> den Preis für 6 kg. &nbsp; b) <b>Bestimme</b>, wie viele Kilogramm man für 20,00 € erhält. &nbsp; c) <b>Erkläre</b>, warum du in beiden Teilaufgaben denselben Proportionalitätsfaktor verwenden kannst.</p><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section><section class="page ">
+      <header><span class="badge">A</span><span class="eyebrow">Arbeitsblatt - Vergleichen und Übertragen</span><span class="count"></span></header>
+      <main><h1>Vergleichen und übertragen</h1>
+      <h2>5. Zwei Angebote vergleichen</h2><p>Für ein Fest werden Getränkeflaschen ohne Pfand gekauft. In beiden Geschäften ist der Preis proportional zur Flaschenzahl.</p>
+      <div class="offers"><div><b>Geschäft Nord</b><br>4 Flaschen kosten 7,20 €</div><div><b>Geschäft Süd</b><br>6 Flaschen kosten 10,50 €</div></div>
+      <p><b>Berechne</b> die Kosten für 18 Flaschen in beiden Geschäften. <b>Entscheide</b>, welches Angebot günstiger ist, und <b>begründe</b> mit dem Einheitswert und der Ersparnis.</p><div class="lines"><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>6. Ein Modell auf eine neue Situation übertragen</h2><p>Eine Pumpe fördert bei gleichbleibender Leistung in 4 Minuten 18 Liter Wasser.</p>
+      <p>a) <b>Berechne</b> die Wassermenge nach 45 Minuten. &nbsp; b) <b>Bestimme</b> die Zeit für 500 Liter. Runde auf eine Minute. &nbsp; c) Jemand behauptet: „In 1 h 45 min ist ein 500-Liter-Behälter voll.“ <b>Beurteile</b> die Behauptung rechnerisch und <b>nenne</b> eine Voraussetzung des Modells.</p><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>7. Eine Behauptung untersuchen</h2><p>„Wenn sich bei <i>einem</i> Wertepaar beide Werte verdoppeln, ist die ganze Zuordnung proportional.“ <b>Widerlege</b> die Behauptung mit einer Tabelle aus mindestens drei Wertepaaren. <b>Erkläre</b>, welches Kriterium stattdessen gelten muss.</p><div class="lines"><i></i><i></i><i></i><i></i></div>
+    </main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section><section class="page ">
+      <header><span class="badge">B</span><span class="eyebrow">Optionale Hilfekarte</span><span class="count"></span></header>
+      <main><h1>Optionale Hilfekarte</h1><p class="intro">Nur bei Bedarf ausgeben. Die Hilfen enthalten keine Ergebnisse der Aufgaben.</p><div class="helpgrid"><article class="help"><h2>H1 - Proportionalität prüfen</h2><p>Berechne für mehrere Wertepaare den Quotienten <b>zweite Größe : erste Größe</b>. Ist er immer gleich, ist die Zuordnung proportional. Dieser feste Wert heißt Proportionalitätsfaktor <i>k</i>.</p></article><article class="help"><h2>H2 - Über 1 rechnen</h2><p>1. Teile den bekannten Wert der zweiten Größe durch den zugehörigen Wert der ersten Größe.<br>2. Multipliziere den Einheitswert mit der gesuchten ersten Größe.<br><b>Schema:</b> y : x = k und danach y = k · x.</p></article><article class="help"><h2>H3 - Rückwärts rechnen</h2><p>Ist der Wert der zweiten Größe gegeben und die erste Größe gesucht, rechne <b>x = y : k</b>. Prüfe anschließend durch Einsetzen: Gilt y = k · x?</p></article><article class="help"><h2>H4 - Angebote vergleichen</h2><p>Bringe beide Angebote auf dieselbe Bezugsgröße: Preis für 1 Stück oder Preis für dieselbe Stückzahl. Nenne danach auch den Preisunterschied.</p></article><article class="help"><h2>H5 - Gut begründen</h2><p>Satzstarter: „Die Zuordnung ist proportional, weil …“ / „Die Zuordnung ist nicht proportional, denn …“ / „Die Behauptung gilt unter der Voraussetzung, dass …“</p></article><article class="help"><h2>H6 - Schlusskontrolle</h2><p>[ ] Stimmen die Einheiten? &nbsp; [ ] Habe ich mit demselben Faktor gerechnet? &nbsp; [ ] Ist mein Ergebnis plausibel? &nbsp; [ ] Habe ich die Entscheidung begründet?</p></article></div></main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section><section class="page ">
+      <header><span class="badge">C</span><span class="eyebrow">Musterlösung - Aufgaben 1 und 2</span><span class="count"></span></header>
+      <main><h1>Musterlösung</h1>
+      <p class="intro">Aufgaben 1 und 2 - vollständige Rechenwege</p><h2>1. Mit demselben Faktor weiterrechnen</h2>
+      <table class=""><thead><tr><th>Zeit in min</th><th>4</th><th>8</th><th>12</th><th>20</th></tr></thead><tbody><tr><td>Strecke in km</td><td>1</td><td>2</td><td>3</td><td>5</td></tr></tbody></table>
+      <p>Aus 12 min → 3 km folgt: 12 : 3 = 4. Also entsprechen 4 min genau 1 km. Damit gilt 4 min → 1 km, 8 min → 2 km, 12 min → 3 km und 20 min → 5 km.</p>
+      <h2>2. Über den Einheitswert berechnen</h2><p>Einheitswert: 7,20 € : 3 kg = <b>2,40 €/kg</b>.</p>
+      <table class=""><thead><tr><th>Menge in kg</th><th>0,5</th><th>1</th><th>2</th><th>5</th></tr></thead><tbody><tr><td>Preis in €</td><td>1,20</td><td>2,40</td><td>4,80</td><td>12,00</td></tr></tbody></table>
+      <p>0,5 · 2,40 € = 1,20 €<br>1 · 2,40 € = 2,40 €<br>2 · 2,40 € = 4,80 €<br>5 · 2,40 € = 12,00 €</p>
+      <div class="goal"><b>Kontrolle:</b> Der Quotient Preis : Menge ist bei jedem Wertepaar 2,40 €/kg.</div>
+    </main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section><section class="page ">
+      <header><span class="badge">C</span><span class="eyebrow">Musterlösung - Aufgaben 3 und 4</span><span class="count"></span></header>
+      <main><h1>Musterlösung</h1>
+      <p class="intro">Aufgaben 3 und 4 - prüfen, entscheiden und erklären</p>
+      <h2>3. Proportional oder nicht proportional?</h2>
+      <p><b>a) Proportional:</b> 3,60 : 2 = 1,80; 9,00 : 5 = 1,80; 14,40 : 8 = 1,80 €/Heft.</p>
+      <p><b>b) Nicht proportional:</b> 6 : 1 = 6; 14 : 3 ≈ 4,67; 22 : 5 = 4,40 €/Besuch. Die Quotienten sind verschieden.</p>
+      <p><b>c) Nicht proportional:</b> 90 : 2 = 45; 108 : 4 = 27; 132 : 8 = 16,5 cm/Jahr. Die Quotienten sind verschieden. Ein proportionales Modell würde zudem bei Alter 0 eine Größe von 0 cm verlangen.</p>
+      <h2>4. Hin und zurück rechnen</h2>
+      <p>k = 8,00 € : 2,5 kg = <b>3,20 €/kg</b>.</p><p>a) 6 · 3,20 € = <b>19,20 €</b>.</p><p>b) 20,00 € : 3,20 €/kg = <b>6,25 kg</b>.</p>
+      <p>c) k beschreibt denselben festen Preis pro Kilogramm. Vorwärts gilt Preis = Menge · k; rückwärts gilt Menge = Preis : k.</p>
+      <div class="warn"><b>Einheitenkontrolle:</b> €/kg · kg = € und € : (€/kg) = kg.</div>
+    </main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section><section class="page ">
+      <header><span class="badge">C</span><span class="eyebrow">Musterlösung - Aufgaben 5 bis 7</span><span class="count"></span></header>
+      <main><h1>Musterlösung</h1>
+      <p class="intro">Aufgaben 5 bis 7 - Vergleich, Transfer und Gegenbeispiel</p>
+      <h2>5. Zwei Angebote vergleichen</h2><p>Nord: 7,20 : 4 = 1,80 €/Flasche; 18 · 1,80 = <b>32,40 €</b>.<br>Süd: 10,50 : 6 = 1,75 €/Flasche; 18 · 1,75 = <b>31,50 €</b>.<br><b>Süd ist günstiger; Ersparnis: 0,90 €.</b></p>
+      <h2>6. Ein Modell übertragen</h2><p>18 L : 4 min = <b>4,5 L/min</b>.<br>a) 45 · 4,5 = <b>202,5 L</b>.<br>b) 500 : 4,5 = 111,11… min, also gerundet <b>111 min</b> (etwa 1 h 51 min).<br>c) 105 · 4,5 = <b>472,5 L</b>. Die Behauptung ist falsch; es fehlen 27,5 L. Voraussetzung: gleichbleibende Leistung und kein Wasserverlust.</p>
+      <h2>7. Eine Behauptung untersuchen</h2><p>Ein mögliches Gegenbeispiel:</p><table class=""><thead><tr><th>x</th><th>1</th><th>2</th><th>4</th></tr></thead><tbody><tr><td>y</td><td>3</td><td>6</td><td>10</td></tr></tbody></table>
+      <p>Von (1|3) zu (2|6) verdoppeln sich beide Werte. Dennoch gilt 10 : 4 = 2,5 statt 3. Der Quotient y : x muss <b>für alle</b> Wertepaare konstant sein.</p>
+    </main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section><section class="page teacher">
+      <header><span class="badge">D</span><span class="eyebrow">Lehrkraftnotiz</span><span class="count"></span></header>
+      <main><h1>Lehrkraftnotiz</h1>
+      <p><b>Zielgruppe:</b> Mathematik, Klasse 7. Die Hilfekarte kann situativ und freiwillig angeboten werden.</p>
+      <h2>Zeitbedarf</h2><table class=""><thead><tr><th>Phase</th><th>Richtwert</th><th>Hinweis</th></tr></thead><tbody><tr><td>Aufgaben 1-2</td><td>15-20 min</td><td>Skalieren und Einheitswert</td></tr><tr><td>Aufgaben 3-4</td><td>20-25 min</td><td>Prüfen, begründen, rückwärts</td></tr><tr><td>Aufgaben 5-7</td><td>20-30 min</td><td>Vergleich, Transfer, Gegenbeispiel</td></tr><tr><td>Auswertung</td><td>10-15 min</td><td>Lösungswege vergleichen</td></tr></tbody></table>
+      <h2>Begründete Progression</h2><p>Skalieren → Einheitswert → Quotientenprüfung → Vorwärts- und Rückwärtsrechnung → Angebotsvergleich → Transfer und Modellkritik → Gegenbeispiel.</p>
+      <h2>Typische Stolperstellen</h2><ul><li>Differenz statt Quotient vergleichen.</li><li>Quotient vertauschen; Einheiten nicht mitführen.</li><li>Beim Rückwärtsrechnen multiplizieren statt dividieren.</li><li>In Aufgabe 6b zu früh runden.</li><li>Ein einzelnes Verdopplungspaar als Beweis ansehen.</li></ul>
+      <h2>Einsatzhinweis</h2><p>A, B und C getrennt ausgeben. Für eine kürzere Stunde eignen sich Aufgaben 1-4; Aufgaben 5-7 können als Vertiefung folgen. Verschiedene korrekte Rechenwege zulassen, aber Faktoren und Einheiten sichern.</p>
+      <h2>Quelle</h2><p>Vom Nutzer bereitgestellter Lehrwerksausschnitt, Doppelseite 16-17, Kapitel „1.3 Proportionale Zuordnungen“. Weitere bibliografische Angaben sind im Bild nicht erkennbar. Aufgaben und Darstellung neu formuliert/adaptiert durch den Verfasser.</p>
+    </main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section><section class="page audit">
+      <header><span class="badge">E</span><span class="eyebrow">Prüfung auf Eindeutigkeit und Konsistenz</span><span class="count"></span></header>
+      <main><h1>Abschließende Prüfung</h1><div class="checks"><div class="check"><b>OK</b><p><strong>Lernzielbezug</strong><br>Alle Aufgaben prüfen Erkennen, Berechnen oder Begründen proportionaler Zusammenhänge.</p></div><div class="check"><b>OK</b><p><strong>Operatoren</strong><br>Jeder Operator ist mit einem sichtbaren Produkt verbunden.</p></div><div class="check"><b>OK</b><p><strong>Eindeutige Annahmen</strong><br>Gleichmäßige Fahrt, Preise ohne Pfand und konstante Pumpenleistung sind genannt.</p></div><div class="check"><b>OK</b><p><strong>Zahlenkonsistenz</strong><br>Tabellenwerte, Lösungen und Einheiten wurden zurückgerechnet.</p></div><div class="check"><b>OK</b><p><strong>Kriterium</strong><br>Durchgehend gilt k = zweite Größe : erste Größe; der Quotient muss für alle Paare konstant sein.</p></div><div class="check"><b>OK</b><p><strong>Rundung</strong><br>Nur Aufgabe 6b verlangt Rundung; sie erfolgt am Ende.</p></div><div class="check"><b>OK</b><p><strong>Trennung</strong><br>A, B, C, D und E beginnen in eigenen Ansichten und auf eigenen Druckseiten.</p></div><div class="check"><b>OK</b><p><strong>Zugänglichkeit</strong><br>Buchstaben, Überschriften und Rahmen unterscheiden Abschnitte auch in Graustufen.</p></div><div class="check"><b>OK</b><p><strong>Bewertung</strong><br>Keine Punkte und kein Bewertungsschema.</p></div><div class="check"><b>OK</b><p><strong>Quelle</strong><br>Nur sichtbare Angaben des Bildes; keine erfundenen bibliografischen Daten.</p></div></div><div class="warn"><b>Ergebnis:</b> Das Paket ist fachlich konsistent, rechnerisch vollständig lösbar und für den getrennten Ausdruck vorbereitet.</div></main>
+      <footer>Quelle/Anregung: bereitgestellter Lehrwerksausschnitt, S. 16-17, Kap. 1.3; neu formuliert/adaptiert durch den Verfasser.</footer>
+    </section></div><script>
+      const pages=[...document.querySelectorAll('.page')];let at=0;
+      function go(d){at=Math.max(0,Math.min(pages.length-1,at+d));pages[at].scrollIntoView({behavior:'smooth'});}
+      document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+      document.getElementById('print').onclick=()=>print();
+      addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)});
+      const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)at=pages.indexOf(e.target)}),{threshold:.55});pages.forEach(p=>obs.observe(p));
+    </script></body></html>
