@@ -1,0 +1,508 @@
+PAKET: Terme
+KENNUNG: mathe8-terme-2026
+FACH: Mathematik
+ZEITDRUCK: lang
+SPIELSPRACHE: deutsch
+
+=== TRAINER 1 ===
+NAME: Mira, Fischerin aus der Leuchtturmbucht
+THEMA: Rationale Zahlen
+HALLO: Leuchtturmbucht grüßt dich! Ich bin Mira.
+SIEG: Stark gelöst! Du hast den nächsten Weg gefunden.
+NIEDERLAGE: Die Zahlen schwanken wie die Wellen. Rechne ruhig weiter!
+REVANCHE: Versuch es noch einmal; ich bin bereit.
+
+FRAGE: Berechne: -3 + 7.
+ANTWORT: 4
+FALSCH: -4 | 10 | 3
+
+FRAGE: Berechne: 5 - 9.
+ANTWORT: -4
+FALSCH: 4 | -14 | -3
+
+FRAGE: Berechne: -6 - 2.
+ANTWORT: -8
+FALSCH: -4 | 8 | -12
+
+FRAGE: Berechne: -4 + (-5).
+ANTWORT: -9
+FALSCH: 1 | 9 | -1
+
+FRAGE: Berechne: (-3) · 4.
+ANTWORT: -12
+FALSCH: 12 | -7 | -1
+
+FRAGE: Berechne: (-18) : 3.
+ANTWORT: -6
+FALSCH: 6 | -15 | -9
+
+FRAGE: Berechne: (-5) · (-2).
+ANTWORT: 10
+FALSCH: -10 | 7 | -7
+
+FRAGE: Berechne: 2,5 + (-4).
+ANTWORT: -1,5
+FALSCH: 1,5 | -6,5 | -2,5
+
+FRAGE: Berechne: (-12) : (-4).
+ANTWORT: 3
+FALSCH: -3 | 8 | 4
+
+FRAGE: Berechne: -1,5 - 2,5.
+ANTWORT: -4
+FALSCH: 4 | -1 | 1
+
+FRAGE: Berechne: -7 + 10.
+ANTWORT: 3
+
+FRAGE: Berechne: -9 + (-4).
+ANTWORT: -13
+
+FRAGE: Berechne: 4 · (-6).
+ANTWORT: -24
+
+FRAGE: Berechne: (-35) : 7.
+ANTWORT: -5
+
+FRAGE: Berechne: 1,25 - 2,25.
+ANTWORT: -1
+
+FRAGE: Bilde einen Satz zum Vorzeichen von -2 + 5.
+SATZ: Die Summe ist positiv drei.
+EXTRA: negativ
+
+FRAGE: Bilde einen Satz zum Ergebnis von -4 - 3.
+SATZ: Die Differenz ist negativ sieben.
+EXTRA: positiv
+
+FRAGE: Bilde einen Satz zum Produkt zweier negativer Zahlen.
+SATZ: Das Produkt ist immer positiv.
+EXTRA: negativ
+
+FRAGE: Bilde einen Satz zum Quotienten von -12 und 4.
+SATZ: Der Quotient ist negativ drei.
+EXTRA: positiv
+
+FRAGE: Bilde einen Satz zur Zahl -1 auf der Zahlengeraden.
+SATZ: Minus eins liegt links von null.
+EXTRA: rechts
+
+=== TRAINER 2 ===
+NAME: Taro, Waldläufer aus der Flüsterwald
+THEMA: Terme zusammenfassen: Addition und Subtraktion
+HALLO: Flüsterwald grüßt dich! Ich bin Taro.
+SIEG: Stark gelöst! Du hast den nächsten Weg gefunden.
+NIEDERLAGE: Auch verschlungene Pfade werden klar, wenn du Gleichartiges sammelst.
+REVANCHE: Versuch es noch einmal; ich bin bereit.
+
+FRAGE: Fasse zusammen: 2x + 3x.
+ANTWORT: 5x
+FALSCH: 6x | x | 5x²
+
+FRAGE: Fasse zusammen: 7a - 2a.
+ANTWORT: 5a
+FALSCH: 9a | 5 | 14a
+
+FRAGE: Fasse zusammen: 4y + y.
+ANTWORT: 5y
+FALSCH: 4y | 5 | 4y²
+
+FRAGE: Fasse zusammen: 9b - b.
+ANTWORT: 8b
+FALSCH: 9b | 10b | 8
+
+FRAGE: Fasse zusammen: -2x + 5x.
+ANTWORT: 3x
+FALSCH: -7x | 7x | -3x
+
+FRAGE: Fasse zusammen: 3a - 8a.
+ANTWORT: -5a
+FALSCH: 5a | 11a | -11a
+
+FRAGE: Fasse zusammen: 2x + 4 + 3x.
+ANTWORT: 5x + 4
+FALSCH: 9x | 5x + 7 | 6x + 4
+
+FRAGE: Fasse zusammen: 6y - 2 + y.
+ANTWORT: 7y - 2
+FALSCH: 5y - 2 | 7y + 2 | 7y
+
+FRAGE: Fasse zusammen: 8a - 3a + 2.
+ANTWORT: 5a + 2
+FALSCH: 5a - 2 | 11a + 2 | 7a
+
+FRAGE: Fasse zusammen: -4b + 2b - 3.
+ANTWORT: -2b - 3
+FALSCH: -6b - 3 | 2b - 3 | -2b + 3
+
+FRAGE: Fasse zusammen: 5x + 2x.
+ANTWORT: 7x
+
+FRAGE: Fasse zusammen: 12a - 7a.
+ANTWORT: 5a
+
+FRAGE: Fasse zusammen: -6y + 2y.
+ANTWORT: -4y
+
+FRAGE: Fasse zusammen: 3b + 4 - b.
+ANTWORT: 2b + 4
+
+FRAGE: Fasse zusammen: 8x - 3 + x.
+ANTWORT: 9x - 3
+
+FRAGE: Bilde einen Satz zum Zusammenfassen von 2x + 3x.
+SATZ: Zwei x plus drei x ergeben fünf x.
+EXTRA: sechs
+
+FRAGE: Bilde einen Satz zum Zusammenfassen von 7a - 2a.
+SATZ: Sieben a minus zwei a ergeben fünf a.
+EXTRA: neun
+
+FRAGE: Bilde einen Satz zum Zusammenfassen von -3y + y.
+SATZ: Minus drei y plus y ergeben minus zwei y.
+EXTRA: vier
+
+FRAGE: Bilde einen Satz zum Zusammenfassen gleichartiger Summanden.
+SATZ: Nur gleichartige Summanden darf man direkt zusammenfassen.
+EXTRA: ungleiche
+
+FRAGE: Bilde einen Satz zum konstanten Summanden in 4x + 3.
+SATZ: Die drei bleibt als konstanter Summand stehen.
+EXTRA: vier
+
+=== TRAINER 3 ===
+NAME: Nela, Pilzsammlerin aus der Pilzmoor
+THEMA: Terme zusammenfassen: Multiplikation und Division
+HALLO: Pilzmoor grüßt dich! Ich bin Nela.
+SIEG: Stark gelöst! Du hast den nächsten Weg gefunden.
+NIEDERLAGE: Ein Schritt nach dem anderen: Du findest den richtigen Faktor.
+REVANCHE: Versuch es noch einmal; ich bin bereit.
+
+FRAGE: Berechne: 3 · 4x.
+ANTWORT: 12x
+FALSCH: 7x | 12x² | x
+
+FRAGE: Berechne: 2a · 5.
+ANTWORT: 10a
+FALSCH: 7a | 10a² | 2a
+
+FRAGE: Berechne: 6y : 2.
+ANTWORT: 3y
+FALSCH: 4y | 12y | 3
+
+FRAGE: Berechne: 15b : 5.
+ANTWORT: 3b
+FALSCH: 10b | 75b | 3
+
+FRAGE: Berechne: (-2) · 4x.
+ANTWORT: -8x
+FALSCH: 8x | -6x | -8x²
+
+FRAGE: Berechne: (-12a) : 3.
+ANTWORT: -4a
+FALSCH: 4a | -9a | -36a
+
+FRAGE: Berechne: 3x · 2y.
+ANTWORT: 6xy
+FALSCH: 5xy | 6x + y | 6x²y
+
+FRAGE: Berechne: 4a · (-3b).
+ANTWORT: -12ab
+FALSCH: 12ab | -7ab | -12a²b
+
+FRAGE: Berechne: 18x² : 6x für x ≠ 0.
+ANTWORT: 3x
+FALSCH: 3x² | 12x | 3
+
+FRAGE: Berechne: (-20a²b) : (5a) für a ≠ 0.
+ANTWORT: -4ab
+FALSCH: 4ab | -4a²b | -15ab
+
+FRAGE: Berechne: 7 · 2x.
+ANTWORT: 14x
+
+FRAGE: Berechne: 21a : 7.
+ANTWORT: 3a
+
+FRAGE: Berechne: (-4) · 3y.
+ANTWORT: -12y
+
+FRAGE: Berechne: 5x · 3y.
+ANTWORT: 15xy
+
+FRAGE: Berechne: 24a² : 8a für a ≠ 0.
+ANTWORT: 3a
+
+FRAGE: Bilde einen Satz zum Produkt von 3 und 2x.
+SATZ: Drei mal zwei x ergeben sechs x.
+EXTRA: fünf
+
+FRAGE: Bilde einen Satz zum Quotienten von 8x und 2.
+SATZ: Acht x durch zwei ergeben vier x.
+EXTRA: sechs
+
+FRAGE: Bilde einen Satz zum Produkt von x und x.
+SATZ: Das Produkt von x und x ist x².
+EXTRA: 2x
+
+FRAGE: Bilde einen Satz zum Produkt von -2 und 5a.
+SATZ: Minus zwei mal fünf a ergeben minus zehn a.
+EXTRA: positiv
+
+FRAGE: Bilde einen Satz zur Division von 12a² durch 3a für a ≠ 0.
+SATZ: Zwölf a² durch drei a ergeben vier a.
+EXTRA: a²
+
+=== TRAINER 4 ===
+NAME: Samir, Karawanenführer aus der Spiegeldünen
+THEMA: Gemischte Terme: Summanden und Koeffizienten
+HALLO: Spiegeldünen grüßt dich! Ich bin Samir.
+SIEG: Stark gelöst! Du hast den nächsten Weg gefunden.
+NIEDERLAGE: Sortiere die Zeichen neu; die nächste Düne schaffst du bestimmt.
+REVANCHE: Versuch es noch einmal; ich bin bereit.
+
+FRAGE: Wie viele Summanden hat 3x + 2y - 4?
+ANTWORT: 3
+FALSCH: 2 | 4 | 1
+
+FRAGE: Welcher Koeffizient gehört zu -5x?
+ANTWORT: -5
+FALSCH: 5 | -1 | x
+
+FRAGE: Fasse zusammen: 2x + 3y + x.
+ANTWORT: 3x + 3y
+FALSCH: 3xy | 6x + y | 2x + 4y
+
+FRAGE: Fasse zusammen: 4a - 2b - a.
+ANTWORT: 3a - 2b
+FALSCH: 3a + 2b | 4a - 3b | a - 2b
+
+FRAGE: Fasse zusammen: 3x + 2 - x + 5.
+ANTWORT: 2x + 7
+FALSCH: 4x + 7 | 2x - 3 | 2x + 10
+
+FRAGE: Fasse zusammen: 2a + 3b - 5a + b.
+ANTWORT: -3a + 4b
+FALSCH: 7a + 4b | -3a + 2b | 3a - 4b
+
+FRAGE: Fasse zusammen: 4x - 2y + 3 - 6x.
+ANTWORT: -2x - 2y + 3
+FALSCH: 2x - 2y + 3 | -2x + 2y + 3 | -2x - 2y - 3
+
+FRAGE: Fasse zusammen: -3a + 2b + 5a - 4b.
+ANTWORT: 2a - 2b
+FALSCH: -8a - 2b | 2a + 6b | -2a + 2b
+
+FRAGE: Fasse zusammen: 2(x + 3) - x.
+ANTWORT: x + 6
+FALSCH: 3x + 6 | x + 3 | 2x + 6
+
+FRAGE: Fasse zusammen: 3(2a - b) - 4a + 2b.
+ANTWORT: 2a - b
+FALSCH: 2a + b | 10a - b | 2a - 5b
+
+FRAGE: Nenne den Koeffizienten von 7x.
+ANTWORT: 7
+
+FRAGE: Nenne den Koeffizienten von -x.
+ANTWORT: -1
+
+FRAGE: Fasse zusammen: 3x + y - x.
+ANTWORT: 2x + y
+
+FRAGE: Fasse zusammen: 5a - 2b - 3a + b.
+ANTWORT: 2a - b
+
+FRAGE: Fasse zusammen: 2(3x + 1) - 4x.
+ANTWORT: 2x + 2
+
+FRAGE: Bilde einen Satz zum Koeffizienten von -4x.
+SATZ: Der Koeffizient von minus vier x ist minus vier.
+EXTRA: positiv
+
+FRAGE: Bilde einen Satz zu 2x + 3y.
+SATZ: Die Summanden haben verschiedene Variablen und bleiben getrennt.
+EXTRA: gleich
+
+FRAGE: Bilde einen Satz zum konstanten Summanden von 5a + 2.
+SATZ: Die zwei ist der konstante Summand.
+EXTRA: fünf
+
+FRAGE: Bilde einen Satz zum Zusammenfassen von 3x - x.
+SATZ: Drei x minus x ergeben zwei x.
+EXTRA: vier
+
+FRAGE: Bilde einen Satz zur Klammer in 2(x + 1).
+SATZ: Die zwei wird mit beiden Summanden multipliziert.
+EXTRA: einem
+
+=== TRAINER 5 ===
+NAME: Juna, Drachenfliegerin aus der Windklippen
+THEMA: Bruchrechnung
+HALLO: Windklippen grüßt dich! Ich bin Juna.
+SIEG: Stark gelöst! Du hast den nächsten Weg gefunden.
+NIEDERLAGE: Hol tief Luft und bring die Brüche auf einen gemeinsamen Nenner.
+REVANCHE: Versuch es noch einmal; ich bin bereit.
+
+FRAGE: Berechne: 1/2 + 1/4.
+ANTWORT: 3/4
+FALSCH: 2/6 | 1/4 | 1/8
+
+FRAGE: Berechne: 3/4 - 1/4.
+ANTWORT: 1/2
+FALSCH: 2/8 | 1/4 | 1
+
+FRAGE: Berechne: 2/3 + 1/3.
+ANTWORT: 1
+FALSCH: 3/6 | 2/3 | 3
+
+FRAGE: Berechne: 5/6 - 1/3.
+ANTWORT: 1/2
+FALSCH: 4/3 | 2/6 | 1/3
+
+FRAGE: Berechne: 2/5 · 3/4.
+ANTWORT: 3/10
+FALSCH: 6/9 | 5/20 | 5/9
+
+FRAGE: Berechne: 3/4 : 3.
+ANTWORT: 1/4
+FALSCH: 1 | 9/4 | 3/4
+
+FRAGE: Berechne: 2/3 + 1/6.
+ANTWORT: 5/6
+FALSCH: 3/9 | 1/2 | 1
+
+FRAGE: Berechne: 7/8 - 1/4.
+ANTWORT: 5/8
+FALSCH: 6/4 | 3/8 | 1/2
+
+FRAGE: Berechne: (-2/3) · (3/5).
+ANTWORT: -2/5
+FALSCH: 2/5 | -6/8 | -1/5
+
+FRAGE: Berechne: 3/4 : 2/5.
+ANTWORT: 15/8
+FALSCH: 6/20 | 5/8 | 8/15
+
+FRAGE: Berechne: 1/3 + 1/3.
+ANTWORT: 2/3
+
+FRAGE: Berechne: 3/5 - 1/5.
+ANTWORT: 2/5
+
+FRAGE: Berechne: 1/2 · 2/3.
+ANTWORT: 1/3
+
+FRAGE: Berechne: 4/5 : 2.
+ANTWORT: 2/5
+
+FRAGE: Berechne: 5/6 - 1/4.
+ANTWORT: 7/12
+
+FRAGE: Bilde einen Satz zum Addieren von 1/2 und 1/4.
+SATZ: Ein halb plus ein viertel ergeben drei viertel.
+EXTRA: halb
+
+FRAGE: Bilde einen Satz zum Subtrahieren von 3/4 und 1/4.
+SATZ: Drei viertel minus ein viertel ergeben ein halb.
+EXTRA: viertel
+
+FRAGE: Bilde einen Satz zum Multiplizieren zweier Brüche.
+SATZ: Man multipliziert Zähler mit Zähler und Nenner mit Nenner.
+EXTRA: addiert
+
+FRAGE: Bilde einen Satz zum Dividieren durch einen Bruch.
+SATZ: Man multipliziert mit dem Kehrwert des zweiten Bruchs.
+EXTRA: addiert
+
+FRAGE: Bilde einen Satz zum Kürzen eines Bruchs.
+SATZ: Zähler und Nenner werden durch dieselbe Zahl geteilt.
+EXTRA: verschiedene
+
+=== ENDGEGNER ===
+HALLO: Tief im Berg bewahre ich, Morrow, Vergessenes auf.
+HALLO: Es ist still hier. Vielleicht erinnern mich deine Antworten an früher.
+SIEG: Du hast das Vergessene ans Licht gebracht. Danke.
+NIEDERLAGE: Noch liegt Nebel darüber. Versuch es in Ruhe erneut.
+
+=== ZETTEL ===
+
+FRAGE: Berechne auf dem Zettel: -2 + 6.
+ANTWORT: 4
+FALSCH: -4 | 8 | 3
+
+FRAGE: Fasse auf dem Zettel zusammen: 3x + 4x.
+ANTWORT: 7x
+FALSCH: 12x | x | 7x²
+
+FRAGE: Berechne auf dem Zettel: 4 · 2a.
+ANTWORT: 8a
+FALSCH: 6a | 8a² | 2a
+
+FRAGE: Nenne auf dem Zettel den Koeffizienten von -7y.
+ANTWORT: -7
+FALSCH: 7 | -1 | y
+
+FRAGE: Berechne auf dem Zettel: 1/4 + 1/4.
+ANTWORT: 1/2
+FALSCH: 2/8 | 1/4 | 1
+
+FRAGE: Berechne auf dem Zettel: 8 - 11.
+ANTWORT: -3
+FALSCH: 3 | -19 | -2
+
+FRAGE: Fasse auf dem Zettel zusammen: 6b - 2b.
+ANTWORT: 4b
+FALSCH: 8b | 12b | 4
+
+FRAGE: Berechne auf dem Zettel: 10x : 2.
+ANTWORT: 5x
+FALSCH: 8x | 20x | 5
+
+FRAGE: Wie viele Summanden hat auf dem Zettel 2a - b + 5?
+ANTWORT: 3
+FALSCH: 2 | 4 | 1
+
+FRAGE: Berechne auf dem Zettel: 3/5 - 2/5.
+ANTWORT: 1/5
+FALSCH: 1 | 5/10 | 2/5
+
+FRAGE: Berechne auf dem Zettel: (-2) · 6.
+ANTWORT: -12
+FALSCH: 12 | -8 | -4
+
+FRAGE: Fasse auf dem Zettel zusammen: -x + 4x.
+ANTWORT: 3x
+FALSCH: -5x | 5x | -3x
+
+FRAGE: Berechne auf dem Zettel: (-3) · 2y.
+ANTWORT: -6y
+FALSCH: 6y | -y | -6y²
+
+FRAGE: Fasse auf dem Zettel zusammen: 2x + y + x.
+ANTWORT: 3x + y
+FALSCH: 3xy | 2x + 2y | 4x + y
+
+FRAGE: Berechne auf dem Zettel: 1/2 · 1/3.
+ANTWORT: 1/6
+FALSCH: 2/5 | 1/5 | 2/6
+
+FRAGE: Berechne auf dem Zettel: (-15) : 5.
+ANTWORT: -3
+FALSCH: 3 | -10 | -75
+
+FRAGE: Fasse auf dem Zettel zusammen: 9a - 3a.
+ANTWORT: 6a
+FALSCH: 12a | 27a | 6
+
+FRAGE: Berechne auf dem Zettel: 12b : 4.
+ANTWORT: 3b
+FALSCH: 8b | 48b | 3
+
+FRAGE: Fasse auf dem Zettel zusammen: 3a + 2b - a.
+ANTWORT: 2a + 2b
+FALSCH: 4a + 2b | 2ab | 2a + b
+
+FRAGE: Berechne auf dem Zettel: 2/3 - 1/3.
+ANTWORT: 1/3
+FALSCH: 1/6 | 2/3 | 1
