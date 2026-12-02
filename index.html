@@ -28,7 +28,7 @@
           <article class="lumara-card" data-search="lumara mathematik mathe klasse 7 jahrgang 7 prozentrechnung dreisatz zunahme abnahme"><span class="lumara-tag">Mathematik · Klasse 7</span><h3>Prozentrechnung</h3><p>Grundbegriffe, Formeln und Dreisatz sowie prozentuale Zu- und Abnahme in Sachaufgaben.</p><div class="lumara-actions"><a href="inhalte/lumara/mathe7-prozentrechnung.txt" download>TXT herunterladen</a></div></article>
         </div>
       </section>
-      <section class="subject tools-section" id="lehrkraft-werkzeuge"><div class="subject-header"><span class="subject-icon" aria-hidden="true">✦</span><div><h2>Lehrkraft-Werkzeuge</h2><p class="subject-meta">Fachübergreifende Helfer für den Unterricht</p></div></div><a class="tool-card" href="inhalte/lehrkraft-werkzeuge/TeachingAssistant.html" target="_blank" rel="noopener"><span class="tool-card-icon" aria-hidden="true">✦</span><span class="tool-card-copy"><strong>Teaching Assistant</strong><small>Klassen, Präsentation und Unterrichtswerkzeuge an einem Ort.</small></span><span class="tool-card-arrow" aria-hidden="true">↗</span></a></section>
+      <section class="subject tools-section" id="lehrkraft-werkzeuge"><div class="subject-header"><span class="subject-icon" aria-hidden="true">✦</span><div><h2>Lehrkraft-Werkzeuge</h2><p class="subject-meta">Helfer für Unterricht und Auswertung</p></div></div><div class="tools-grid"><a class="tool-card" data-search="lehrkraft werkzeuge teaching assistant klassen präsentation unterricht" href="inhalte/lehrkraft-werkzeuge/TeachingAssistant.html" target="_blank" rel="noopener"><span class="tool-card-icon" aria-hidden="true">✦</span><span class="tool-card-copy"><strong>Teaching Assistant</strong><small>Klassen, Präsentation und Unterrichtswerkzeuge an einem Ort.</small></span><span class="tool-card-arrow" aria-hidden="true">↗</span></a><a class="tool-card" data-search="lehrkraft werkzeuge lehrer dashboard mathematik klasse 8 terme ergebnisse auswertung" href="inhalte/lehrkraft-werkzeuge/Lehrer_Dashboard_Mathe8.html" target="_blank" rel="noopener"><span class="tool-card-icon" aria-hidden="true">∑</span><span class="tool-card-copy"><strong>Lehrer-Dashboard · Terme 8</strong><small>Abgaben importieren und Ergebnisse der Mathewerkstatt auswerten.</small></span><span class="tool-card-arrow" aria-hidden="true">↗</span></a></div></section>
     </main>
   </div>
   <dialog class="lumara-dialog" id="lumaraDialog" aria-labelledby="lumaraDialogTitle">
@@ -58,7 +58,8 @@
         {title:'TermTetris',file:'inhalte/mathematik/klasse-8/terme/TermTetris.html'},
         {title:'Stationenlernen: Gleichartige Terme zusammenfassen',file:'inhalte/mathematik/klasse-8/terme/stationenlernen-terme-klasse-8.html'},
         {title:'Term-Eisenbahn',file:'inhalte/mathematik/klasse-8/terme/term-eisenbahn.html'},
-        {title:'Termzusammenfasser',file:'inhalte/mathematik/klasse-8/terme/termzusammenfasser.html'}
+        {title:'Termzusammenfasser',file:'inhalte/mathematik/klasse-8/terme/termzusammenfasser.html'},
+        {title:'Terme sicher vereinfachen – Schüler-Lernweg',file:'inhalte/mathematik/klasse-8/terme/Schueler_Terme_Klasse8.html'}
       ]},{name:'Lernkarten',pages:[
         {title:'30 Lernkarten: Zahlen, Gleichungen und Terme',file:'inhalte/mathematik/klasse-8/lernkarten/mathe-lernkarten-klasse-8.html'}
       ]}]}]},
@@ -127,15 +128,16 @@
         }
         if(!query||rows) {if(!rows){const p=document.createElement('p');p.className='empty';p.textContent='Noch keine Inhalte';section.append(p)}$('catalog').append(section)}
       }
-      const toolMatches=!query||['lehrkraft-werkzeuge','teaching assistant','klassen','präsentation','unterrichtswerkzeuge'].some(v=>v.includes(query));
-      $('lehrkraft-werkzeuge').hidden=!toolMatches;
-      if(toolMatches)visible++;
+      let toolCount=0;
+      document.querySelectorAll('.tool-card').forEach(card=>{const matches=!query||card.dataset.search.includes(query);card.hidden=!matches;if(matches)toolCount++});
+      $('lehrkraft-werkzeuge').hidden=toolCount===0;
+      visible+=toolCount;
       let lumaraVisible=0;
       document.querySelectorAll('.lumara-card').forEach(card=>{const matches=!query||card.dataset.search.includes(query);card.hidden=!matches;if(matches)lumaraVisible++});
       const creatorMatches=!!query&&['lernpaket erstellen','paket erstellen','prompt','lumara-spiel','spiel öffnen'].some(term=>term.includes(query));
       $('lumara-pakete').hidden=lumaraVisible===0&&!creatorMatches;
       document.querySelector('.section-count').textContent=lumaraVisible+' Paket'+(lumaraVisible===1?'':'e');
-      if(!$('catalog').childElementCount&&!toolMatches&&!lumaraVisible&&!creatorMatches){const p=document.createElement('p');p.className='empty';p.textContent='Keine Treffer';$('catalog').append(p)}
+      if(!$('catalog').childElementCount&&!toolCount&&!lumaraVisible&&!creatorMatches){const p=document.createElement('p');p.className='empty';p.textContent='Keine Treffer';$('catalog').append(p)}
       $('count').textContent=visible+' HTML-Seiten · '+lumaraVisible+' Lumara-Pakete';
     }
     const lumaraDialog=$('lumaraDialog'),lumaraMode=$('lumaraMode'),lumaraExisting=$('lumaraExisting');
