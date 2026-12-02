@@ -17,8 +17,13 @@
   <div class="app-shell">
     <main>
       <span class="eyebrow">Übersicht</span>
-      <div class="page-heading"><div><h1>Meine Unterrichtsseiten</h1><p>Wähle ein Fach und öffne deine Materialien direkt aus dem Dashboard.</p></div><span class="count" id="count"></span></div>
+      <div class="page-heading"><div><h1>Meine Unterrichtsseiten</h1><p>Wähle ein Thema. Die passenden Materialien erscheinen direkt darunter.</p></div><span class="count" id="count"></span></div>
       <div class="panel" id="catalog"></div>
+      <section class="detail-panel" id="topicDetails" aria-labelledby="detailTitle" hidden>
+        <div class="detail-heading"><div><p class="detail-path" id="detailPath"></p><h2 id="detailTitle"></h2><p id="detailSummary"></p></div><button class="secondary-button" id="closeDetails" type="button">Schließen</button></div>
+        <div class="detail-grid" id="detailGrid"></div>
+        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+      </section>
       <section class="lumara-section" id="lumara-pakete" aria-labelledby="lumara-heading">
         <div class="section-heading"><div><span class="eyebrow">Lernspiel</span><h2 id="lumara-heading">Lumara-Lernpakete</h2><p>Textpakete für Lumara. Lade die gewünschte Datei herunter und importiere sie im Spiel.</p></div><div class="section-actions"><span class="section-count">4 Pakete</span><a class="lumara-game-link" href="https://digitalteaching.github.io/lumara/" target="_blank" rel="noopener noreferrer">Lumara-Spiel öffnen ↗</a><button class="lumara-create" id="createLumara" type="button">＋ Lernpaket erstellen</button></div></div>
         <div class="lumara-grid">
@@ -50,41 +55,41 @@
   <script>
     const catalog=[
       {name:'Mathematik',groups:[{name:'Klasse 7',topics:[{name:'Prozentrechnung',pages:[
-        {title:'Prozentrechnung: Wiederholung vor der Klassenarbeit',file:'inhalte/mathematik/klasse-7/prozentrechnung/prozentrechnung-wiederholung.html'},
-        {title:'Prozentuale Zunahme und Abnahme',file:'inhalte/mathematik/klasse-7/prozentrechnung/prozentuale-zunahme-abnahme.html'}
+        {title:'Prozentrechnung: Wiederholung vor der Klassenarbeit',description:'Acht interaktive Aufgaben mit Hilfen, Lösungen und Präsentationsmodus zur Vorbereitung auf die Klassenarbeit.',file:'inhalte/mathematik/klasse-7/prozentrechnung/prozentrechnung-wiederholung.html'},
+        {title:'Prozentuale Zunahme und Abnahme',description:'Eine Präsentation, die Preisänderungen mit Prozenten schrittweise erklärt und üben lässt.',file:'inhalte/mathematik/klasse-7/prozentrechnung/prozentuale-zunahme-abnahme.html'}
       ]},{name:'Proportionale Zuordnungen',pages:[
-        {title:'Proportionale Zuordnungen – Präsentation',file:'inhalte/mathematik/klasse-7/proportionale-zuordnungen/proportionale-zuordnungen-klasse-7.html'}
+        {title:'Proportionale Zuordnungen – Präsentation',description:'Aufgaben zum Erkennen, Berechnen und Begründen proportionaler Zusammenhänge mit Hilfekarten und Musterlösung.',file:'inhalte/mathematik/klasse-7/proportionale-zuordnungen/proportionale-zuordnungen-klasse-7.html'}
       ]}]},{name:'Klasse 8',topics:[{name:'Terme',pages:[
-        {title:'TermTetris',file:'inhalte/mathematik/klasse-8/terme/TermTetris.html'},
-        {title:'Stationenlernen: Gleichartige Terme zusammenfassen',file:'inhalte/mathematik/klasse-8/terme/stationenlernen-terme-klasse-8.html'},
-        {title:'Term-Eisenbahn',file:'inhalte/mathematik/klasse-8/terme/term-eisenbahn.html'},
-        {title:'Termzusammenfasser',file:'inhalte/mathematik/klasse-8/terme/termzusammenfasser.html'},
-        {title:'Terme sicher vereinfachen – Schüler-Lernweg',file:'inhalte/mathematik/klasse-8/terme/Schueler_Terme_Klasse8.html',bundle:'Mathewerkstatt 8 · Terme',bundleRole:'Schüler-Lernweg'},
-        {title:'Terme 8 – Lehrer-Dashboard',file:'inhalte/lehrkraft-werkzeuge/Lehrer_Dashboard_Mathe8.html',bundle:'Mathewerkstatt 8 · Terme',bundleRole:'Lehrer-Dashboard'}
+        {title:'TermTetris',description:'Ein Spiel zum Erkennen und Sortieren gleichartiger Glieder.',file:'inhalte/mathematik/klasse-8/terme/TermTetris.html'},
+        {title:'Stationenlernen: Gleichartige Terme zusammenfassen',description:'Ein Lernweg mit Stationen, Laufzettel, Hilfen und Aufgaben zum Zusammenfassen von Termen.',file:'inhalte/mathematik/klasse-8/terme/stationenlernen-terme-klasse-8.html'},
+        {title:'Term-Eisenbahn',description:'Ein interaktives Übungsformat zum Arbeiten mit Termen.',file:'inhalte/mathematik/klasse-8/terme/term-eisenbahn.html'},
+        {title:'Termzusammenfasser',description:'Ein Werkzeug, das das Vereinfachen eingegebener Terme Schritt für Schritt erklärt.',file:'inhalte/mathematik/klasse-8/terme/termzusammenfasser.html'},
+        {title:'Terme sicher vereinfachen – Schüler-Lernweg',description:'Schülerinnen und Schüler bearbeiten den Lernweg und geben ihre Ergebnisse per Code oder QR ab.',file:'inhalte/mathematik/klasse-8/terme/Schueler_Terme_Klasse8.html',bundle:'Mathewerkstatt 8 · Terme',bundleRole:'Schüler-Lernweg'},
+        {title:'Terme 8 – Lehrer-Dashboard',description:'Abgaben aus dem Schüler-Lernweg importieren und Ergebnisse auswerten.',file:'inhalte/lehrkraft-werkzeuge/Lehrer_Dashboard_Mathe8.html',bundle:'Mathewerkstatt 8 · Terme',bundleRole:'Lehrer-Dashboard'}
       ]},{name:'Lernkarten',pages:[
-        {title:'30 Lernkarten: Zahlen, Gleichungen und Terme',file:'inhalte/mathematik/klasse-8/lernkarten/mathe-lernkarten-klasse-8.html'}
+        {title:'30 Lernkarten: Zahlen, Gleichungen und Terme',description:'Lernkarten zum Wiederholen wichtiger Inhalte aus Zahlen, Gleichungen und Termen.',file:'inhalte/mathematik/klasse-8/lernkarten/mathe-lernkarten-klasse-8.html'}
       ]}]}]},
       {name:'Informatik',groups:[{name:'Klasse 10',topics:[{name:'Netzwerke & Internet',pages:[
-        {title:'Netzwerke, Internet & Python – Denkzettel',file:'inhalte/informatik/klasse-10/netzwerke/Wiederholung_Netzwerke_Sticky_Notes.html'},
-        {title:'Interaktives Netzwerklabor: Topologien',file:'inhalte/informatik/klasse-10/netzwerke/Aufgaben_netzwerktopologien.html'},
-        {title:'Netzwerk-Labor: Topologien verstehen',file:'inhalte/informatik/klasse-10/netzwerke/netzwerktopologien-klasse10a.html'},
-        {title:'Netzwerke, Internet & Python – Beamerquiz',file:'inhalte/informatik/klasse-10/netzwerke/Wiederholung_Netzwerke_Beamerquiz.html'}
+        {title:'Netzwerke, Internet & Python – Denkzettel',description:'Kurze Wiederholungsfragen zu Netzwerken, Internet und Python im Notizzettel-Format.',file:'inhalte/informatik/klasse-10/netzwerke/Wiederholung_Netzwerke_Sticky_Notes.html'},
+        {title:'Interaktives Netzwerklabor: Topologien',description:'Zehn interaktive Aufgaben zum Ausprobieren und Verstehen von Netzwerktopologien.',file:'inhalte/informatik/klasse-10/netzwerke/Aufgaben_netzwerktopologien.html'},
+        {title:'Netzwerk-Labor: Topologien verstehen',description:'Netze entwerfen, Paketwege untersuchen und Auswirkungen von Ausfällen erkunden.',file:'inhalte/informatik/klasse-10/netzwerke/netzwerktopologien-klasse10a.html'},
+        {title:'Netzwerke, Internet & Python – Beamerquiz',description:'Ein Quiz für die gemeinsame Wiederholung am Beamer.',file:'inhalte/informatik/klasse-10/netzwerke/Wiederholung_Netzwerke_Beamerquiz.html'}
       ]},{name:'Python',pages:[
-        {title:'Python in VS Code – Karteikartenquiz',file:'inhalte/informatik/klasse-10/python/Python_Karteikartenquiz_offline.html'},
-        {title:'Python – Lernübersicht zur Klassenarbeit',file:'inhalte/informatik/klasse-10/python/Python_Lernuebersicht_Klassenarbeit.html'}
+        {title:'Python in VS Code – Karteikartenquiz',description:'Karteikarten zum Üben grundlegender Python-Befehle und Arbeitsschritte in VS Code.',file:'inhalte/informatik/klasse-10/python/Python_Karteikartenquiz_offline.html'},
+        {title:'Python – Lernübersicht zur Klassenarbeit',description:'Eine Übersicht zu Variablen, Ein- und Ausgabe sowie weiteren Python-Grundlagen.',file:'inhalte/informatik/klasse-10/python/Python_Lernuebersicht_Klassenarbeit.html'}
       ]},{name:'Klassenarbeit',pages:[
-        {title:'Lernpaket: Netzwerke, Internet & Python',file:'inhalte/informatik/klasse-10/klassenarbeit/lernpaket.html'},
-        {title:'Klassenarbeit Informatik 10 – Begleitpräsentation',file:'inhalte/informatik/klasse-10/klassenarbeit/Klassenarbeit_Begleitpraesentation_offline.html'}
+        {title:'Lernpaket: Netzwerke, Internet & Python',description:'Ein zusammenhängendes Wiederholungspaket zu den Themen der Informatik-Klassenarbeit.',file:'inhalte/informatik/klasse-10/klassenarbeit/lernpaket.html'},
+        {title:'Klassenarbeit Informatik 10 – Begleitpräsentation',description:'Eine Präsentation zur Begleitung der Klassenarbeit im Unterricht.',file:'inhalte/informatik/klasse-10/klassenarbeit/Klassenarbeit_Begleitpraesentation_offline.html'}
       ]}]},{name:'Weitere Themen',topics:[{name:'MakeCode Arcade',pages:[
-        {title:'Dein erstes Retro-Spiel – Pizza sammeln',file:'inhalte/informatik/weitere-themen/makecode-arcade/makecode_arcade_pizza_praesentation.html'}
+        {title:'Dein erstes Retro-Spiel – Pizza sammeln',description:'Eine Schritt-für-Schritt-Präsentation für ein erstes Spiel mit MakeCode Arcade.',file:'inhalte/informatik/weitere-themen/makecode-arcade/makecode_arcade_pizza_praesentation.html'}
       ]}]},{name:'Werkzeuge',topics:[{name:'Code kommentieren',pages:[
-        {title:'Code zeilenweise kommentieren',file:'inhalte/informatik/werkzeuge/code-zeilenweise-kommentieren.html'}
+        {title:'Code zeilenweise kommentieren',description:'Code eingeben, jede Zeile kommentieren und das Ergebnis für Präsentationen aufbereiten.',file:'inhalte/informatik/werkzeuge/code-zeilenweise-kommentieren.html'}
       ]}]}]},
       {name:'Werte und Normen',groups:[{name:'Klasse 6',topics:[{name:'Weihnachten',pages:[
-        {title:'Weihnachtsbräuche weltweit – Unterrichtspräsentation',file:'inhalte/werte-und-normen/klasse-6/weihnachten/Unterrichtspraesentation_Weihnachtsbraeuche_OFFLINE.html'}
+        {title:'Weihnachtsbräuche weltweit – Unterrichtspräsentation',description:'Eine Präsentation über Weihnachtstraditionen in verschiedenen Regionen der Welt.',file:'inhalte/werte-und-normen/klasse-6/weihnachten/Unterrichtspraesentation_Weihnachtsbraeuche_OFFLINE.html'}
       ]}]},{name:'Klasse 10',topics:[{name:'Wahrheit und Wirklichkeit',pages:[
-        {title:'Der Wirklichkeitskurier – Lernzeitung',file:'inhalte/werte-und-normen/klasse-10/wahrheit-und-wirklichkeit/Wahrheit_Wirklichkeit_Lernzeitung.html'},
-        {title:'Das Induktionsproblem – Karteikartenquiz',file:'inhalte/werte-und-normen/klasse-10/wahrheit-und-wirklichkeit/induktionsproblem_karteikartenquiz.html'}
+        {title:'Der Wirklichkeitskurier – Lernzeitung',description:'Eine Lernzeitung zu Wahrnehmung, Wirklichkeit, Wissen und philosophischen Positionen.',file:'inhalte/werte-und-normen/klasse-10/wahrheit-und-wirklichkeit/Wahrheit_Wirklichkeit_Lernzeitung.html'},
+        {title:'Das Induktionsproblem – Karteikartenquiz',description:'Zehn Karteikarten mit Fragen und Lösungen zum Induktionsproblem.',file:'inhalte/werte-und-normen/klasse-10/wahrheit-und-wirklichkeit/induktionsproblem_karteikartenquiz.html'}
       ]}]}]}
     ];
     const $=id=>document.getElementById(id);
@@ -97,9 +102,64 @@
       return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(auth.salt.match(/../g),h=>parseInt(h,16)),iterations:auth.iterations,hash:'SHA-256'},key,256));
     }
     function showLock(){localStorage.removeItem(stateKey);$('lockScreen').hidden=false;$('password').value='';if(auth)$('password').focus()}
+    const siteRoot='https://dmeender.github.io/HTML-MANAGER/';
+    let selectedTopicKey='';
+    const topicKey=(subject,group,topic)=>[subject.name,group.name,topic.name].join('::');
+    function resourceActions(page){
+      const actions=document.createElement('div');actions.className='resource-actions';
+      const open=document.createElement('a');open.className='resource-open';open.textContent='Öffnen ↗';open.href=page.file;open.target='_blank';open.rel='noopener';
+      const copy=document.createElement('button');copy.className='resource-copy';copy.type='button';copy.textContent='Link kopieren';
+      copy.addEventListener('click',async()=>{
+        const url=new URL(page.file,siteRoot).href;let copied=false;
+        try{await navigator.clipboard.writeText(url);copied=true}catch{
+          const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();try{copied=document.execCommand('copy')}catch{}field.remove();
+        }
+        $('copyStatus').textContent=copied?'Link zu „'+page.title+'“ kopiert.':'Kopieren nicht möglich. Markiere den angezeigten Link und kopiere ihn manuell.';
+      });
+      actions.append(open,copy);return actions;
+    }
+    function resourceLink(page){
+      const line=document.createElement('div');line.className='resource-link';
+      const label=document.createElement('span');label.textContent='Link';
+      const link=document.createElement('a');link.href=page.file;link.target='_blank';link.rel='noopener';link.textContent=new URL(page.file,siteRoot).href;
+      line.append(label,link);return line;
+    }
+    function showTopicDetails(subject,group,topic,pages,scroll=false){
+      selectedTopicKey=topicKey(subject,group,topic);
+      const panel=$('topicDetails');panel.className='detail-panel '+(subject.name==='Mathematik'?'subject-math':subject.name==='Informatik'?'subject-it':'subject-values');
+      $('detailPath').textContent=subject.name+' / '+group.name;
+      $('detailTitle').textContent=topic.name;
+      $('detailSummary').textContent=pages.length+' '+(pages.length===1?'HTML-Seite':'HTML-Seiten')+' in diesem Thema';
+      $('copyStatus').textContent='';const grid=$('detailGrid');grid.replaceChildren();
+      const bundles=new Map();
+      for(const page of pages){if(page.bundle){if(!bundles.has(page.bundle))bundles.set(page.bundle,[]);bundles.get(page.bundle).push(page)}}
+      for(const [name,bundlePages] of bundles){
+        const card=document.createElement('article');card.className='detail-card detail-bundle';
+        const badge=document.createElement('span');badge.className='detail-badge';badge.textContent='Zusammengehöriges Paket';
+        const title=document.createElement('h3');title.textContent=name;
+        const desc=document.createElement('p');desc.textContent='Schüler-Lernweg und passendes Lehrer-Dashboard für dieselbe Mathewerkstatt.';
+        card.append(badge,title,desc);
+        for(const page of bundlePages){
+          const item=document.createElement('div');item.className='bundle-item';
+          const role=document.createElement('strong');role.textContent=page.bundleRole;
+          const text=document.createElement('p');text.textContent=page.description;
+          item.append(role,text,resourceLink(page),resourceActions(page));card.append(item);
+        }
+        grid.append(card);
+      }
+      for(const page of pages.filter(page=>!page.bundle)){
+        const card=document.createElement('article');card.className='detail-card';
+        const title=document.createElement('h3');title.textContent=page.title;
+        const desc=document.createElement('p');desc.textContent=page.description;
+        card.append(title,desc,resourceLink(page),resourceActions(page));grid.append(card);
+      }
+      panel.hidden=false;
+      document.querySelectorAll('.topic').forEach(button=>button.setAttribute('aria-expanded',String(button.dataset.topicKey===selectedTopicKey)));
+      if(scroll)panel.scrollIntoView({behavior:'smooth',block:'start'});
+    }
     function render(){
       const query=$('search').value.trim().toLocaleLowerCase('de');
-      $('catalog').replaceChildren();let visible=0;
+      $('catalog').replaceChildren();let visible=0;const visibleTopics=[];
       for(const subject of catalog){
         const section=document.createElement('section');section.className='subject';section.id=subject.name.toLocaleLowerCase('de').replaceAll(' ','-');section.classList.add(subject.name==='Mathematik'?'subject-math':subject.name==='Informatik'?'subject-it':'subject-values');
         const header=document.createElement('div');header.className='subject-header';
@@ -110,38 +170,29 @@
           const row=document.createElement('div');row.className='row';
           const label=document.createElement('h3');label.textContent=group.name;row.append(label);
           const topics=document.createElement('div');topics.className='topics';
-          for(const [topicIndex,topic] of group.topics.entries()){
-            const baseMatches=topic.pages.filter(page=>[subject.name,group.name,topic.name,page.title,page.bundle||''].some(v=>v.toLocaleLowerCase('de').includes(query)));
+          for(const topic of group.topics){
+            const baseMatches=topic.pages.filter(page=>[subject.name,group.name,topic.name,page.title,page.description,page.bundle||'',page.bundleRole||''].some(v=>v.toLocaleLowerCase('de').includes(query)));
             const matchingBundles=new Set(baseMatches.map(page=>page.bundle).filter(Boolean));
             const matching=topic.pages.filter(page=>baseMatches.includes(page)||(page.bundle&&matchingBundles.has(page.bundle)));
             if(!matching.length)continue;
             visible+=matching.length;
             const card=document.createElement('div');card.className='topic-card';
-            const button=document.createElement('button');button.className='topic';button.type='button';button.setAttribute('aria-expanded',query?'true':'false');
-            const list=document.createElement('div');list.className='pages';list.id=`pages-${section.id}-${group.name.toLocaleLowerCase('de').replaceAll(' ','-')}-${topicIndex}`;list.hidden=!query;button.setAttribute('aria-controls',list.id);
+            const button=document.createElement('button');button.className='topic';button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','topicDetails');button.dataset.topicKey=topicKey(subject,group,topic);
             const name=document.createElement('span');name.className='topic-name';name.textContent=topic.name;
             const detail=document.createElement('span');detail.className='topic-detail';detail.textContent=topic.pages.length===1?'1 Seite':topic.pages.length+' Seiten';
-            const chevron=document.createElement('span');chevron.className='topic-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='⌄';
+            const chevron=document.createElement('span');chevron.className='topic-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='→';
             button.append(name,detail,chevron);card.append(button);
-            const bundles=new Map();
-            for(const page of matching){if(page.bundle){if(!bundles.has(page.bundle))bundles.set(page.bundle,[]);bundles.get(page.bundle).push(page)}}
-            for(const [bundleName,bundlePages] of bundles){
-              const bundle=document.createElement('div');bundle.className='page-bundle';
-              const badge=document.createElement('span');badge.className='bundle-badge';badge.textContent='Zusammengehöriges Paket';
-              const heading=document.createElement('strong');heading.className='bundle-title';heading.textContent=bundleName;
-              const description=document.createElement('p');description.textContent='Schüler-Lernweg und passende Auswertung für die Lehrkraft.';
-              const links=document.createElement('div');links.className='bundle-links';
-              for(const page of bundlePages){const link=document.createElement('a');link.textContent=page.bundleRole+' öffnen';link.setAttribute('aria-label',page.title+' öffnen');link.href=page.file;link.target='_blank';link.rel='noopener';links.append(link)}
-              bundle.append(badge,heading,description,links);list.append(bundle);
-            }
-            for(const page of matching.filter(page=>!page.bundle)){const link=document.createElement('a');link.textContent=page.title;link.href=page.file;link.target='_blank';link.rel='noopener';list.append(link)}
-            card.append(list);topics.append(card);
-            button.addEventListener('click',()=>{list.hidden=!list.hidden;button.setAttribute('aria-expanded',String(!list.hidden))});
+            topics.append(card);
+            visibleTopics.push({subject,group,topic,pages:matching,key:button.dataset.topicKey});
+            button.addEventListener('click',()=>showTopicDetails(subject,group,topic,matching,true));
           }
           if(topics.childElementCount){row.append(topics);section.append(row);rows++}
         }
         if(!query||rows) {if(!rows){const p=document.createElement('p');p.className='empty';p.textContent='Noch keine Inhalte';section.append(p)}$('catalog').append(section)}
       }
+      const selected=visibleTopics.find(item=>item.key===selectedTopicKey)||(query?visibleTopics[0]:null);
+      if(selected)showTopicDetails(selected.subject,selected.group,selected.topic,selected.pages);
+      else{$('topicDetails').hidden=true;selectedTopicKey=''}
       let toolCount=0;
       document.querySelectorAll('.tool-card').forEach(card=>{const matches=!query||card.dataset.search.includes(query);card.hidden=!matches;if(matches)toolCount++});
       $('lehrkraft-werkzeuge').hidden=toolCount===0;
@@ -154,6 +205,7 @@
       if(!$('catalog').childElementCount&&!toolCount&&!lumaraVisible&&!creatorMatches){const p=document.createElement('p');p.className='empty';p.textContent='Keine Treffer';$('catalog').append(p)}
       $('count').textContent=visible+' HTML-Seiten · '+lumaraVisible+' Lumara-Pakete';
     }
+    $('closeDetails').addEventListener('click',()=>{$('topicDetails').hidden=true;selectedTopicKey='';document.querySelectorAll('.topic').forEach(button=>button.setAttribute('aria-expanded','false'))});
     const lumaraDialog=$('lumaraDialog'),lumaraMode=$('lumaraMode'),lumaraExisting=$('lumaraExisting');
     $('createLumara').addEventListener('click',()=>lumaraDialog.showModal());
     $('closeLumara').addEventListener('click',()=>lumaraDialog.close());
