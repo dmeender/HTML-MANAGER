@@ -1,0 +1,2650 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zinswerkstatt 7 · Interaktive Lernumgebung</title><style>
+:root{font:17px/1.5 system-ui,sans-serif;color:#17333d;background:#eef3f1}*{box-sizing:border-box}body{margin:0}header{background:#164f5b;color:white;padding:1.2rem max(1rem,calc((100vw - 980px)/2))}h1{margin:.1rem 0;font-size:clamp(1.7rem,4vw,2.4rem)}main{max-width:980px;margin:auto;padding:1rem}.card{background:white;border:1px solid #d5e0dc;border-radius:16px;padding:1.3rem;margin:1rem 0;box-shadow:0 4px 14px #174b4b12}button,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:.65rem 1rem;background:#176681;color:white;cursor:pointer;margin:.2rem}button:disabled{opacity:.5}button.secondary{background:#e2eeed;color:#17333d}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e6aa45}input,textarea{border:1px solid #91adae;border-radius:8px;padding:.55rem;width:100%;max-width:560px}label{display:block;margin:.7rem 0;font-weight:600}.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.muted{color:#536b72}.pill{display:inline-block;background:#dcece4;border-radius:30px;padding:.2rem .7rem}.fraction{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;white-space:nowrap}.fraction .numerator{border-bottom:1.8px solid currentColor;padding:0 .18em .1em}.fraction .denominator{padding:.1em .18em 0}.problem{font-size:1.3rem;background:#f4f8f6;padding:1rem;border-left:5px solid #daa953;overflow:auto}.option{display:block;border:1px solid #c6d9d4;padding:.6rem;border-radius:8px;margin:.45rem 0;font-weight:400}.option input{width:auto;margin-right:.6rem}progress{width:100%;height:1rem}.hint{background:#fff3dc;padding:.8rem;border-radius:8px;margin:.6rem 0}.notice{background:#e8f4ec;padding:1rem;border-radius:9px}.qr{display:block;margin:1rem auto;background:white;padding:16px;max-width:100%;image-rendering:pixelated}.error{color:#a12727}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem}.small{font-size:.9rem}@media print{button,.no-print{display:none!important}.card{box-shadow:none}}
+.guided-step{border:1px solid #c8dcd7;border-radius:9px;padding:.8rem;margin:.7rem 0;background:#f8fbf9}.guided-step.complete{background:#e8f4ec}.guided-step.locked{color:#60757a;background:#f1f3f2}.step-prompt{margin:.5rem 0}.guided-options{display:block}.choice-group{border:1px solid #d5e0dc;border-radius:9px;margin:.7rem 0;padding:.5rem}.choice-group legend{font-weight:700}.sort-list{padding-left:1.6rem}.sort-item{display:flex;align-items:center;gap:.7rem;border:1px solid #c6d9d4;border-radius:8px;padding:.55rem;margin:.4rem 0;background:white;cursor:grab}.sort-grip{font-size:1.3rem;color:#678}.sort-controls{margin-left:auto;display:flex;gap:.25rem}.sort-controls button{padding:.25rem .55rem}.right{color:#17683a;font-weight:700}.step-feedback{color:#a12727;font-weight:700}.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.6rem;margin:1rem 0}.route-card{background:white;color:#17333d;border:2px solid #cad7df;border-radius:15px;text-align:left;min-height:110px;padding:.8rem;box-shadow:0 3px 0 #d9e3e7}.route-card:hover{background:#f1f8fb;color:#17333d}.route-card.active{border-color:#e34c3b;box-shadow:0 4px 0 #e34c3b}.route-card strong{display:block;font-size:1rem}.route-card small{display:block;color:#546a75;margin:.25rem 0}.route-dots{letter-spacing:.18em;color:#aab8c0}.route-dots .on{color:#e34c3b}.zins-machine{display:grid;grid-template-columns:repeat(4,minmax(100px,1fr));gap:.4rem;margin:1rem 0;align-items:stretch}.machine-cell{border:2px solid #cbd9df;border-radius:12px;padding:.65rem;background:#f7fafb;text-align:center}.machine-cell strong{display:block;font-size:1.2rem;color:#123d58}.machine-cell small{display:block;color:#526a76}.machine-cell.reveal{border-color:#147d79;background:#e6f4f1}.evidence{display:flex;align-items:center;gap:.7rem;border:2px solid #cbd9df;border-radius:12px;padding:1rem;margin:.6rem 0;background:#fff;cursor:pointer;font-size:1.1rem}.evidence:hover{border-color:#116aa7;background:#f1f8ff}.evidence input{width:auto}.evidence-mark{font-size:1.4rem;color:#116aa7}@media(max-width:600px){.zins-machine{grid-template-columns:repeat(2,1fr)}.route{grid-template-columns:repeat(2,1fr)}}:root{font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#18324b;background:#f4f7fb}
+body{background:linear-gradient(180deg,#eef4fb 0,#f7f9fc 260px,#f7f9fc 100%)}
+header{background:#173b63;color:white;border-bottom:7px solid #f1b441;padding:1.55rem max(1rem,calc((100vw - 1060px)/2));position:relative}
+header::after{content:"€  ·  %  ·  12  ·  360";position:absolute;right:max(1rem,calc((100vw - 1060px)/2));top:1.4rem;font-size:.95rem;letter-spacing:.18em;color:#d4e4f6;opacity:.8}
+header>div:first-child{font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#bfe4f4}
+header h1{max-width:780px;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.14;margin:.45rem 0}
+header>div:last-child{color:#e6eef7;font-size:1rem}
+main{max-width:1060px;padding:1rem 1.1rem 3rem}
+.card{border:2px solid #d8e2eb;border-radius:20px;box-shadow:0 6px 0 #e1e9f1,0 13px 22px #1934520c}
+#start{background:linear-gradient(120deg,#fff,#fff9ec);border-color:#e4d7b8}
+#start h2{color:#183b63;font-size:1.7rem;margin-top:.2rem}
+#start .notice{background:#eef6fa;border:1px solid #cfe2ed}
+#start label{max-width:560px}
+.import-learning{display:block;max-width:560px;background:#eef5fb;border:1px solid #cfdeea;border-radius:12px;padding:.7rem 1rem;margin:1rem 0;font-weight:700}
+.import-learning input{display:block;margin-top:.4rem;font-size:.9rem;background:white}
+.interim-steps{counter-reset:step;list-style:none;padding:0;display:grid;gap:.65rem;margin:1.2rem 0}
+.interim-steps li{background:#f1f7fb;border:1px solid #d5e4ed;border-left:5px solid #267ba7;border-radius:10px;padding:.75rem 1rem}
+#interim{border-top:8px solid #267ba7}
+#interim h2{color:#173b63;font-size:1.7rem}
+.learning-flow{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.15rem}
+.learning-flow span{display:inline-flex;align-items:center;gap:.45rem;background:white;border:1px solid #d5e0e9;border-radius:30px;padding:.3rem .7rem;font-size:.88rem;font-weight:700;color:#33536b}
+.learning-flow b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#173b63;color:white}
+button{background:#176d91;border-radius:11px;font-weight:700;min-height:44px}
+button:hover:not(:disabled){filter:brightness(.93)}
+button.secondary{background:#e8f0f7;color:#183b63}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e8a82b;outline-offset:2px}
+input,textarea,select{border:2px solid #b5c8d7;border-radius:10px;background:white;color:#18324b}
+progress{height:1.1rem;accent-color:#248a71}
+.pill{background:#e6eff9;color:#164b78;font-size:.88rem;font-weight:800;letter-spacing:.01em}
+.notice{background:#eff7fb;border-left:5px solid #3e90b2;color:#23455f}
+.hint{background:#fff5da;border-left:5px solid #dcaa3c}
+.problem{font-size:1.25rem;font-weight:650;line-height:1.5;background:#f8fafc;border:2px solid #e1e8ef;border-left:7px solid var(--station-accent,#5b8ca9);border-radius:11px;padding:1.05rem 1.2rem}
+.option{border:2px solid #cfdce8;border-radius:11px;padding:.7rem .85rem;background:white}
+.option:hover{border-color:var(--station-accent,#176d91);background:#f8fbff}
+.option:has(input:checked),.evidence:has(input:checked){border-color:var(--station-accent,#176d91);background:#eef7ff}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.2rem 0}
+.theme-0{--station-accent:#4479ba;--station-soft:#edf4fe}
+.theme-1{--station-accent:#15806f;--station-soft:#e9f7f2}
+.theme-2{--station-accent:#8c63b2;--station-soft:#f4edfb}
+.theme-3{--station-accent:#cc762e;--station-soft:#fff2e5}
+.theme-4{--station-accent:#267ba7;--station-soft:#eaf5fb}
+.theme-5{--station-accent:#ae5360;--station-soft:#fff0f2}
+.route-card{margin:0;min-height:132px;border:2px solid #d3dee8;border-top:6px solid var(--station-accent);background:white;color:#18324b;border-radius:16px;padding:.75rem 1rem;text-align:left;box-shadow:0 4px 0 #e1e9f1;display:grid;grid-template-columns:38px 1fr;column-gap:.6rem;align-content:start}
+.route-card:hover:not(:disabled){background:var(--station-soft);color:#18324b}
+.route-card.active{border-color:var(--station-accent);box-shadow:0 0 0 3px var(--station-soft),0 5px 0 var(--station-accent)}
+.route-symbol{grid-row:span 2;width:38px;height:38px;display:grid;place-items:center;background:var(--station-soft);color:var(--station-accent);border-radius:10px;font-weight:900;font-size:1.15rem}
+.route-card strong{font-size:1.06rem;line-height:1.2}
+.route-card small{grid-column:2;margin:.12rem 0;color:#52687d;font-size:.83rem}
+.route-dots{grid-column:1/3;letter-spacing:.12em;margin-top:.45rem;color:#c5d0db}
+.route-dots .on{color:var(--station-accent)}
+.route-card .route-dots+small{grid-column:1/3}
+.station-card{border-top:8px solid var(--station-accent);padding:1.5rem}
+.station-card h2{font-size:1.55rem;margin:.5rem 0;color:#183b63}
+.station-card>.row:first-child{justify-content:space-between}
+.station-visual{margin:1rem 0;padding:1.1rem;border-radius:15px;background:var(--station-soft);border:2px solid color-mix(in srgb,var(--station-accent) 30%,white)}
+.visual-title{font-weight:850;font-size:1rem;color:var(--station-accent);margin-bottom:.75rem}
+.visual-caption{font-size:.89rem;color:#475f72;margin:.75rem 0 0}
+.bridge-grid{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;gap:.5rem}
+.bridge-grid>div:not(.visual-arrow),.account-flow>span:not(.visual-arrow){background:white;border:1px solid #d8e3ec;border-radius:10px;padding:.7rem}
+.bridge-grid small,.account-flow small{display:block;color:#546a7a}
+.bridge-grid strong{display:block;line-height:1.3}
+.visual-arrow{font-weight:900;color:var(--station-accent);font-size:1.4rem;text-align:center}
+.account-flow{display:flex;align-items:stretch;gap:.45rem;flex-wrap:wrap}
+.account-flow>span:not(.visual-arrow){flex:1;min-width:120px;text-align:center}
+.account-flow b{display:block;font-size:1.25rem;color:var(--station-accent)}
+.zins-machine{margin:.3rem 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.machine-cell{border:2px solid #cededc;background:white}
+.machine-cell.reveal{border-color:#15806f;background:#e4f4ed}
+.month-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.25rem}
+.month-strip span{display:grid;place-items:center;min-height:36px;border-radius:8px;background:white;border:1px solid #dfcfbd;color:#665849;font-weight:750}
+.month-strip span.on{background:#a6531c;color:white;border-color:#a6531c}
+.day-labels{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;font-weight:700;color:#33536b;margin:.5rem 0 .25rem}
+.day-track{height:19px;border-radius:30px;background:white;border:2px solid #bfd4e2;overflow:hidden}
+.day-track span{height:100%;display:block;background:var(--station-accent);min-width:4px}
+.ticket-steps{display:flex;gap:.4rem;flex-wrap:wrap}
+.ticket-steps span{background:white;border:1px dashed #d4a0a9;border-radius:10px;padding:.5rem .7rem;font-weight:700}
+.guided-step{border:2px solid #d9e3eb;border-left:6px solid var(--station-accent);background:#fff;border-radius:12px;padding:1rem}
+.guided-step.complete{background:#eef8f3;border-left-color:#248a71}
+.guided-step.locked{background:#f3f5f7;border-left-color:#aab8c4}
+.step-prompt{font-weight:650}
+.guided-options{margin-top:.5rem}
+.evidence{border:2px solid #d4e0e9;border-radius:12px;background:white}
+.evidence-mark{font-weight:900;color:var(--station-accent);background:var(--station-soft);width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+.sort-item{border:2px solid #d7e2eb;box-shadow:0 2px 0 #e2eaf0}
+.sort-item:hover{border-color:var(--station-accent)}
+#jump{max-height:160px;overflow:auto;padding:.35rem}
+body.working header{padding:.45rem max(1rem,calc((100vw - 1060px)/2));border-bottom-width:3px}
+body.working header::after,body.working header>div{display:none}
+body.working header h1{font-size:1.04rem;line-height:1.3;margin:0;max-width:none}
+body.working main{padding-top:.45rem}
+#work>.card:first-child{padding:.15rem .1rem .25rem;margin:.35rem 0 .45rem;border:0;border-radius:0;background:transparent;box-shadow:none}
+#work>.card:first-child .row{justify-content:space-between;font-size:.88rem;line-height:1.25}
+#work>.card:first-child #counter{font-size:.92rem}
+#work>.card:first-child progress{height:.42rem;margin-top:.4rem}
+.route-panel{border:1px solid #d5e0e9;border-radius:11px;background:white;margin:.35rem 0 .55rem;box-shadow:0 2px 0 #e7edf3}
+.route-panel>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.52rem .8rem;cursor:pointer;color:#285476;font-size:.9rem;font-weight:750}
+.route-panel>summary::-webkit-details-marker{display:none}
+.route-panel>summary:hover{background:#f3f8fc}
+.route-panel>summary:focus-visible{outline:3px solid #e8a82b;outline-offset:2px}
+.route-chevron{font-size:1rem;transition:transform .15s}
+.route-panel[open] .route-chevron{transform:rotate(180deg)}
+.route-panel .route{margin:.25rem .7rem .8rem}
+.route-panel .route-card{min-height:98px;padding:.55rem .65rem}
+.route-panel .route-card strong{font-size:.9rem}
+.route-panel .route-card small{font-size:.76rem}
+.route-panel .route-symbol{width:32px;height:32px;font-size:.95rem}
+.route-panel .route-dots{margin-top:.18rem}
+body.working .station-card{margin:.55rem 0;scroll-margin-top:.6rem}
+body.working .station-card h2{margin:.35rem 0 .55rem;font-size:1.35rem}
+body.working .station-card .station-visual{margin:.65rem 0;padding:.75rem}
+body.working .station-card .visual-title{margin-bottom:.4rem}
+body.working .station-card .problem{margin:.65rem 0;padding:.8rem 1rem;font-size:1.14rem}
+.visual-toggle{border:1px solid #d5e0e9;border-radius:10px;margin:.7rem 0;background:#fbfdff}
+.visual-toggle>summary{cursor:pointer;padding:.55rem .75rem;color:#315d7c;font-size:.88rem;font-weight:750}
+.visual-toggle>summary:focus-visible{outline:3px solid #e8a82b}
+.visual-toggle .station-visual{margin:.2rem .55rem .55rem!important}
+@media(max-width:720px){header::after{display:none}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.month-strip{grid-template-columns:repeat(6,1fr)}.account-flow{gap:.3rem}.account-flow .visual-arrow{display:none}}
+@media(max-width:480px){main{padding:.7rem}.card{padding:1rem}.route-card{min-height:120px;padding:.6rem}.route-card strong{font-size:.92rem}.route-card small{font-size:.76rem}.bridge-grid{grid-template-columns:1fr}.bridge-grid .visual-arrow{transform:rotate(90deg)}.zins-machine{grid-template-columns:repeat(2,1fr)}.station-card{padding:1rem}}
+@media print{body{background:white}.route{display:none}.station-visual{break-inside:avoid}.station-card{box-shadow:none}}
+</style></head><body><header><div>GELDWERKSTATT · KLASSE 7 · OFFLINE</div><h1>Von der Prozentrechnung zur Zinsrechnung</h1><div>Jahreszinsen · Kapital und Zinssatz · Monats- und Tageszinsen</div></header><main><section id="start" class="card"><h2>Dein Lernweg</h2><div class="learning-flow"><span><b>1</b> Entdecken</span><span><b>2</b> Mit Hilfe rechnen</span><span><b>3</b> Selbst üben</span><span><b>4</b> Exit-Ticket</span></div><p>Du kennst Grundwert, Prozentwert und Prozentsatz. Hier heißen sie Kapital K, Zinsen Z und Zinssatz p %. Der Lernweg führt dich vom Einstieg über angeleitete Beispiele zum Training. Am Schluss steht eine Exit-Aufgabe. Rechne im Heft und gib deine Ergebnisse ein. Du kannst jederzeit zurückgehen.</p><div class="grid"><div class="notice"><strong>Lernziele</strong><br>K als Grundwert und Z als Prozentwert erkennen; Jahreszinsen, Kapital und Zinssatz berechnen; einfache Zinsen für Monate und Tage bestimmen. Bei Tageszinsen gilt das kaufmännische Jahr mit 360 Tagen.</div><div class="notice"><strong>Zeit</strong><br>Ohne feste Zeitvorgabe · 34 Aufgaben · bis zu 180 Minuten verfügbar</div></div><div class="notice"><strong>Merksätze fürs Heft</strong><br>Jahr: Z = K · <span class="fraction" role="math" aria-label="p durch 100"><span class="numerator">p</span><span class="denominator">100</span></span>. Monate: Z = K · <span class="fraction" role="math" aria-label="p durch 100"><span class="numerator">p</span><span class="denominator">100</span></span> · <span class="fraction" role="math" aria-label="m durch 12"><span class="numerator">m</span><span class="denominator">12</span></span>. Tage: Z = K · <span class="fraction" role="math" aria-label="p durch 100"><span class="numerator">p</span><span class="denominator">100</span></span> · <span class="fraction" role="math" aria-label="t durch 360"><span class="numerator">t</span><span class="denominator">360</span></span>. Schreibe zu jeder Rechnung Ansatz, Rechenweg und Antwortsatz. Bearbeite leichte, mittlere und schwere Aufgaben.</div><label>Name oder Schüler-ID <input id="student" maxlength="60" autocomplete="name"></label><label>Klasse <input id="className" maxlength="30" value="7d"></label><button id="begin">Starten</button><button id="resume" class="secondary" hidden>Fortsetzen</button><label class="import-learning">Lernstand von einem anderen Gerät laden <input id="learningFile" type="file" accept=".json,application/json"></label><p class="small muted">Nutze bei Bedarf eine Schüler-ID. Die Datei sendet keine Daten ins Internet. Sichere bei einem Gerätewechsel deinen Lernstand als JSON und lade ihn später wieder.</p></section><section id="work" hidden><div class="card"><div class="row"><strong id="counter"></strong><span id="status" class="muted"></span></div><progress id="progress" max="34" value="0"></progress></div><details id="routePanel" class="route-panel"><summary><span id="routeSummary">Stationen anzeigen</span><span class="route-chevron" aria-hidden="true">▾</span></summary><div id="route" class="route" aria-label="Lernroute"></div></details><div id="question" class="card"></div><div class="row"><button id="prev" class="secondary">← Zurück</button><button id="next">Weiter →</button><button id="interimSave" class="secondary">Zwischenstand sichern</button><button id="submit" hidden>Endgültig abgeben</button></div><div class="card"><strong>Aufgabenübersicht</strong><div id="jump" class="row"></div></div></section><section id="interim" class="card" hidden></section><section id="result" class="card" hidden></section></main><script>
+const Q=[
+{id:'B0',topic:'Brücke zur Prozentrechnung',level:'Leicht',text:'Ordne die drei Größen der Zinsrechnung den bekannten Größen der Prozentrechnung zu.',type:'match',pairs:[['Kapital K','Grundwert G'],['Zinsen Z','Prozentwert W'],['Zinssatz p %','Prozentsatz p %']],options:['Grundwert G','Prozentwert W','Prozentsatz p %'],points:3,hint:'Das ganze Kapital entspricht 100 %. Die Zinsen sind ein Teil davon.',why:'Kapital K ↔ Grundwert G; Zinsen Z ↔ Prozentwert W; Zinssatz p % ↔ Prozentsatz p %.'},
+{id:'B1',topic:'Brücke zur Prozentrechnung',level:'Leicht',text:'Bei 750 € Kapital und 4 % Jahreszins: Welche Größe der Prozentrechnung entspricht dem Kapital?',type:'choice',options:['Grundwert','Prozentwert','Prozentsatz'],correct:0,points:2,hint:'Das Kapital ist das Ganze und damit 100 %.',why:'Das Kapital K entspricht dem Grundwert G.'},
+{id:'B2',topic:'Brücke zur Prozentrechnung',level:'Mittel',text:'1 % von 750 € sind wie viele Euro?',type:'number',correct:7.5,points:2,hint:'Berechne 750 · 1/100.',why:'750 · 1/100 = 7,50 €.'},
+{id:'B3',topic:'Brücke zur Prozentrechnung',level:'Mittel',text:'750 € sind 100 %. Der Zinssatz beträgt 4 %. Gib den Zinssatz als Dezimalzahl und die Jahreszinsen in Euro ein.',type:'fields',fields:['Zinssatz als Dezimalzahl','Jahreszinsen (€)'],correct:[0.04,30],points:4,hint:'4 % = 4/100. Multipliziere diesen Anteil mit 750 €.',why:'4 % = 0,04; Z = 750 · 4/100 = 30 €.'},
+{id:'J0',topic:'Jahreszinsen',level:'Leicht',text:'Geführtes Beispiel: 500 € werden für ein Jahr zu 6 % angelegt. Löse die Schritte nacheinander.',type:'guided',steps:[{label:'Was sind hier 100 %?',type:'choice',options:['500 € Kapital','6 € Zinsen','6 % Zinssatz'],correct:0,hint:'Das gesamte angelegte Geld ist 100 %.'},{label:'Wie viel Euro sind 1 %?',type:'number',correct:5,hint:'Teile 500 € durch 100.'},{label:'Wie viele Euro Zinsen sind 6 %?',type:'number',correct:30,hint:'Multipliziere den Betrag für 1 % mit 6.'}],points:6,hint:'Gehe vom Kapital über 1 % zu 6 %.',why:'500 € sind 100 %; 1 % sind 5 €; 6 % und damit die Jahreszinsen sind 30 €.'},
+{id:'J5',topic:'Jahreszinsen',level:'Leicht',text:'Bringe den Lösungsweg für Jahreszinsen in die richtige Reihenfolge.',type:'order',pieces:['Zinsen mit K · p/100 berechnen','Kapital K und Zinssatz p % aus dem Text entnehmen','Ergebnis mit Euro und Antwortsatz angeben'],correct:[1,0,2],points:3,hint:'Zuerst klärst du, was gegeben ist. Danach rechnest du.',why:'1. K und p % entnehmen. 2. Z = K · p/100 berechnen. 3. Ergebnis in Euro angeben.'},
+{id:'J1',topic:'Jahreszinsen',level:'Leicht',text:'Berechne die Zinsen für ein Jahr: K = 640 €, p = 5 %. Gib Euro ein.',type:'number',correct:32,points:2,hint:'Z = K · p/100.',why:'Z = 640 · 5/100 = 32 €.'},
+{id:'J6',topic:'Jahreszinsen',level:'Mittel',game:'detective',text:'Fehlerdetektiv: Eine Bank zeigt für 900 € Kapital und 4 % Jahreszins drei Rechenwege. Welche Rechnung ist richtig?',type:'choice',options:['900 · 4/100 = 36 €','900 · 4/10 = 360 €','900 + 4 = 904 €'],correct:0,points:2,hint:'4 % bedeutet 4 von 100. Prüfe den Prozentanteil.',why:'Richtig ist 900 · 4/100 = 36 €. Beim zweiten Weg wurde durch 10 statt durch 100 geteilt; beim dritten wurde der Zinssatz wie ein Eurobetrag addiert.'},
+{id:'J2',topic:'Jahreszinsen',level:'Mittel',text:'Ein Kapital von 1.350 € wird ein Jahr lang zu 2,8 % angelegt. Gib die Zinsen und das Endguthaben in Euro ein.',type:'fields',fields:['Zinsen (€)','Endguthaben (€)'],correct:[37.8,1387.8],points:4,hint:'Berechne zuerst Z = K · p/100; addiere dann K + Z.',why:'Z = 1.350 · 2,8/100 = 37,80 €; Endguthaben = 1.387,80 €.'},
+{id:'J4',topic:'Jahreszinsen',level:'Mittel',text:'Bei 1.800 € Kapital beträgt der Jahreszinssatz 1,5 %. Gib die Zinsen für ein Jahr und das neue Guthaben in Euro ein.',type:'fields',fields:['Zinsen (€)','Endguthaben (€)'],correct:[27,1827],points:4,hint:'1,5 % = 0,015. Addiere die Zinsen erst am Ende.',why:'Z = 1.800 · 1,5/100 = 27 €; Guthaben = 1.827 €.'},
+{id:'J3',topic:'Jahreszinsen',level:'Schwer',text:'Angebot A: 2.400 € zu 3,5 %. Angebot B: 2.400 € zu 2,75 %. Wie viele Euro mehr Zinsen bringt A nach einem Jahr?',type:'number',correct:18,points:3,hint:'Berechne die Differenz der Zinssätze und wende sie auf 2.400 € an.',why:'3,5 % − 2,75 % = 0,75 %; 2.400 · 0,75/100 = 18 €.'},
+{id:'U0',topic:'Kapital und Zinssatz',level:'Leicht',text:'Geführtes Beispiel: 12 € Jahreszinsen entsprechen 2 % des Kapitals. Finde das Kapital Schritt für Schritt.',type:'guided',steps:[{label:'Wie viel Euro entsprechen 1 %?',type:'number',correct:6,hint:'Halbiere 12 €.'},{label:'Wie viel Euro entsprechen 100 %?',type:'number',correct:600,hint:'Multipliziere den Betrag für 1 % mit 100.'},{label:'Kontrolle: Wie viel Euro sind 2 % von 600 €?',type:'number',correct:12,hint:'Berechne 600 · 2/100.'}],points:6,hint:'Gehe zuerst von 2 % auf 1 %, dann auf 100 %.',why:'1 % sind 6 €; 100 % sind 600 €; 2 % von 600 € sind wieder 12 €.'},
+{id:'U5',topic:'Kapital und Zinssatz',level:'Mittel',text:'Ergänze die Merksätze zu den beiden Umkehraufgaben.',type:'cloze',blanks:[{label:'Für das Kapital multiplizierst du Z zunächst mit ___. Danach teilst du durch p.',options:['100','12','360'],correct:'100'},{label:'Für den Zinssatz teilst du Z durch ___. Anschließend wandelst du in Prozent um.',options:['K','Z','12'],correct:'K'}],points:2,hint:'Nutze die Umkehrformeln zur Jahreszinsformel.',why:'K = Z · 100/p und p = Z · 100/K.'},
+{id:'U1',topic:'Kapital und Zinssatz',level:'Leicht',text:'Ein Jahr Zinsen beträgt 24 € bei 3 % Jahreszins. Wie hoch ist das Kapital in Euro?',type:'number',correct:800,points:2,hint:'K = Z · 100/p.',why:'K = 24 · 100/3 = 800 €.'},
+{id:'U2',topic:'Kapital und Zinssatz',level:'Mittel',text:'Aus 1.600 € Kapital entstehen in einem Jahr 56 € Zinsen. Gib den Zinssatz in Prozent ein.',type:'number',correct:3.5,points:2,hint:'p = Z · 100/K.',why:'p = 56 · 100/1.600 = 3,5 %.'},
+{id:'U4',topic:'Kapital und Zinssatz',level:'Mittel',text:'Bei 2.500 € Kapital erhältst du nach einem Jahr 62,50 € Zinsen. Gib zunächst den Anteil als Dezimalzahl und dann den Zinssatz in Prozent ein.',type:'fields',fields:['Anteil als Dezimalzahl','Zinssatz (%)'],correct:[0.025,2.5],points:4,hint:'Teile 62,50 durch 2.500. Multipliziere die Dezimalzahl für Prozent mit 100.',why:'62,50/2.500 = 0,025; der Zinssatz beträgt 2,5 %.'},
+{id:'U3',topic:'Kapital und Zinssatz',level:'Schwer',text:'Nach einem Jahr liegen 1.272 € auf dem Konto. Die enthaltenen Zinsen betragen 72 €. Gib das Anfangskapital in Euro und den Zinssatz in Prozent ein.',type:'fields',fields:['Anfangskapital (€)','Zinssatz (%)'],correct:[1200,6],points:4,hint:'Ziehe zuerst die Zinsen vom Endguthaben ab.',why:'K = 1.272 − 72 = 1.200 €; p = 72 · 100/1.200 = 6 %.'},
+{id:'M0',topic:'Monatszinsen',level:'Leicht',text:'Geführtes Beispiel: 1.600 € werden zu 3 % für 3 Monate angelegt. Rechne schrittweise.',type:'guided',steps:[{label:'Welcher Anteil eines Jahres sind 3 Monate?',type:'choice',options:['3/12','3/100','12/3'],correct:0,hint:'Ein Jahr hat 12 Monate.'},{label:'Wie viele Euro Zinsen entstehen in einem Jahr?',type:'number',correct:48,hint:'Berechne 1.600 · 3/100.'},{label:'Wie viele Euro Zinsen entstehen in 3 Monaten?',type:'number',correct:12,hint:'Nimm 3/12 der Jahreszinsen.'}],points:6,hint:'Erst Zeitanteil und Jahreszinsen, dann Monatszinsen.',why:'3/12 = 1/4; Jahreszinsen = 48 €; Monatszinsen = 48 · 3/12 = 12 €.'},
+{id:'M6',topic:'Monatszinsen',level:'Leicht',text:'Sortiere die Rechenschritte für Monatszinsen.',type:'order',pieces:['Zinsen für m Monate mit m/12 bestimmen','Jahreszinsen Z = K · p/100 berechnen','Kapital, Zinssatz und Anzahl der Monate notieren'],correct:[2,1,0],points:3,hint:'Erst die gegebenen Größen klären, dann ein volles Jahr, dann den Zeitanteil.',why:'1. K, p und m notieren. 2. Jahreszinsen berechnen. 3. Mit m/12 multiplizieren.'},
+{id:'M1',topic:'Monatszinsen',level:'Leicht',text:'900 € werden zu 4 % für 6 Monate angelegt. Wie viele Euro Zinsen entstehen?',type:'number',correct:18,points:2,hint:'6/12 eines Jahres bedeutet die Hälfte der Jahreszinsen.',why:'Z = 900 · 4/100 · 6/12 = 18 €.'},
+{id:'M4',topic:'Monatszinsen',level:'Leicht',text:'1.600 € bringen bei 3 % im Jahr 48 € Zinsen. Wie viele Euro Zinsen entstehen in 3 Monaten?',type:'number',correct:12,points:2,hint:'3 Monate sind ein Viertel des Jahres.',why:'48 € · 3/12 = 12 €.'},
+{id:'M2',topic:'Monatszinsen',level:'Mittel',text:'Für 8 Monate werden 1.500 € zu 2,4 % angelegt. Gib die Jahreszinsen und die Zinsen für 8 Monate in Euro ein.',type:'fields',fields:['Jahreszinsen (€)','Zinsen für 8 Monate (€)'],correct:[36,24],points:4,hint:'Zuerst für 12 Monate rechnen, dann mit 8/12 multiplizieren.',why:'Jahreszinsen = 36 €; 36 · 8/12 = 24 €.'},
+{id:'M5',topic:'Monatszinsen',level:'Mittel',text:'Ein Kapital von 2.400 € wird zu 2 % für 5 Monate angelegt. Gib die Jahreszinsen und die Zinsen für 5 Monate in Euro ein.',type:'fields',fields:['Jahreszinsen (€)','Zinsen für 5 Monate (€)'],correct:[48,20],points:4,hint:'Multipliziere 48 € mit 5/12.',why:'Jahreszinsen = 48 €; Zinsen für 5 Monate = 20 €.'},
+{id:'M3',topic:'Monatszinsen',level:'Schwer',text:'Für 9 Monate entstehen bei 4 % genau 45 € Zinsen. Wie hoch war das Kapital in Euro?',type:'number',correct:1500,points:3,hint:'Rechne erst die Jahreszinsen aus: 45 · 12/9.',why:'Jahreszinsen = 60 €; K = 60 · 100/4 = 1.500 €.'},
+{id:'T0',topic:'Tageszinsen',level:'Leicht',text:'Geführtes Beispiel: 2.000 € werden zu 3,6 % für 30 Tage angelegt. Nutze das kaufmännische Jahr.',type:'guided',steps:[{label:'Wie viele Tage hat das kaufmännische Jahr?',type:'choice',options:['360','365','12'],correct:0,hint:'Hier gilt die kaufmännische Regel.'},{label:'Wie viele Euro sind die Jahreszinsen?',type:'number',correct:72,hint:'Berechne 2.000 · 3,6/100.'},{label:'Wie viele Euro sind die Zinsen für 30 Tage?',type:'number',correct:6,hint:'Berechne 72 · 30/360.'}],points:6,hint:'Erst die Jahreszinsen, dann den Anteil 30/360.',why:'Jahreszinsen = 72 €; 30/360 = 1/12; Tageszinsen = 6 €.'},
+{id:'T6',topic:'Tageszinsen',level:'Leicht',text:'Ergänze den Merksatz für Tageszinsen bei einfacher Verzinsung.',type:'cloze',blanks:[{label:'Im Zeitbruch steht im Nenner die Anzahl der Tage eines kaufmännischen Jahres: ___.',options:['12','100','360'],correct:'360'},{label:'Der Zeitanteil für 90 Tage ist ___ des Jahres.',options:['1/4','1/3','1/12'],correct:'1/4'}],points:2,hint:'Ein kaufmännisches Jahr umfasst 360 Tage.',why:'Z = K · p/100 · t/360; 90/360 = 1/4.'},
+{id:'T1',topic:'Tageszinsen',level:'Leicht',text:'Kaufmännisches Jahr mit 360 Tagen: 1.200 € zu 3 % für 90 Tage. Wie viele Euro Zinsen entstehen?',type:'number',correct:9,points:2,hint:'90/360 = 1/4.',why:'Jahreszinsen = 36 €; 36 · 90/360 = 9 €.'},
+{id:'T4',topic:'Tageszinsen',level:'Leicht',text:'Ein Kapital von 2.000 € bringt bei 3,6 % im Jahr 72 € Zinsen. Wie viele Euro sind es bei 30 Tagen im kaufmännischen Jahr?',type:'number',correct:6,points:2,hint:'30/360 = 1/12.',why:'72 € · 30/360 = 6 €.'},
+{id:'T2',topic:'Tageszinsen',level:'Mittel',text:'Kaufmännisches Jahr mit 360 Tagen: 3.600 € zu 2,5 % für 48 Tage. Wie viele Euro Zinsen entstehen?',type:'number',correct:12,points:2,hint:'Jahreszinsen sind 90 €. Multipliziere mit 48/360.',why:'Z = 3.600 · 2,5/100 · 48/360 = 12 €.'},
+{id:'T5',topic:'Tageszinsen',level:'Mittel',text:'Bei 1.500 € Kapital und 4,8 % Jahreszins entstehen für 50 Tage Zinsen. Gib die Jahreszinsen und die Zinsen für 50 Tage in Euro ein. Nutze 360 Tage.',type:'fields',fields:['Jahreszinsen (€)','Zinsen für 50 Tage (€)'],correct:[72,10],points:4,hint:'Berechne 72 € · 50/360.',why:'Jahreszinsen = 72 €; Tageszinsen = 10 €.'},
+{id:'T3',topic:'Tageszinsen',level:'Schwer',text:'Kaufmännisches Jahr mit 360 Tagen: Angebot A bringt bei 1.800 € und 4 % für 60 Tage Zinsen. Angebot B bringt bei gleichem Kapital 3 % für 90 Tage Zinsen. Gib beide Zinsbeträge und den Vorteil von B in Euro ein.',type:'fields',fields:['Angebot A (€)','Angebot B (€)','Vorteil B (€)'],correct:[12,13.5,1.5],points:6,hint:'Berechne jeden Zinsbetrag mit t/360 und bilde dann die Differenz.',why:'A = 12 €; B = 13,50 €; Vorteil B = 1,50 €.'},
+{id:'F0',topic:'Erklären und übertragen',level:'Mittel',text:'Jemand behauptet: „Für 6 Monate sind die Zinsen doppelt so hoch wie für ein Jahr.“ Welche Aussage stimmt?',type:'choice',options:['Die Behauptung stimmt.','Für 6 Monate fallen halb so viele Zinsen an.','Die Zinsen bleiben gleich.'],correct:1,points:2,hint:'Vergleiche 6/12 mit einem Jahr.',why:'6/12 = 1/2. Bei einfachen Zinsen ist die Zeit halb so lang und der Zinsbetrag halb so groß.'},
+{id:'F1',topic:'Erklären und übertragen',level:'Schwer',text:'Erkläre in eigenen Worten, warum bei gleichen K und p die Zinsen für 90 Tage nur ein Viertel der Jahreszinsen sind. Nenne die verwendete Jahreslänge und gib ein selbst gewähltes Zahlenbeispiel.',type:'text',points:4,hint:'Vergleiche 90 Tage mit 360 Tagen. Begründe den Zeitanteil.',why:'Muster: 90/360 = 1/4. Bei einfacher Verzinsung sind die Zinsen proportional zur Zeit. Beispiel: 1.000 € zu 4 % ergeben 40 € im Jahr und 10 € in 90 Tagen. Manuell zu bewerten.'}
+,{id:'X1',topic:'Exit-Aufgabe',level:'Schwer',text:'Exit-Aufgabe: 2.400 € werden zu 3 % angelegt. Gib die Jahreszinsen, die Zinsen für 8 Monate und die Zinsen für 50 Tage an. Verwende für die Tage ein kaufmännisches Jahr mit 360 Tagen. Rechne alle drei Ergebnisse im Heft vor.',type:'fields',fields:['Jahreszinsen (€)','Zinsen für 8 Monate (€)','Zinsen für 50 Tage (€)'],correct:[72,48,10],points:6,hint:'Berechne zuerst die Jahreszinsen. Nutze dann 8/12 und 50/360.',why:'Jahreszinsen = 2.400 · 3/100 = 72 €; 8 Monate: 72 · 8/12 = 48 €; 50 Tage: 72 · 50/360 = 10 €.'}
+];
+const GUIDES={B0:'Einstieg: Kapital K ist der ganze Geldbetrag (Grundwert), Zinsen Z sind der Teil (Prozentwert), p % ist der Zinssatz.',J0:'Einführung Jahreszinsen: Gehe zuerst über 1 %. Danach kannst du die Kurzformel Z = K · p/100 nutzen.',U0:'Einführung Umkehraufgaben: Wenn Z und p bekannt sind, gehe über 1 % zurück zum Kapital.',M0:'Einführung Monatszinsen: Das Jahr hat 12 Monate. Multipliziere die Jahreszinsen mit m/12.',T0:'Einführung Tageszinsen: Für diese Aufgaben hat das kaufmännische Jahr 360 Tage. Multipliziere die Jahreszinsen mit t/360.',F0:'Transfer: Prüfe, ob deine Rechnung und deine Begründung zur Situation passen.',X1:'Exit: Löse diese Aufgabe selbstständig. Sie verbindet Jahres-, Monats- und Tageszinsen.'};const PHASE=q=>q.id.startsWith('B')?'Einstieg':q.id==='X1'?'Exit':q.id.startsWith('F')?'Transfer':q.id.endsWith('0')?'Einführung':'Training';const KEY='zins7-student-v3';let state={name:'',className:'',answers:{},hints:{},attempts:{},started:0,elapsed:0,submitted:false,pos:0},tick=Date.now(),payloads=[];const $=id=>document.getElementById(id);function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}function mathHtml(value){return esc(value).replace(/([−-]?)([\d.,]+|[KZpmt])\s*\/\s*([\d.,]+|[KZpmt])/g,(_,sign,top,bottom)=>`${sign==='-'||sign==='−'?'−':''}<span class="fraction" role="math" aria-label="${sign==='-'||sign==='−'?'minus ':''}${top} durch ${bottom}"><span class="numerator">${top}</span><span class="denominator">${bottom}</span></span>`)}function time(){if(state.started&&!state.submitted&&!state.paused){state.elapsed+=Math.max(0,Date.now()-tick);tick=Date.now();save()}}setInterval(time,10000);window.addEventListener('beforeunload',time);function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.name){state=s;state.workId||=state.submissionId||uid();state.snapshotSeq||=0;save();$('student').value=s.name;$('className').value=s.className;if(s.submitted)setTimeout(showResult,0);else $('resume').hidden=false}}catch{}}load();function begin(){if(!$('student').value.trim()){alert('Bitte Name oder Schüler-ID eingeben.');return}if(state.name&&!state.submitted&&!confirm('Neue Bearbeitung starten? Der bisherige lokale Stand wird ersetzt.'))return;state={name:$('student').value.trim(),className:$('className').value.trim(),answers:{},hints:{},attempts:{},started:Date.now(),elapsed:0,submitted:false,pos:0,workId:uid(),snapshotSeq:0,unlocked:{},paused:false};tick=Date.now();save();showWork()}$('begin').onclick=begin;$('resume').onclick=()=>{state.paused=false;tick=Date.now();save();showWork()};function showWork(){document.body.classList.add('working');$('start').hidden=true;$('work').hidden=false;render()}function answered(q){
+  const a=state.answers[q.id];
+  return Array.isArray(a)?a.some(v=>v!==''&&v!==null&&v!==undefined):a!==undefined&&a!=='';
+}
+const ROUTE=[
+  {title:'Start',desc:'Was kennst du schon?',symbol:'%',test:id=>id.startsWith('B')},
+  {title:'Jahreszinsen',desc:'Ein Jahr auf dem Konto',symbol:'€',test:id=>id.startsWith('J')},
+  {title:'Rückwärts rechnen',desc:'K und p finden',symbol:'K',test:id=>id.startsWith('U')},
+  {title:'Monatszinsen',desc:'12 Monate im Blick',symbol:'12',test:id=>id.startsWith('M')},
+  {title:'Tageszinsen',desc:'360 Tage im Jahr',symbol:'360',test:id=>id.startsWith('T')},
+  {title:'Abschluss',desc:'Anwenden · Exit',symbol:'✓',test:id=>id.startsWith('F')||id.startsWith('X')}
+];
+function renderRoute(){
+  const el=$('route');if(!el)return;
+  const current=Q[state.pos].id;
+  const active=ROUTE.find(station=>station.test(current));
+  $('routeSummary').textContent=`Station ${ROUTE.indexOf(active)+1} von ${ROUTE.length}: ${active.title} · Stationen wechseln`;
+  el.innerHTML=ROUTE.map((station,i)=>{
+    const tasks=Q.filter(q=>station.test(q.id)),done=tasks.filter(answered).length;
+    const dots=[1,2,3].map(n=>`<span class="${done/tasks.length>=n/3?'on':''}">●</span>`).join('');
+    return `<button type="button" class="route-card theme-${i} ${station.test(current)?'active':''}" data-route="${i}" ${station.test(current)?'aria-current="step"':''}><span class="route-symbol" aria-hidden="true">${station.symbol}</span><strong>${i+1}. ${station.title}</strong><small>${station.desc}</small><span class="route-dots" aria-label="${done} von ${tasks.length} Aufgaben bearbeitet">${dots}</span><small>${done}/${tasks.length} bearbeitet</small></button>`;
+  }).join('');
+  el.querySelectorAll('button').forEach(button=>button.onclick=()=>{const station=ROUTE[Number(button.dataset.route)];navigateTo(Q.findIndex(q=>station.test(q.id)))});
+}
+function navigateTo(i){state.pos=Math.max(0,Math.min(Q.length-1,i));save();render();$('question').scrollIntoView({block:'start'})}
+function machineHtml(){
+  const step=Math.min(state.unlocked?.J0||0,3);
+  return `<div class="zins-machine" aria-label="Zinsmaschine"><div class="machine-cell"><small>Kapital · 100 %</small><strong>500 €</strong></div><div class="machine-cell"><small>Jahreszins</small><strong>6 %</strong></div><div class="machine-cell ${step>=2?'reveal':''}"><small>1 % vom Kapital</small><strong>${step>=2?'5 €':'?'}</strong></div><div class="machine-cell ${step>=3?'reveal':''}"><small>Zinsen nach 1 Jahr</small><strong>${step>=3?'30 €':'?'}</strong></div></div>`;
+}
+function stationVisual(q){
+  const id=q.id;
+  if(id.startsWith('B'))return `<div class="station-visual visual-bridge" aria-label="Begriffe der Zinsrechnung"><div class="visual-title">Dein Vorwissen hilft dir</div><div class="bridge-grid"><div><small>Prozentrechnung</small><strong>Grundwert · Prozentsatz · Prozentwert</strong></div><div class="visual-arrow" aria-hidden="true">→</div><div><small>Zinsrechnung</small><strong>Kapital · Zinssatz · Zinsen</strong></div></div></div>`;
+  if(id==='J0')return `<div class="station-visual visual-year"><div class="visual-title">Zinsmaschine · ein Jahr</div>${machineHtml()}</div>`;
+  if(id.startsWith('J'))return `<div class="station-visual visual-year"><div class="visual-title">Ein Jahr auf dem Konto</div><div class="account-flow"><span>Kapital <b>K</b></span><span class="visual-arrow" aria-hidden="true">·</span><span>Zinssatz <b>p %</b></span><span class="visual-arrow" aria-hidden="true">→</span><span>Zinsen <b>Z</b></span></div><p class="visual-caption">Notiere zuerst K und p. Berechne dann die Zinsen für ein volles Jahr.</p></div>`;
+  if(id.startsWith('U')){const step=Math.min(state.unlocked?.U0||0,3);return `<div class="station-visual visual-reverse"><div class="visual-title">Rückwärts auf dem Konto</div><div class="account-flow"><span>Jahreszinsen <b>Z</b></span><span class="visual-arrow" aria-hidden="true">→</span><span>${id==='U0'?'1 %':'Bekannt?'} <b>${id==='U0'?(step>=1?'6 €':'?'):'K oder p'}</b></span><span class="visual-arrow" aria-hidden="true">→</span><span>${id==='U0'?'Kapital':'Gesucht?'} <b>${id==='U0'?(step>=2?'600 €':'K'):'K oder p'}</b></span></div><p class="visual-caption">Prüfe zuerst, welche Größen gegeben sind und welche du finden sollst.</p></div>`}
+  if(id.startsWith('M')){const found=q.text.match(/(\d+) Monat/),months=found?Number(found[1]):0;return `<div class="station-visual visual-month"><div class="visual-title">Ein Jahr hat 12 Monate</div><div class="month-strip" aria-label="${months?months+' von 12 Monaten markiert':'12 Monate'}">${Array.from({length:12},(_,i)=>`<span class="${i<months?'on':''}">${i+1}</span>`).join('')}</div><p class="visual-caption">Jahreszinsen zuerst – danach den Anteil der Monate bestimmen.</p></div>`}
+  if(id.startsWith('T')){const found=q.text.match(/(\d+) Tage/),days=found?Number(found[1]):0;const tracks=id==='T3'?[['Angebot A · 60 Tage',60],['Angebot B · 90 Tage',90]]:[[days?days+' Tage':'t Tage',days]];return `<div class="station-visual visual-day"><div class="visual-title">Das kaufmännische Jahr</div>${tracks.map(([label,count])=>`<div class="day-labels"><span>${label}</span><span>360 Tage = 1 Jahr</span></div><div class="day-track"><span style="width:${Math.min(100,count/360*100)}%"></span></div>`).join('')}<p class="visual-caption">Der Zinsbetrag wächst mit der Anzahl der Tage.</p></div>`}
+  return `<div class="station-visual visual-exit"><div class="visual-title">${id==='X1'?'Dein Exit-Ticket':'Wissen anwenden'}</div><div class="ticket-steps"><span>1 · Angaben finden</span><span>2 · Rechenweg wählen</span><span>3 · Ergebnis prüfen</span></div><p class="visual-caption">Rechne im Heft. Erkläre deinen Weg so, dass jemand anderes ihn versteht.</p></div>`;
+}
+function render(){
+  state.unlocked ||= {};
+  $('routePanel').open=false;
+  const q=Q[state.pos], a=state.answers[q.id];
+  const stationIndex=ROUTE.findIndex(station=>station.test(q.id));
+  $('question').className=`card station-card theme-${stationIndex}`;
+  const done=Q.filter(answered).length;
+  $('counter').textContent=`Aufgabe ${state.pos+1} von ${Q.length} · ${q.topic}`;
+  $('progress').value=done;
+  $('status').textContent=`${done} bearbeitet · ${Q.length-done} offen`;
+  let input='';
+  if(q.type==='choice') input=q.options.map((o,i)=>q.game==='detective'?`<label class="evidence"><input type="radio" name="answer" value="${i}" ${a===i?'checked':''}><span class="evidence-mark">${'ABC'[i]}</span><span>${mathHtml(o)}</span></label>`:`<label class="option"><input type="radio" name="answer" value="${i}" ${a===i?'checked':''}>${mathHtml(o)}</label>`).join('');
+  if(q.type==='number') input=`<label>Dein Ergebnis <input id="answer" inputmode="decimal" value="${esc(a??'')}" placeholder="z. B. 12,5 oder 25/2"></label>`;
+  if(q.type==='fields') input=q.fields.map((f,i)=>`<label>${mathHtml(f)} <input class="field" data-i="${i}" inputmode="decimal" value="${esc(a?.[i]??'')}" placeholder="Zahl oder Bruch"></label>`).join('');
+  if(q.type==='text') input=`<label>Deine Erklärung <textarea id="answer" rows="6" maxlength="1500">${esc(a??'')}</textarea></label><p class="notice">Diese Freitextaufgabe bewertet die Lehrkraft manuell.</p>`;
+  if(q.type==='match') input=q.pairs.map(([left],i)=>`<label>${mathHtml(left)} <select class="match-field" data-i="${i}"><option value="">Bitte zuordnen</option>${q.options.map(o=>`<option value="${esc(o)}" ${a?.[i]===o?'selected':''}>${mathHtml(o)}</option>`).join('')}</select></label>`).join('');
+  if(q.type==='cloze') input=q.blanks.map((b,i)=>`<fieldset class="choice-group"><legend>${mathHtml(b.label)}</legend>${b.options.map(o=>`<label class="option"><input type="radio" name="cloze-${i}" class="cloze-field" data-i="${i}" value="${esc(o)}" ${a?.[i]===o?'checked':''}>${mathHtml(o)}</label>`).join('')}</fieldset>`).join('');
+  if(q.type==='order'){
+    const order=Array.isArray(a)?a:q.pieces.map((_,i)=>i);
+    input=`<p class="small muted">Ziehe die Bausteine oder nutze die Pfeile. Die Pfeile sind auch per Tastatur bedienbar.</p><ol class="sort-list">${order.map((piece,pos)=>`<li class="sort-item" draggable="true" data-pos="${pos}"><span class="sort-grip" aria-hidden="true">↕</span><span>${mathHtml(q.pieces[piece])}</span><span class="sort-controls"><button type="button" class="move secondary" data-pos="${pos}" data-dir="-1" aria-label="Baustein ${pos+1} nach oben" ${pos===0?'disabled':''}>↑</button><button type="button" class="move secondary" data-pos="${pos}" data-dir="1" aria-label="Baustein ${pos+1} nach unten" ${pos===order.length-1?'disabled':''}>↓</button></span></li>`).join('')}</ol>`;
+  }
+  if(q.type==='guided'){
+    const unlocked=Math.min(state.unlocked[q.id]||0,q.steps.length);
+    input=`<div class="guided-steps">${q.steps.map((step,i)=>{
+      if(i>unlocked) return `<div class="guided-step locked"><strong>Schritt ${i+1}</strong> · Wird nach dem vorherigen Schritt freigeschaltet.</div>`;
+      const old=i<unlocked;
+      const control=step.type==='choice'?`<span class="guided-options">${step.options.map((o,j)=>`<label class="option"><input type="radio" name="guided-${i}" class="guided-field" data-i="${i}" value="${j}" ${Number(a?.[i])===j&&a?.[i]!==''?'checked':''} ${old?'disabled':''}>${mathHtml(o)}</label>`).join('')}</span>`:`<input class="guided-field" data-i="${i}" inputmode="decimal" value="${esc(a?.[i]??'')}" placeholder="Zahl oder Bruch" ${old?'disabled':''}>`;
+      return `<div class="guided-step ${old?'complete':''}"><strong>Schritt ${i+1}</strong><div class="step-prompt">${mathHtml(step.label)} ${control}</div>${old?'<p class="right">Richtig · Schritt abgeschlossen</p>':`<button type="button" class="step-check" data-i="${i}">Schritt prüfen</button><p class="step-feedback" id="step-feedback-${i}" role="status"></p><details><summary>Hinweis zu diesem Schritt</summary>${mathHtml(step.hint)}</details>`}</div>`;
+    }).join('')}</div>${unlocked===q.steps.length?'<p class="notice">Geführter Lösungsweg abgeschlossen. Rechne den Weg auch im Heft nach.</p>':''}`;
+  }
+  const visual=stationVisual(q),showVisual=q.type==='guided'||q.id==='B0';
+  $('question').innerHTML=`<div class="row"><span class="pill">${esc(PHASE(q))} · ${esc(q.level)}</span><span>${q.points} Punkte</span></div><h2>${esc(q.topic)}</h2>${showVisual?visual:''}${GUIDES[q.id]?`<p class="notice">${mathHtml(GUIDES[q.id])}</p>`:''}<p class="problem">${mathHtml(q.text)}</p>${input}${showVisual?'':`<details class="visual-toggle"><summary>Merkkarte zu dieser Station</summary>${visual}</details>`}<button id="hint" class="secondary">Hinweis anzeigen</button><div id="hintBox" class="hint" ${state.hints[q.id]?'':'hidden'}>${mathHtml(q.hint)}</div><p class="small muted">Brüche kannst du als Zähler/Nenner eintippen, z. B. 25/2. Rechne im Heft.</p>`;
+  function refresh(){const n=Q.filter(answered).length;$('progress').value=n;$('status').textContent=`${n} bearbeitet · ${Q.length-n} offen`;$('jump').querySelectorAll('button').forEach((b,i)=>b.textContent=`${i+1}${answered(Q[i])?' ✓':''}`);renderRoute()}
+  function record(v){const old=JSON.stringify(state.answers[q.id]);state.answers[q.id]=v;if(JSON.stringify(v)!==old)state.attempts[q.id]=(state.attempts[q.id]||0)+1;save();refresh()}
+  function setArray(i,v,n){const next=Array.isArray(state.answers[q.id])?[...state.answers[q.id]]:Array(n).fill('');next[i]=v;record(next)}
+  $('question').querySelectorAll('input[name=answer]').forEach(x=>x.onchange=()=>record(Number(x.value)));
+  $('answer')?.addEventListener('input',e=>record(e.target.value));
+  $('question').querySelectorAll('.field').forEach(x=>x.oninput=()=>setArray(Number(x.dataset.i),x.value,q.fields.length));
+  $('question').querySelectorAll('.match-field').forEach(x=>x.onchange=()=>setArray(Number(x.dataset.i),x.value,q.pairs.length));
+  $('question').querySelectorAll('.cloze-field').forEach(x=>x.onchange=()=>setArray(Number(x.dataset.i),x.value,q.blanks.length));
+  $('question').querySelectorAll('.guided-field').forEach(x=>x.addEventListener(x.tagName==='SELECT'?'change':'input',()=>setArray(Number(x.dataset.i),x.value,q.steps.length)));
+  $('question').querySelectorAll('.step-check').forEach(b=>b.onclick=()=>{
+    const i=Number(b.dataset.i),step=q.steps[i],v=state.answers[q.id]?.[i];
+    const ok=step.type==='choice'?v!==''&&Number(v)===step.correct:Math.abs(num(v)-step.correct)<1e-8;
+    if(ok){state.unlocked[q.id]=i+1;save();render()}else{$(`step-feedback-${i}`).textContent='Noch nicht richtig. Nutze den Hinweis und prüfe deinen Schritt.'}
+  });
+  function reorder(from,to){const current=Array.isArray(state.answers[q.id])?[...state.answers[q.id]]:q.pieces.map((_,i)=>i);if(to<0||to>=current.length||from===to)return;const [piece]=current.splice(from,1);current.splice(to,0,piece);record(current);render()}
+  $('question').querySelectorAll('.move').forEach(b=>b.onclick=()=>reorder(Number(b.dataset.pos),Number(b.dataset.pos)+Number(b.dataset.dir)));
+  let dragged=-1;
+  $('question').querySelectorAll('.sort-item').forEach(li=>{
+    li.ondragstart=e=>{dragged=Number(li.dataset.pos);e.dataTransfer.effectAllowed='move'};
+    li.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect='move'};
+    li.ondrop=e=>{e.preventDefault();if(dragged>=0)reorder(dragged,Number(li.dataset.pos))};
+  });
+  $('hint').onclick=()=>{state.hints[q.id]=1;save();$('hintBox').hidden=false};
+  $('prev').disabled=state.pos===0;$('next').hidden=state.pos===Q.length-1;$('submit').hidden=state.pos!==Q.length-1;
+  $('jump').innerHTML=Q.map((x,i)=>`<button class="secondary" data-i="${i}" aria-label="Aufgabe ${i+1}, ${answered(x)?'bearbeitet':'offen'}">${i+1}${answered(x)?' ✓':''}</button>`).join('');
+  $('jump').querySelectorAll('button').forEach(b=>b.onclick=()=>navigateTo(Number(b.dataset.i)));
+  renderRoute();
+}
+ $('prev').onclick=()=>navigateTo(state.pos-1);$('next').onclick=()=>navigateTo(state.pos+1);function num(x){if(typeof x==='number')return x;let s=String(x??'').trim().replace('−','-').replace(',','.');if(!s)return NaN;if(/^[-+]?\d+(?:\.\d+)?\s*\/\s*[-+]?\d+(?:\.\d+)?$/.test(s)){let [a,b]=s.split('/').map(Number);return b? a/b:NaN}return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):NaN}function grade(q){
+  const a=state.answers[q.id];let earned=0,detail=[];
+  if(q.type==='choice'){detail=[a===q.correct];earned=detail[0]?q.points:0}
+  else if(q.type==='number'){detail=[Math.abs(num(a)-q.correct)<1e-8];earned=detail[0]?q.points:0}
+  else if(q.type==='fields'){detail=q.correct.map((v,i)=>Math.abs(num(a?.[i])-v)<1e-8);earned=detail.filter(Boolean).length*q.points/detail.length}
+  else if(q.type==='match'){detail=q.pairs.map((pair,i)=>a?.[i]===pair[1]);earned=detail.filter(Boolean).length*q.points/detail.length}
+  else if(q.type==='cloze'){detail=q.blanks.map((blank,i)=>a?.[i]===blank.correct);earned=detail.filter(Boolean).length*q.points/detail.length}
+  else if(q.type==='order'){detail=q.correct.map((piece,i)=>a?.[i]===piece);earned=detail.filter(Boolean).length*q.points/detail.length}
+  else if(q.type==='guided'){detail=q.steps.map((step,i)=>step.type==='choice'?a?.[i]!==''&&Number(a?.[i])===step.correct:Math.abs(num(a?.[i])-step.correct)<1e-8);earned=detail.filter(Boolean).length*q.points/detail.length}
+  return{id:q.id,t:q.topic,p:q.points,e:earned,a:a??null,h:state.hints[q.id]||0,n:state.attempts[q.id]||0,m:q.type==='text',d:detail,w:q.why};
+}
+function uid(){return crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}
+function b64(s){let bytes=pako.deflate(s),out='';for(let b of bytes)out+=String.fromCharCode(b);return btoa(out)}
+function makeRecord(kind){
+  const g=Q.map(grade),max=g.reduce((s,x)=>s+x.p,0),score=g.reduce((s,x)=>s+x.e,0);
+  const seq=state.snapshotSeq||0;
+  return {v:2,id:kind==='interim'?`${state.workId}-s${seq}`:(state.submissionId||`${state.workId}-final`),workId:state.workId,seq,kind,answered:Q.filter(answered).length,u:'zinsrechnung-7-2026-v3',title:'Von der Prozentrechnung zur Zinsrechnung',name:state.name,cl:state.className,subject:'Mathematik',topic:'Zinsrechnung',date:kind==='interim'?state.snapshotAt:state.submittedAt,ms:Math.round(state.elapsed),score,max,items:g.map(({w,...item})=>item)};
+}
+function qrParts(record){
+  const compact={...record,compact:1,items:record.items.map(({t,d,...item})=>item)};
+  const encoded=b64(JSON.stringify(compact)),size=900,pieces=[];
+  for(let i=0;i<encoded.length;i+=size)pieces.push(encoded.slice(i,i+size));
+  return pieces.map((part,i)=>`Z7|${record.id}|${i+1}|${pieces.length}|${part}`);
+}
+function drawQr(parts){
+  let qi=0,scale=6;
+  function draw(){
+    const qr=qrcode(0,'L');qr.addData(parts[qi],'Byte');qr.make();
+    const n=qr.getModuleCount(),m=4,can=document.createElement('canvas');can.width=can.height=(n+2*m)*scale;
+    const ctx=can.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,can.width,can.height);ctx.fillStyle='black';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+m)*scale,(y+m)*scale,scale,scale);
+    $('qrImage').src=can.toDataURL('image/png');$('qrCount').textContent=`QR ${qi+1} von ${parts.length}`;
+    $('qrPrev').disabled=qi===0;$('qrNext').disabled=qi===parts.length-1;
+  }
+  $('qrPrev').onclick=()=>{qi--;draw()};$('qrNext').onclick=()=>{qi++;draw()};
+  $('qrZoom').onclick=()=>{scale=scale===6?10:6;draw()};
+  $('qrPng').onclick=()=>download($('qrImage').src,`Zinswerkstatt_QR_${qi+1}.png`);
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(parts[qi]);alert('Code kopiert.')}catch{prompt('Code zum Kopieren:',parts[qi])}};
+  draw();
+}
+function qrControls(){return `<div class="row"><button id="qrPrev" class="secondary">← QR</button><strong id="qrCount"></strong><button id="qrNext" class="secondary">QR →</button><button id="qrZoom" class="secondary">Vergrößern</button><button id="qrPng">QR als PNG</button></div><img id="qrImage" class="qr" alt="Ergebnis-QR-Code">`}
+function portableState(){
+  return {format:'zinswerkstatt-lernstand',version:1,unit:'zinsrechnung-7-2026-v3',exportedAt:state.snapshotAt,workId:state.workId,seq:state.snapshotSeq,state:{name:state.name,className:state.className,answers:state.answers,hints:state.hints,attempts:state.attempts,unlocked:state.unlocked||{},started:state.started,elapsed:state.elapsed,pos:state.pos,submitted:false},result:makeRecord('interim')};
+}
+function showInterim(){
+  const record=makeRecord('interim'),parts=qrParts(record);
+  state.paused=true;save();
+  document.body.classList.remove('working');
+  $('work').hidden=true;$('start').hidden=true;$('result').hidden=true;$('interim').hidden=false;
+  $('interim').innerHTML=`<div class="row"><span class="pill">Zwischenstand</span><strong>${record.answered} von ${Q.length} Aufgaben bearbeitet</strong></div><h2>Deinen Lernstand sichern</h2><ol class="interim-steps"><li><strong>Lass deine Lehrkraft den QR-Code scannen.</strong> ${parts.length>1?`Zeige alle ${parts.length} nummerierten Codes.`:'Zeige diesen einen Code.'}</li><li><strong>Lade deine persönliche Lernstands-JSON herunter.</strong></li><li><strong>Gib die JSON-Datei im IServ-Aufgabenmodul ab.</strong></li></ol><p class="notice">Du kannst später weiterarbeiten. Auf einem anderen Gerät: Lade deine JSON-Datei aus IServ herunter und wähle in der Zinswerkstatt „Lernstand laden“.</p>${qrControls()}<div class="row"><button id="saveLearning">Lernstands-JSON herunterladen</button><button id="copy" class="secondary">QR-Code als Text kopieren</button><button id="continue" class="secondary">Weiterarbeiten</button></div><p class="small muted">Dieser Zwischenstand beendet deine Arbeit nicht. Die Datei enthält deinen Namen oder deine ID und deine Antworten.</p>`;
+  $('saveLearning').onclick=()=>download(URL.createObjectURL(new Blob([JSON.stringify(portableState(),null,2)],{type:'application/json'})),`Lernstand_Zinswerkstatt_${state.workId}.json`);
+  $('continue').onclick=()=>{$('interim').hidden=true;$('work').hidden=false;document.body.classList.add('working');state.paused=false;tick=Date.now();save();render()};
+  drawQr(parts);
+}
+function showResult(){
+  const record=makeRecord('final'),parts=qrParts(record),g=Q.map(grade),score=record.score,max=record.max;
+  document.body.classList.remove('working');
+  $('work').hidden=true;$('start').hidden=true;$('interim').hidden=true;$('result').hidden=false;
+  $('result').innerHTML=`<h2>Endgültig abgegeben</h2><p><strong>${score} von ${max} Punkten</strong> vorläufig (${Math.round(100*score/max)} %). Eine Erklärungsaufgabe mit 4 Punkten bewertet die Lehrkraft.</p><p>Bearbeitungszeit: ${Math.round(state.elapsed/60000)} Minuten · Hinweise: ${g.reduce((s,x)=>s+x.h,0)} · gespeicherte Antwortänderungen: ${g.reduce((s,x)=>s+x.n,0)}</p><details><summary>Rückmeldung zu den Aufgaben</summary>${g.map(x=>`<p><strong>${x.id}: ${x.e}/${x.p}</strong> · ${mathHtml(x.w)} ${x.m?'Manuell zu bewerten.':''}</p>`).join('')}</details><h3>Endgültiges Ergebnis an die Lehrkraft übertragen</h3><p>${parts.length===1?'Zeige diesen QR-Code.':`Zeige alle ${parts.length} nummerierten QR-Codes.`} Als Rückfallebene kannst du eine Ergebnis-JSON speichern.</p>${qrControls()}<div class="row"><button id="json">Ergebnis-JSON speichern</button><button id="copy" class="secondary">QR-Code als Text kopieren</button><button id="restart" class="secondary">Neue Bearbeitung</button></div><p class="small muted">Die endgültige Abgabe schließt diese Bearbeitung. Für ein neues Gerät nutze vor der Abgabe die Lernstands-JSON aus einem Zwischenstand.</p>`;
+  $('json').onclick=()=>download(URL.createObjectURL(new Blob([JSON.stringify(record)],{type:'application/json'})),'Ergebnis_Zinsrechnung_7.json');
+  $('restart').onclick=()=>{if(confirm('Neue Bearbeitung beginnen? Der aktuelle Fortschritt auf diesem Gerät wird ersetzt.')){localStorage.removeItem(KEY);location.reload()}};
+  drawQr(parts);
+}
+function validatePortable(obj){
+  if(!obj||obj.format!=='zinswerkstatt-lernstand'||obj.version!==1||obj.unit!=='zinsrechnung-7-2026-v3')throw Error('Diese Datei ist kein passender Lernstand der Zinswerkstatt.');
+  if(typeof obj.workId!=='string'||!/^[A-Za-z0-9-]{8,100}$/.test(obj.workId)||!Number.isInteger(obj.seq)||obj.seq<0||obj.seq>1000000)throw Error('Arbeits-ID oder Standnummer ungültig.');
+  const s=obj.state;if(!s||typeof s!=='object'||s.submitted!==false||typeof s.name!=='string'||!s.name.trim()||s.name.length>60||typeof s.className!=='string'||s.className.length>30||!Number.isInteger(s.pos)||s.pos<0||s.pos>=Q.length||!Number.isFinite(s.elapsed)||s.elapsed<0||s.elapsed>1e10||!Number.isFinite(s.started)||s.started<0)throw Error('Lernstand ist unvollständig oder ungültig.');
+  const answers={},hints={},attempts={},unlocked={};
+  for(const q of Q){
+    const a=s.answers?.[q.id];
+    if(a!==undefined){const count=q.type==='fields'?q.fields.length:q.type==='guided'?q.steps.length:q.type==='cloze'?q.blanks.length:q.type==='match'?q.pairs.length:q.type==='order'?q.pieces.length:0;
+      if(count){if(!Array.isArray(a)||a.length>count||a.some(v=>!['number','string'].includes(typeof v)||String(v).length>100))throw Error(`Antwort ${q.id} ungültig.`);answers[q.id]=a}
+      else if(q.type==='text'){if(typeof a!=='string'||a.length>1500)throw Error('Freitext zu lang.');answers[q.id]=a}
+      else {if(!['number','string'].includes(typeof a)||String(a).length>100)throw Error(`Antwort ${q.id} ungültig.`);answers[q.id]=a}
+    }
+    if(s.hints?.[q.id])hints[q.id]=1;
+    const n=s.attempts?.[q.id];if(Number.isInteger(n)&&n>=0&&n<=100000)attempts[q.id]=n;
+    if(q.type==='guided'){const u=s.unlocked?.[q.id];if(Number.isInteger(u)&&u>=0&&u<=q.steps.length)unlocked[q.id]=u}
+  }
+  return {name:s.name.trim(),className:s.className,answers,hints,attempts,unlocked,started:s.started,elapsed:s.elapsed,submitted:false,pos:s.pos,workId:obj.workId,snapshotSeq:obj.seq,snapshotAt:obj.exportedAt,paused:false};
+}
+async function importLearning(file){
+  try{
+    if(!file||file.size>150000)throw Error('Datei fehlt oder ist zu groß.');
+    const next=validatePortable(JSON.parse(await file.text()));
+    if(state.workId===next.workId&&(state.snapshotSeq||0)>next.snapshotSeq)throw Error('Diese Datei ist älter als der Lernstand auf diesem Gerät.');
+    if(state.name&&!confirm(`Lernstand von ${next.name} laden? Der bisherige lokale Stand wird ersetzt.`))return;
+    state=next;tick=Date.now();save();$('student').value=state.name;$('className').value=state.className;$('resume').hidden=false;showWork();
+  }catch(e){alert('Lernstand konnte nicht geladen werden: '+e.message)}
+}
+$('learningFile').onchange=async e=>{const file=e.target.files[0];await importLearning(file);e.target.value=''};
+$('interimSave').onclick=()=>{time();state.workId||=uid();state.snapshotSeq=(state.snapshotSeq||0)+1;state.snapshotAt=new Date().toISOString();save();showInterim()};
+$('submit').onclick=()=>{const open=Q.filter(q=>!answered(q)).length;if(!confirm(`Endgültig abgeben? ${open} Aufgabe(n) sind noch offen. Danach kannst du diese Arbeit nicht mehr bearbeiten.`))return;time();state.workId||=uid();state.snapshotSeq=(state.snapshotSeq||0)+1;state.submitted=true;state.submittedAt=new Date().toISOString();state.submissionId=`${state.workId}-final`;save();showResult()};
+function download(url,name){let a=document.createElement('a');a.href=url;a.download=name;a.click();if(url.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(url),2000)}
+</script><script id="qrlib">//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script><script>(function(e,t){typeof exports==`object`&&typeof module<`u`?t(exports):typeof define==`function`&&define.amd?define([`exports`],t):(e=typeof globalThis<`u`?globalThis:e||self,t(e.pako={}))})(this,function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Module`});var t=4,n=0,r=1,i=2;function a(e){let t=e.length;for(;--t>=0;)e[t]=0}var o=0,s=1,c=2,l=29,u=256,d=286,f=30,p=19,m=573,h=15,g=16,_=7,ee=256,te=16,ne=17,re=18,ie=new Uint8Array([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0]),v=new Uint8Array([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13]),ae=new Uint8Array([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,7]),oe=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),se=512,y=Array(288*2);a(y);var b=Array(f*2);a(b);var x=Array(se);a(x);var S=Array(256);a(S);var ce=Array(l);a(ce);var C=Array(f);a(C);var le=class{constructor(e,t,n,r,i){this.static_tree=e,this.extra_bits=t,this.extra_base=n,this.elems=r,this.max_length=i,this.has_stree=e&&e.length}},ue,de,fe,pe=class{constructor(e,t){this.dyn_tree=e,this.max_code=0,this.stat_desc=t}},me=e=>e<256?x[e]:x[256+(e>>>7)],w=(e,t)=>{e.pending_buf[e.pending++]=t&255,e.pending_buf[e.pending++]=t>>>8&255},T=(e,t,n)=>{e.bi_valid>g-n?(e.bi_buf|=t<<e.bi_valid&65535,w(e,e.bi_buf),e.bi_buf=t>>g-e.bi_valid,e.bi_valid+=n-g):(e.bi_buf|=t<<e.bi_valid&65535,e.bi_valid+=n)},E=(e,t,n)=>{T(e,n[t*2],n[t*2+1])},he=(e,t)=>{let n=0;do n|=e&1,e>>>=1,n<<=1;while(--t>0);return n>>>1},ge=e=>{e.bi_valid===16?(w(e,e.bi_buf),e.bi_buf=0,e.bi_valid=0):e.bi_valid>=8&&(e.pending_buf[e.pending++]=e.bi_buf&255,e.bi_buf>>=8,e.bi_valid-=8)},_e=(e,t)=>{let n=t.dyn_tree,r=t.max_code,i=t.stat_desc.static_tree,a=t.stat_desc.has_stree,o=t.stat_desc.extra_bits,s=t.stat_desc.extra_base,c=t.stat_desc.max_length,l,u,d,f,p,g,_=0;for(f=0;f<=h;f++)e.bl_count[f]=0;for(n[e.heap[e.heap_max]*2+1]=0,l=e.heap_max+1;l<m;l++)u=e.heap[l],f=n[n[u*2+1]*2+1]+1,f>c&&(f=c,_++),n[u*2+1]=f,!(u>r)&&(e.bl_count[f]++,p=0,u>=s&&(p=o[u-s]),g=n[u*2],e.opt_len+=g*(f+p),a&&(e.static_len+=g*(i[u*2+1]+p)));if(_!==0){do{for(f=c-1;e.bl_count[f]===0;)f--;e.bl_count[f]--,e.bl_count[f+1]+=2,e.bl_count[c]--,_-=2}while(_>0);for(f=c;f!==0;f--)for(u=e.bl_count[f];u!==0;)d=e.heap[--l],!(d>r)&&(n[d*2+1]!==f&&(e.opt_len+=(f-n[d*2+1])*n[d*2],n[d*2+1]=f),u--)}},ve=(e,t,n)=>{let r=Array(16),i=0,a,o;for(a=1;a<=h;a++)i=i+n[a-1]<<1,r[a]=i;for(o=0;o<=t;o++){let t=e[o*2+1];t!==0&&(e[o*2]=he(r[t]++,t))}},ye=()=>{let e,t,n,r,i,a=Array(16);for(n=0,r=0;r<l-1;r++)for(ce[r]=n,e=0;e<1<<ie[r];e++)S[n++]=r;for(S[n-1]=r,i=0,r=0;r<16;r++)for(C[r]=i,e=0;e<1<<v[r];e++)x[i++]=r;for(i>>=7;r<f;r++)for(C[r]=i<<7,e=0;e<1<<v[r]-7;e++)x[256+i++]=r;for(t=0;t<=h;t++)a[t]=0;for(e=0;e<=143;)y[e*2+1]=8,e++,a[8]++;for(;e<=255;)y[e*2+1]=9,e++,a[9]++;for(;e<=279;)y[e*2+1]=7,e++,a[7]++;for(;e<=287;)y[e*2+1]=8,e++,a[8]++;for(ve(y,287,a),e=0;e<f;e++)b[e*2+1]=5,b[e*2]=he(e,5);ue=new le(y,ie,257,d,h),de=new le(b,v,0,f,h),fe=new le([],ae,0,p,_)},be=e=>{let t;for(t=0;t<d;t++)e.dyn_ltree[t*2]=0;for(t=0;t<f;t++)e.dyn_dtree[t*2]=0;for(t=0;t<p;t++)e.bl_tree[t*2]=0;e.dyn_ltree[ee*2]=1,e.opt_len=e.static_len=0,e.sym_next=e.matches=0},xe=e=>{e.bi_valid>8?w(e,e.bi_buf):e.bi_valid>0&&(e.pending_buf[e.pending++]=e.bi_buf),e.bi_buf=0,e.bi_valid=0},Se=(e,t,n,r)=>{let i=t*2,a=n*2;return e[i]<e[a]||e[i]===e[a]&&r[t]<=r[n]},Ce=(e,t,n)=>{let r=e.heap[n],i=n<<1;for(;i<=e.heap_len&&(i<e.heap_len&&Se(t,e.heap[i+1],e.heap[i],e.depth)&&i++,!Se(t,r,e.heap[i],e.depth));)e.heap[n]=e.heap[i],n=i,i<<=1;e.heap[n]=r},we=(e,t,n)=>{let r,i,a=0,o,s;if(e.sym_next!==0)do r=e.pending_buf[e.sym_buf+a++]&255,r+=(e.pending_buf[e.sym_buf+a++]&255)<<8,i=e.pending_buf[e.sym_buf+a++],r===0?E(e,i,t):(o=S[i],E(e,o+u+1,t),s=ie[o],s!==0&&(i-=ce[o],T(e,i,s)),r--,o=me(r),E(e,o,n),s=v[o],s!==0&&(r-=C[o],T(e,r,s)));while(a<e.sym_next);E(e,ee,t)},Te=(e,t)=>{let n=t.dyn_tree,r=t.stat_desc.static_tree,i=t.stat_desc.has_stree,a=t.stat_desc.elems,o,s,c=-1,l;for(e.heap_len=0,e.heap_max=m,o=0;o<a;o++)n[o*2]===0?n[o*2+1]=0:(e.heap[++e.heap_len]=c=o,e.depth[o]=0);for(;e.heap_len<2;)l=e.heap[++e.heap_len]=c<2?++c:0,n[l*2]=1,e.depth[l]=0,e.opt_len--,i&&(e.static_len-=r[l*2+1]);for(t.max_code=c,o=e.heap_len>>1;o>=1;o--)Ce(e,n,o);l=a;do o=e.heap[1],e.heap[1]=e.heap[e.heap_len--],Ce(e,n,1),s=e.heap[1],e.heap[--e.heap_max]=o,e.heap[--e.heap_max]=s,n[l*2]=n[o*2]+n[s*2],e.depth[l]=(e.depth[o]>=e.depth[s]?e.depth[o]:e.depth[s])+1,n[o*2+1]=n[s*2+1]=l,e.heap[1]=l++,Ce(e,n,1);while(e.heap_len>=2);e.heap[--e.heap_max]=e.heap[1],_e(e,t),ve(n,c,e.bl_count)},Ee=(e,t,n)=>{let r,i=-1,a,o=t[1],s=0,c=7,l=4;for(o===0&&(c=138,l=3),t[(n+1)*2+1]=65535,r=0;r<=n;r++)a=o,o=t[(r+1)*2+1],!(++s<c&&a===o)&&(s<l?e.bl_tree[a*2]+=s:a===0?s<=10?e.bl_tree[ne*2]++:e.bl_tree[re*2]++:(a!==i&&e.bl_tree[a*2]++,e.bl_tree[te*2]++),s=0,i=a,o===0?(c=138,l=3):a===o?(c=6,l=3):(c=7,l=4))},De=(e,t,n)=>{let r,i=-1,a,o=t[1],s=0,c=7,l=4;for(o===0&&(c=138,l=3),r=0;r<=n;r++)if(a=o,o=t[(r+1)*2+1],!(++s<c&&a===o)){if(s<l)do E(e,a,e.bl_tree);while(--s!==0);else a===0?s<=10?(E(e,ne,e.bl_tree),T(e,s-3,3)):(E(e,re,e.bl_tree),T(e,s-11,7)):(a!==i&&(E(e,a,e.bl_tree),s--),E(e,te,e.bl_tree),T(e,s-3,2));s=0,i=a,o===0?(c=138,l=3):a===o?(c=6,l=3):(c=7,l=4)}},Oe=e=>{let t;for(Ee(e,e.dyn_ltree,e.l_desc.max_code),Ee(e,e.dyn_dtree,e.d_desc.max_code),Te(e,e.bl_desc),t=p-1;t>=3&&e.bl_tree[oe[t]*2+1]===0;t--);return e.opt_len+=3*(t+1)+5+5+4,t},ke=(e,t,n,r)=>{let i;for(T(e,t-257,5),T(e,n-1,5),T(e,r-4,4),i=0;i<r;i++)T(e,e.bl_tree[oe[i]*2+1],3);De(e,e.dyn_ltree,t-1),De(e,e.dyn_dtree,n-1)},Ae=e=>{let t=4093624447,i;for(i=0;i<=31;i++,t>>>=1)if(t&1&&e.dyn_ltree[i*2]!==0)return n;if(e.dyn_ltree[18]!==0||e.dyn_ltree[20]!==0||e.dyn_ltree[26]!==0)return r;for(i=32;i<u;i++)if(e.dyn_ltree[i*2]!==0)return r;return n},je=!1,Me=e=>{je||(ye(),je=!0),e.l_desc=new pe(e.dyn_ltree,ue),e.d_desc=new pe(e.dyn_dtree,de),e.bl_desc=new pe(e.bl_tree,fe),e.bi_buf=0,e.bi_valid=0,be(e)},Ne=(e,t,n,r)=>{T(e,(o<<1)+ +!!r,3),xe(e),w(e,n),w(e,~n),n&&e.pending_buf.set(e.window.subarray(t,t+n),e.pending),e.pending+=n},Pe=e=>{T(e,s<<1,3),E(e,ee,y),ge(e)},Fe=(e,n,r,a)=>{let o,l,u=0;e.level>0?(e.strm.data_type===i&&(e.strm.data_type=Ae(e)),Te(e,e.l_desc),Te(e,e.d_desc),u=Oe(e),o=e.opt_len+3+7>>>3,l=e.static_len+3+7>>>3,(l<=o||e.strategy===t)&&(o=l)):o=l=r+5,r+4<=o&&n!==-1?Ne(e,n,r,a):e.strategy===t||l===o?(T(e,(s<<1)+ +!!a,3),we(e,y,b)):(T(e,(c<<1)+ +!!a,3),ke(e,e.l_desc.max_code+1,e.d_desc.max_code+1,u+1),we(e,e.dyn_ltree,e.dyn_dtree)),be(e),a&&xe(e)},D=(e,t,n)=>(e.pending_buf[e.sym_buf+e.sym_next++]=t,e.pending_buf[e.sym_buf+e.sym_next++]=t>>8,e.pending_buf[e.sym_buf+e.sym_next++]=n,t===0?e.dyn_ltree[n*2]++:(e.matches++,t--,e.dyn_ltree[(S[n]+u+1)*2]++,e.dyn_dtree[me(t)*2]++),e.sym_next===e.sym_end),Ie=(e,t,n,r)=>{let i=e&65535|0,a=e>>>16&65535|0,o=0;for(;n!==0;){o=n>2e3?2e3:n,n-=o;do i=i+t[r++]|0,a=a+i|0;while(--o);i%=65521,a%=65521}return i|a<<16|0},Le=(()=>{let e=new Uint32Array(256*8),t;for(let n=0;n<256;n++){t=n;for(let e=0;e<8;e++)t=t&1?3988292384^t>>>1:t>>>1;e[n]=t}for(let n=0;n<256;n++){t=e[n];for(let r=256;r<256*8;r+=256)t=e[t&255]^t>>>8,e[r+n]=t}return e})(),O=(e,t,n,r)=>{let i=Le,a=r+n,o=r;e^=-1;for(let n=a-7;o<n;o+=8)e^=t[o]|t[o+1]<<8|t[o+2]<<16|t[o+3]<<24,e=i[1792+(e&255)]^i[1536+(e>>>8&255)]^i[1280+(e>>>16&255)]^i[1024+(e>>>24)]^i[768+t[o+4]]^i[512+t[o+5]]^i[256+t[o+6]]^i[t[o+7]];for(;o<a;o++)e=e>>>8^i[(e^t[o])&255];return e^-1},k={2:`need dictionary`,1:`stream end`,0:``,"-1":`file error`,"-2":`stream error`,"-3":`data error`,"-4":`insufficient memory`,"-5":`buffer error`,"-6":`incompatible version`},Re=9,ze=573,A=3,j=258,M=262,Be=32,N=42,Ve=57,He=69,Ue=73,We=91,Ge=103,P=113,F=666,I=1,L=2,R=3,z=4,Ke=3,B=(e,t)=>(e.msg=k[t],t),qe=e=>e*2-(e>4?9:0),V=e=>{let t=e.length;for(;--t>=0;)e[t]=0},Je=e=>{let t,n,r,i=e.w_size;t=e.hash_size,r=t;do n=e.head[--r],e.head[r]=n>=i?n-i:0;while(--t);t=i,r=t;do n=e.prev[--r],e.prev[r]=n>=i?n-i:0;while(--t)},Ye=(e,t,n)=>(t<<e.hash_shift^n)&e.hash_mask,H=(e,t)=>{let n;if(e.legacy_hash)n=e.ins_h=Ye(e,e.ins_h,e.window[t+A-1]);else{let r=e.window,i=r[t]|r[t+1]<<8|r[t+2]<<16|r[t+3]<<24;n=e.ins_h=Math.imul(i,66521)+66521>>>16&e.hash_mask}let r=e.prev[t&e.w_mask]=e.head[n];return e.head[n]=t,r},U=e=>{let t=e.state,n=t.pending;n>e.avail_out&&(n=e.avail_out),n!==0&&(e.output.set(t.pending_buf.subarray(t.pending_out,t.pending_out+n),e.next_out),e.next_out+=n,t.pending_out+=n,e.total_out+=n,e.avail_out-=n,t.pending-=n,t.pending===0&&(t.pending_out=0))},W=(e,t)=>{Fe(e,e.block_start>=0?e.block_start:-1,e.strstart-e.block_start,t),e.block_start=e.strstart,U(e.strm)},G=(e,t)=>{e.pending_buf[e.pending++]=t},K=(e,t)=>{e.pending_buf[e.pending++]=t>>>8&255,e.pending_buf[e.pending++]=t&255},Xe=(e,t,n,r)=>{let i=e.avail_in;return i>r&&(i=r),i===0?0:(e.avail_in-=i,t.set(e.input.subarray(e.next_in,e.next_in+i),n),e.state.wrap===1?e.adler=Ie(e.adler,t,i,n):e.state.wrap===2&&(e.adler=O(e.adler,t,i,n)),e.next_in+=i,e.total_in+=i,i)},Ze=(e,t)=>{let n=e.max_chain_length,r=e.strstart,i,a,o=e.prev_length,s=e.nice_match,c=e.strstart>e.w_size-M?e.strstart-(e.w_size-M):0,l=e.window,u=e.w_mask,d=e.prev,f=e.strstart+j,p=l[r+o-1],m=l[r+o];e.prev_length>=e.good_match&&(n>>=2),s>e.lookahead&&(s=e.lookahead);do{if(i=t,l[i+o]!==m||l[i+o-1]!==p||l[i]!==l[r]||l[++i]!==l[r+1])continue;r+=2,i++;do;while(l[++r]===l[++i]&&l[++r]===l[++i]&&l[++r]===l[++i]&&l[++r]===l[++i]&&l[++r]===l[++i]&&l[++r]===l[++i]&&l[++r]===l[++i]&&l[++r]===l[++i]&&r<f);if(a=j-(f-r),r=f-j,a>o){if(e.match_start=t,o=a,a>=s)break;p=l[r+o-1],m=l[r+o]}}while((t=d[t&u])>c&&--n!==0);return o<=e.lookahead?o:e.lookahead},q=e=>{let t=e.w_size,n,r,i;do{if(r=e.window_size-e.lookahead-e.strstart,e.strstart>=t+(t-M)&&(e.window.set(e.window.subarray(t,t+t-r),0),e.match_start-=t,e.strstart-=t,e.block_start-=t,e.insert>e.strstart&&(e.insert=e.strstart),Je(e),r+=t),e.strm.avail_in===0)break;if(n=Xe(e.strm,e.window,e.strstart+e.lookahead,r),e.lookahead+=n,!e.legacy_hash){if(e.lookahead+e.insert>A)for(i=e.strstart-e.insert;e.insert&&(H(e,i),i++,e.insert--,!(e.lookahead+e.insert<=A)););}else if(e.lookahead+e.insert>=A)for(i=e.strstart-e.insert,e.ins_h=e.window[i],e.ins_h=Ye(e,e.ins_h,e.window[i+1]);e.insert&&(H(e,i),i++,e.insert--,!(e.lookahead+e.insert<A)););}while(e.lookahead<M&&e.strm.avail_in!==0)},Qe=(e,t)=>{let n=e.pending_buf_size-5>e.w_size?e.w_size:e.pending_buf_size-5,r,i,a,o=0,s=e.strm.avail_in;do{if(r=65535,a=e.bi_valid+42>>3,e.strm.avail_out<a||(a=e.strm.avail_out-a,i=e.strstart-e.block_start,r>i+e.strm.avail_in&&(r=i+e.strm.avail_in),r>a&&(r=a),r<n&&(r===0&&t!==4||t===0||r!==i+e.strm.avail_in)))break;o=+(t===4&&r===i+e.strm.avail_in),Ne(e,0,0,o),e.pending_buf[e.pending-4]=r,e.pending_buf[e.pending-3]=r>>8,e.pending_buf[e.pending-2]=~r,e.pending_buf[e.pending-1]=~r>>8,U(e.strm),i&&(i>r&&(i=r),e.strm.output.set(e.window.subarray(e.block_start,e.block_start+i),e.strm.next_out),e.strm.next_out+=i,e.strm.avail_out-=i,e.strm.total_out+=i,e.block_start+=i,r-=i),r&&(Xe(e.strm,e.strm.output,e.strm.next_out,r),e.strm.next_out+=r,e.strm.avail_out-=r,e.strm.total_out+=r)}while(o===0);return s-=e.strm.avail_in,s&&(s>=e.w_size?(e.matches=2,e.window.set(e.strm.input.subarray(e.strm.next_in-e.w_size,e.strm.next_in),0),e.strstart=e.w_size,e.insert=e.strstart):(e.window_size-e.strstart<=s&&(e.strstart-=e.w_size,e.window.set(e.window.subarray(e.w_size,e.w_size+e.strstart),0),e.matches<2&&e.matches++,e.insert>e.strstart&&(e.insert=e.strstart)),e.window.set(e.strm.input.subarray(e.strm.next_in-s,e.strm.next_in),e.strstart),e.strstart+=s,e.insert+=s>e.w_size-e.insert?e.w_size-e.insert:s),e.block_start=e.strstart),e.high_water<e.strstart&&(e.high_water=e.strstart),o?z:t!==0&&t!==4&&e.strm.avail_in===0&&e.strstart===e.block_start?L:(a=e.window_size-e.strstart,e.strm.avail_in>a&&e.block_start>=e.w_size&&(e.block_start-=e.w_size,e.strstart-=e.w_size,e.window.set(e.window.subarray(e.w_size,e.w_size+e.strstart),0),e.matches<2&&e.matches++,a+=e.w_size,e.insert>e.strstart&&(e.insert=e.strstart)),a>e.strm.avail_in&&(a=e.strm.avail_in),a&&(Xe(e.strm,e.window,e.strstart,a),e.strstart+=a,e.insert+=a>e.w_size-e.insert?e.w_size-e.insert:a),e.high_water<e.strstart&&(e.high_water=e.strstart),a=e.bi_valid+42>>3,a=e.pending_buf_size-a>65535?65535:e.pending_buf_size-a,n=a>e.w_size?e.w_size:a,i=e.strstart-e.block_start,(i>=n||(i||t===4)&&t!==0&&e.strm.avail_in===0&&i<=a)&&(r=i>a?a:i,o=+(t===4&&e.strm.avail_in===0&&r===i),Ne(e,e.block_start,r,o),e.block_start+=r,U(e.strm)),o?R:I)},$e=(e,t)=>{let n,r;for(;;){if(e.lookahead<M){if(q(e),e.lookahead<M&&t===0)return I;if(e.lookahead===0)break}if(n=0,e.lookahead>=A&&(n=H(e,e.strstart)),n!==0&&e.strstart-n<=e.w_size-M&&(e.match_length=Ze(e,n)),e.match_length>=A)if(r=D(e,e.strstart-e.match_start,e.match_length-A),e.lookahead-=e.match_length,e.match_length<=e.max_lazy_match&&e.lookahead>=A){e.match_length--;do e.strstart++,n=H(e,e.strstart);while(--e.match_length!==0);e.strstart++}else e.strstart+=e.match_length,e.match_length=0,e.legacy_hash&&(e.ins_h=e.window[e.strstart],e.ins_h=Ye(e,e.ins_h,e.window[e.strstart+1]));else r=D(e,0,e.window[e.strstart]),e.lookahead--,e.strstart++;if(r&&(W(e,!1),e.strm.avail_out===0))return I}return e.insert=e.strstart<A-1?e.strstart:A-1,t===4?(W(e,!0),e.strm.avail_out===0?R:z):e.sym_next&&(W(e,!1),e.strm.avail_out===0)?I:L},J=(e,t)=>{let n,r,i;for(;;){if(e.lookahead<M){if(q(e),e.lookahead<M&&t===0)return I;if(e.lookahead===0)break}if(n=0,e.lookahead>=A&&(n=H(e,e.strstart)),e.prev_length=e.match_length,e.prev_match=e.match_start,e.match_length=A-1,n!==0&&e.prev_length<e.max_lazy_match&&e.strstart-n<=e.w_size-M&&(e.match_length=Ze(e,n),e.match_length<=5&&(e.strategy===1||e.match_length===A&&e.strstart-e.match_start>4096)&&(e.match_length=A-1)),e.prev_length>=A&&e.match_length<=e.prev_length){i=e.strstart+e.lookahead-A,r=D(e,e.strstart-1-e.prev_match,e.prev_length-A),e.lookahead-=e.prev_length-1,e.prev_length-=2;do++e.strstart<=i&&(n=H(e,e.strstart));while(--e.prev_length!==0);if(e.match_available=0,e.match_length=A-1,e.strstart++,r&&(W(e,!1),e.strm.avail_out===0))return I}else if(e.match_available){if(r=D(e,0,e.window[e.strstart-1]),r&&W(e,!1),e.strstart++,e.lookahead--,e.strm.avail_out===0)return I}else e.match_available=1,e.strstart++,e.lookahead--}return e.match_available&&(r=D(e,0,e.window[e.strstart-1]),e.match_available=0),e.insert=e.strstart<A-1?e.strstart:A-1,t===4?(W(e,!0),e.strm.avail_out===0?R:z):e.sym_next&&(W(e,!1),e.strm.avail_out===0)?I:L},et=(e,t)=>{let n,r,i,a,o=e.window;for(;;){if(e.lookahead<=j){if(q(e),e.lookahead<=j&&t===0)return I;if(e.lookahead===0)break}if(e.match_length=0,e.lookahead>=A&&e.strstart>0&&(i=e.strstart-1,r=o[i],r===o[++i]&&r===o[++i]&&r===o[++i])){a=e.strstart+j;do;while(r===o[++i]&&r===o[++i]&&r===o[++i]&&r===o[++i]&&r===o[++i]&&r===o[++i]&&r===o[++i]&&r===o[++i]&&i<a);e.match_length=j-(a-i),e.match_length>e.lookahead&&(e.match_length=e.lookahead)}if(e.match_length>=A?(n=D(e,1,e.match_length-A),e.lookahead-=e.match_length,e.strstart+=e.match_length,e.match_length=0):(n=D(e,0,e.window[e.strstart]),e.lookahead--,e.strstart++),n&&(W(e,!1),e.strm.avail_out===0))return I}return e.insert=0,t===4?(W(e,!0),e.strm.avail_out===0?R:z):e.sym_next&&(W(e,!1),e.strm.avail_out===0)?I:L},tt=(e,t)=>{let n;for(;;){if(e.lookahead===0&&(q(e),e.lookahead===0)){if(t===0)return I;break}if(e.match_length=0,n=D(e,0,e.window[e.strstart]),e.lookahead--,e.strstart++,n&&(W(e,!1),e.strm.avail_out===0))return I}return e.insert=0,t===4?(W(e,!0),e.strm.avail_out===0?R:z):e.sym_next&&(W(e,!1),e.strm.avail_out===0)?I:L},Y=class{constructor(e,t,n,r,i){this.good_length=e,this.max_lazy=t,this.nice_length=n,this.max_chain=r,this.func=i}},X=[new Y(0,0,0,0,Qe),new Y(4,4,8,4,$e),new Y(4,5,16,8,$e),new Y(4,6,32,32,$e),new Y(4,4,16,16,J),new Y(8,16,32,32,J),new Y(8,16,128,128,J),new Y(8,32,128,256,J),new Y(32,128,258,1024,J),new Y(32,258,258,4096,J)],nt=e=>{e.window_size=2*e.w_size,V(e.head),e.max_lazy_match=X[e.level].max_lazy,e.good_match=X[e.level].good_length,e.nice_match=X[e.level].nice_length,e.max_chain_length=X[e.level].max_chain,e.strstart=0,e.block_start=0,e.lookahead=0,e.insert=0,e.match_length=e.prev_length=A-1,e.match_available=0,e.ins_h=0},rt=class{constructor(){this.strm=null,this.status=0,this.pending_buf=null,this.pending_buf_size=0,this.pending_out=0,this.pending=0,this.wrap=0,this.gzhead=null,this.gzindex=0,this.method=8,this.last_flush=-1,this.w_size=0,this.w_bits=0,this.w_mask=0,this.window=null,this.window_size=0,this.prev=null,this.head=null,this.ins_h=0,this.legacy_hash=0,this.hash_size=0,this.hash_bits=0,this.hash_mask=0,this.hash_shift=0,this.block_start=0,this.match_length=0,this.prev_match=0,this.match_available=0,this.strstart=0,this.match_start=0,this.lookahead=0,this.prev_length=0,this.max_chain_length=0,this.max_lazy_match=0,this.level=0,this.strategy=0,this.good_match=0,this.nice_match=0,this.dyn_ltree=new Uint16Array(ze*2),this.dyn_dtree=new Uint16Array(122),this.bl_tree=new Uint16Array(78),V(this.dyn_ltree),V(this.dyn_dtree),V(this.bl_tree),this.l_desc=null,this.d_desc=null,this.bl_desc=null,this.bl_count=new Uint16Array(16),this.heap=new Uint16Array(573),V(this.heap),this.heap_len=0,this.heap_max=0,this.depth=new Uint16Array(573),V(this.depth),this.sym_buf=0,this.lit_bufsize=0,this.sym_next=0,this.sym_end=0,this.opt_len=0,this.static_len=0,this.matches=0,this.insert=0,this.bi_buf=0,this.bi_valid=0}},Z=e=>{if(!e)return 1;let t=e.state;return+(!t||t.strm!==e||t.status!==N&&t.status!==Ve&&t.status!==He&&t.status!==Ue&&t.status!==We&&t.status!==Ge&&t.status!==P&&t.status!==F)},it=e=>{if(Z(e))return B(e,-2);e.total_in=e.total_out=0,e.data_type=2;let t=e.state;return t.pending=0,t.pending_out=0,t.wrap<0&&(t.wrap=-t.wrap),t.status=t.wrap===2?Ve:t.wrap?N:P,e.adler=t.wrap===2?0:1,t.last_flush=-2,Me(t),0},at=e=>{let t=it(e);return t===0&&nt(e.state),t},ot=(e,t,n,r,i,a,o)=>{if(!e)return-2;let s=1;if(t===-1&&(t=6),r<0?(s=0,r=-r):r>15&&(s=2,r-=16),i<1||i>Re||n!==8||r<8||r>15||t<0||t>9||a<0||a>4||r===8&&s!==1)return B(e,-2);r===8&&(r=9);let c=new rt;return e.state=c,c.strm=e,c.status=N,c.wrap=s,c.gzhead=null,c.w_bits=r,c.w_size=1<<c.w_bits,c.w_mask=c.w_size-1,c.legacy_hash=+!!o,c.hash_bits=i+7,!c.legacy_hash&&c.hash_bits<15&&(c.hash_bits=15),c.hash_size=1<<c.hash_bits,c.hash_mask=c.hash_size-1,c.hash_shift=~~((c.hash_bits+A-1)/A),c.window=new Uint8Array(c.w_size*2),c.head=new Uint16Array(c.hash_size),c.prev=new Uint16Array(c.w_size),c.lit_bufsize=1<<i+6,c.pending_buf_size=c.lit_bufsize*4,c.pending_buf=new Uint8Array(c.pending_buf_size),c.sym_buf=c.lit_bufsize,c.sym_end=(c.lit_bufsize-1)*3,c.level=t,c.strategy=a,c.method=n,at(e)},st=(e,t)=>{if(Z(e)||t>5||t<0)return e?B(e,-2):-2;let n=e.state;if(!e.output||e.avail_in!==0&&!e.input||n.status===F&&t!==4)return B(e,e.avail_out===0?-5:-2);let r=n.last_flush;if(n.last_flush=t,n.pending!==0){if(U(e),e.avail_out===0)return n.last_flush=-1,0}else if(e.avail_in===0&&qe(t)<=qe(r)&&t!==4)return B(e,-5);if(n.status===F&&e.avail_in!==0)return B(e,-5);if(n.status===N&&n.wrap===0&&(n.status=P),n.status===N){let t=8+(n.w_bits-8<<4)<<8,r=-1;if(r=n.strategy>=2||n.level<2?0:n.level<6?1:n.level===6?2:3,t|=r<<6,n.strstart!==0&&(t|=Be),t+=31-t%31,K(n,t),n.strstart!==0&&(K(n,e.adler>>>16),K(n,e.adler&65535)),e.adler=1,n.status=P,U(e),n.pending!==0)return n.last_flush=-1,0}if(n.status===Ve){if(e.adler=0,G(n,31),G(n,139),G(n,8),n.gzhead)G(n,+!!n.gzhead.text+(n.gzhead.hcrc?2:0)+(n.gzhead.extra?4:0)+(n.gzhead.name?8:0)+(n.gzhead.comment?16:0)),G(n,n.gzhead.time&255),G(n,n.gzhead.time>>8&255),G(n,n.gzhead.time>>16&255),G(n,n.gzhead.time>>24&255),G(n,n.level===9?2:n.strategy>=2||n.level<2?4:0),G(n,n.gzhead.os&255),n.gzhead.extra&&n.gzhead.extra.length&&(G(n,n.gzhead.extra.length&255),G(n,n.gzhead.extra.length>>8&255)),n.gzhead.hcrc&&(e.adler=O(e.adler,n.pending_buf,n.pending,0)),n.gzindex=0,n.status=He;else if(G(n,0),G(n,0),G(n,0),G(n,0),G(n,0),G(n,n.level===9?2:n.strategy>=2||n.level<2?4:0),G(n,Ke),n.status=P,U(e),n.pending!==0)return n.last_flush=-1,0}if(n.status===He){if(n.gzhead.extra){let t=n.pending,r=(n.gzhead.extra.length&65535)-n.gzindex;for(;n.pending+r>n.pending_buf_size;){let i=n.pending_buf_size-n.pending;if(n.pending_buf.set(n.gzhead.extra.subarray(n.gzindex,n.gzindex+i),n.pending),n.pending=n.pending_buf_size,n.gzhead.hcrc&&n.pending>t&&(e.adler=O(e.adler,n.pending_buf,n.pending-t,t)),n.gzindex+=i,U(e),n.pending!==0)return n.last_flush=-1,0;t=0,r-=i}let i=new Uint8Array(n.gzhead.extra);n.pending_buf.set(i.subarray(n.gzindex,n.gzindex+r),n.pending),n.pending+=r,n.gzhead.hcrc&&n.pending>t&&(e.adler=O(e.adler,n.pending_buf,n.pending-t,t)),n.gzindex=0}n.status=Ue}if(n.status===Ue){if(n.gzhead.name){let t=n.pending,r;do{if(n.pending===n.pending_buf_size){if(n.gzhead.hcrc&&n.pending>t&&(e.adler=O(e.adler,n.pending_buf,n.pending-t,t)),U(e),n.pending!==0)return n.last_flush=-1,0;t=0}r=n.gzindex<n.gzhead.name.length?n.gzhead.name.charCodeAt(n.gzindex++)&255:0,G(n,r)}while(r!==0);n.gzhead.hcrc&&n.pending>t&&(e.adler=O(e.adler,n.pending_buf,n.pending-t,t)),n.gzindex=0}n.status=We}if(n.status===We){if(n.gzhead.comment){let t=n.pending,r;do{if(n.pending===n.pending_buf_size){if(n.gzhead.hcrc&&n.pending>t&&(e.adler=O(e.adler,n.pending_buf,n.pending-t,t)),U(e),n.pending!==0)return n.last_flush=-1,0;t=0}r=n.gzindex<n.gzhead.comment.length?n.gzhead.comment.charCodeAt(n.gzindex++)&255:0,G(n,r)}while(r!==0);n.gzhead.hcrc&&n.pending>t&&(e.adler=O(e.adler,n.pending_buf,n.pending-t,t))}n.status=Ge}if(n.status===Ge){if(n.gzhead.hcrc){if(n.pending+2>n.pending_buf_size&&(U(e),n.pending!==0))return n.last_flush=-1,0;G(n,e.adler&255),G(n,e.adler>>8&255),e.adler=0}if(n.status=P,U(e),n.pending!==0)return n.last_flush=-1,0}if(e.avail_in!==0||n.lookahead!==0||t!==0&&n.status!==F){let r=n.level===0?Qe(n,t):n.strategy===2?tt(n,t):n.strategy===3?et(n,t):X[n.level].func(n,t);if((r===R||r===z)&&(n.status=F),r===I||r===R)return e.avail_out===0&&(n.last_flush=-1),0;if(r===L&&(t===1?Pe(n):t!==5&&(Ne(n,0,0,!1),t===3&&(V(n.head),n.lookahead===0&&(n.strstart=0,n.block_start=0,n.insert=0))),U(e),e.avail_out===0))return n.last_flush=-1,0}return t===4?n.wrap<=0?1:(n.wrap===2?(G(n,e.adler&255),G(n,e.adler>>8&255),G(n,e.adler>>16&255),G(n,e.adler>>24&255),G(n,e.total_in&255),G(n,e.total_in>>8&255),G(n,e.total_in>>16&255),G(n,e.total_in>>24&255)):(K(n,e.adler>>>16),K(n,e.adler&65535)),U(e),n.wrap>0&&(n.wrap=-n.wrap),+(n.pending===0)):0},ct=e=>{if(Z(e))return-2;let t=e.state.status;return e.state=null,t===P?B(e,-3):0},lt=(e,t)=>{let n=t.length;if(Z(e))return-2;let r=e.state,i=r.wrap;if(i===2||i===1&&r.status!==N||r.lookahead)return-2;if(i===1&&(e.adler=Ie(e.adler,t,n,0)),r.wrap=0,n>=r.w_size){i===0&&(V(r.head),r.strstart=0,r.block_start=0,r.insert=0);let e=new Uint8Array(r.w_size);e.set(t.subarray(n-r.w_size,n),0),t=e,n=r.w_size}let a=e.avail_in,o=e.next_in,s=e.input;for(e.avail_in=n,e.next_in=0,e.input=t,q(r);r.lookahead>=A;){let e=r.strstart,t=r.lookahead-(A-1);do H(r,e),e++;while(--t);r.strstart=e,r.lookahead=A-1,q(r)}return r.strstart+=r.lookahead,r.block_start=r.strstart,r.insert=r.lookahead,r.lookahead=0,r.match_length=r.prev_length=A-1,r.match_available=0,e.next_in=o,e.input=s,e.avail_in=a,r.wrap=i,0};new Uint16Array([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0]),new Uint8Array([16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,199,75]),new Uint16Array([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0]),new Uint8Array([16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64]);var ut=class{constructor(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg=``,this.state=null,this.data_type=2,this.adler=0}},dt=e=>{let t=new Uint8Array(e.reduce((e,t)=>e+t.length,0)),n=0;for(let r of e)t.set(r,n),n+=r.length;return t};function Q(e){"@babel/helpers - typeof";return Q=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},Q(e)}function ft(e,t){if(Q(e)!=`object`||!e)return e;var n=e[Symbol.toPrimitive];if(n!==void 0){var r=n.call(e,t||`default`);if(Q(r)!=`object`)return r;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(t===`string`?String:Number)(e)}function pt(e){var t=ft(e,`string`);return Q(t)==`symbol`?t:t+``}function $(e,t,n){return(t=pt(t))in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}var mt=Object.prototype.toString,ht={level:-1,chunkSize:16384,windowBits:15,memLevel:8,strategy:0,raw:!1,gzip:!1,legacyHash:!1,dictionary:new Uint8Array},gt=class{constructor(e={}){$(this,`options`,void 0),$(this,`err`,void 0),$(this,`msg`,void 0),$(this,`ended`,void 0),$(this,`started`,void 0),$(this,`chunks`,void 0),$(this,`strm`,void 0),$(this,`result`,void 0),this.options=Object.assign({},ht,e);let t=this.options;t.raw&&t.windowBits>0?t.windowBits=-t.windowBits:t.gzip&&t.windowBits>0&&t.windowBits<16&&(t.windowBits+=16),this.err=0,this.msg=``,this.ended=!1,this.started=!1,this.chunks=[],this.result=new Uint8Array,this.strm=new ut,this.strm.avail_out=0;let n=ot(this.strm,t.level,8,t.windowBits,t.memLevel,t.strategy,t.legacyHash);if(n!==0)throw Error(k[n]);mt.call(t.dictionary)===`[object ArrayBuffer]`&&(t.dictionary=new Uint8Array(t.dictionary));let r=t.dictionary;if(r.length){if(t.gzip)throw Error(`dictionary is not supported with gzip`);if(n=lt(this.strm,r),n!==0)throw Error(k[n])}}push(e,t=!1){let n=this.strm,r=this.options.chunkSize,i,a;if(this.ended)return!1;for(a=typeof t==`number`?t:t===!0?4:0,typeof e==`string`?n.input=new TextEncoder().encode(e):mt.call(e)===`[object ArrayBuffer]`?n.input=new Uint8Array(e):n.input=e,n.next_in=0,n.avail_in=n.input.length,this.started||(this.started=!0,this.onStart(n));;){if(n.avail_out===0&&(n.output=new Uint8Array(r),n.next_out=0,n.avail_out=r),(a===2||a===3)&&n.avail_out<=6){this.onData(n.output.subarray(0,n.next_out)),n.avail_out=0;continue}if(i=st(n,a),i===-2)break;if(i===1){n.next_out>0&&this.onData(n.output.subarray(0,n.next_out)),i=ct(this.strm);break}if(n.avail_out===0){this.onData(n.output);continue}if(a>0&&n.next_out>0){this.onData(n.output.subarray(0,n.next_out)),n.avail_out=0;continue}if(n.avail_in===0)return!0}return this.err=i,this.msg=n.msg||k[i],this.ended=!0,this.onEnd(i),i===0}onStart(e){}onData(e){this.chunks.push(e)}onEnd(e){e===0&&(this.result=dt(this.chunks)),this.chunks=[]}};function _t(e,t={}){let n=new gt(t);if(n.push(e,!0),n.err)throw Error(n.msg);return n.result}function vt(e,t={}){return _t(e,Object.assign({},t,{raw:!0}))}function yt(e,t={}){return _t(e,Object.assign({},t,{gzip:!0}))}e.Deflate=gt,e.deflate=_t,e.deflateRaw=vt,e.gzip=yt});
+//# sourceMappingURL=pako_deflate.umd.min.js.map</script></body></html>
