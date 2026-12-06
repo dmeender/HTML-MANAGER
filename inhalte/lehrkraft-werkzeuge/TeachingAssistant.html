@@ -167,6 +167,18 @@ p { margin: 0 0 10px; }
 .bm-calc-history[hidden] { display: none; }
 .bm-calc-history article { min-width: 0; overflow: hidden; padding: 1.1vh 1vw; border-radius: 1vw; background: #263b51; font-size: clamp(16px, 1.55vw, 30px); }
 .bm-calc-history article div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bm-jigsaw { position: fixed; inset: 0; z-index: 36; display: flex; flex-direction: column; gap: 2vh; padding: 3vh 3vw; background: #101b2b; color: #f6f8fc; }
+.bm-jigsaw-head { display: flex; align-items: center; gap: 2vw; padding-right: 17vw; }
+.bm-jigsaw-head h1 { margin: 0; font-size: clamp(29px, 3.5vw, 58px); }
+.bm-jigsaw-phase { padding: .4em .8em; border: 1px solid #718da8; border-radius: 999px; font-size: clamp(17px, 1.7vw, 29px); }
+.bm-jigsaw-timer { margin-left: auto; padding: .3em .65em; border: 1px solid #b9d1e2; border-radius: 10px; background: #263b51; color: white; font-size: clamp(20px, 2.4vw, 42px); font-weight: 800; }
+.bm-jigsaw-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24vw, 320px), 1fr)); gap: 1.3vw; overflow: auto; min-height: 0; flex: 1; align-content: start; }
+.bm-jigsaw-card { min-width: 0; padding: 1.5vw; border: 2px solid #55718b; border-radius: 1.3vw; background: #1b2a3b; }
+.bm-jigsaw-card h2 { margin: 0 0 1vw; font-size: clamp(22px, 2.4vw, 40px); }
+.bm-jigsaw-card ul { margin: 0; padding: 0; list-style: none; }
+.bm-jigsaw-card li { display: flex; justify-content: space-between; align-items: baseline; gap: .7em; margin: .55em 0; font-size: clamp(17px, 1.9vw, 32px); }
+.bm-jigsaw-card li small { flex: 0 1 auto; color: #c3d4e4; font-size: .64em; text-align: right; }
+.bm-jigsaw-card .jigsaw-tag { flex: 0 1 auto; font-size: .57em; white-space: normal; text-align: right; }
 .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; }
 .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
 .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; min-width: 0; box-shadow: var(--shadow); }
@@ -577,6 +589,21 @@ details.diag pre { margin: 0; padding: 12px 14px; border-radius: 10px; backgroun
 .group-box { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--muted); }
 .group-box h3 { margin: 0 0 8px; }
 .group-box ul { margin: 0; padding-left: 20px; }
+.jigsaw-section { margin-top: 24px; }
+.jigsaw-setup { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 20px; align-items: start; }
+.jigsaw-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 14px; }
+.jigsaw-topics .field { min-width: 0; }
+.jigsaw-dot { display: inline-block; width: .75em; height: .75em; margin-right: .4em; border-radius: 50%; vertical-align: middle; background: var(--topic-color); }
+.topic-0 { --topic-color: #4678c8; }.topic-1 { --topic-color: #b25d35; }.topic-2 { --topic-color: #548843; }.topic-3 { --topic-color: #a34a87; }.topic-4 { --topic-color: #8d6a2c; }.topic-5 { --topic-color: #428b91; }
+.jigsaw-tag { display: inline-block; margin-left: .4em; padding: .12em .5em; border-radius: 99px; border: 1px solid var(--topic-color); color: var(--topic-color); font-size: .78em; font-weight: 700; }
+.jigsaw-warning { padding: 12px 14px; border-radius: 9px; background: var(--zone-y); color: var(--text); }
+.jigsaw-phase { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
+.jigsaw-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 16px; }
+.jigsaw-results .group-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.jigsaw-results li { margin-bottom: 5px; }
+.jigsaw-swap { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--border); }
+.jigsaw-swap select { min-width: 170px; max-width: 340px; }
+@media (max-width: 780px) { .jigsaw-setup, .jigsaw-results { grid-template-columns: 1fr; } }
 .pair-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .pair-list .chip { display: inline-flex; align-items: center; gap: 8px; }
 body.beamer .group-grid { max-height: 65vh; overflow: auto; grid-template-columns: repeat(auto-fit, minmax(22vw, 1fr)); text-align: left; }
@@ -1775,7 +1802,7 @@ const IS_BEAMER = location.hash === '#beamer';
 // also dort kein Speichern, kein Mikrofon, keine Wörterbuch-Abfrage, nur der Hinweis zum Herunterladen.
 const HOSTED = /(^|\.)classtiles\.de$|^classtiles-labs\.github\.io$/.test(location.hostname);
 const ROLE = IS_BEAMER ? 'beamer' : 'dash';
-const APP_BUILD = 'calculator-layout-2026-11-22-34';
+const APP_BUILD = 'jigsaw-2026-12-06-35';
 window.__taBuild = APP_BUILD;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1944,7 +1971,7 @@ function newReward() {
   return { total: 0, progressSec: 0, bestStreakSec: 0, weeks: {}, goal: { target: 20, reward: '', base: 0, reachedAt: null } };
 }
 function newClass(name) {
-  return { id: uid(), name: name.trim() || 'Neue Klasse', students: [], reward: newReward(), pick: { drawn: [], history: [] }, groups: { size: 4, exclusions: [], result: [], resultDate: null }, qr: { items: [] }, paths: { items: [], selectedId: null }, calculator: { expression: '', result: '', angle: 'DEG', format: 'BRUCH', history: [], memory: '', lastAnswer: '' }, web: { url: '', title: '' }, youtubeUrl: '', youtube: { collections: [], selectedId: null, currentId: null }, vocab: { lang: 'en', show: true, items: [] } };
+  return { id: uid(), name: name.trim() || 'Neue Klasse', students: [], reward: newReward(), pick: { drawn: [], history: [] }, groups: { size: 4, exclusions: [], result: [], resultDate: null }, jigsaw: { topics: ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4'], homes: [], date: null, phase: 'home' }, qr: { items: [] }, paths: { items: [], selectedId: null }, calculator: { expression: '', result: '', angle: 'DEG', format: 'BRUCH', history: [], memory: '', lastAnswer: '' }, web: { url: '', title: '' }, youtubeUrl: '', youtube: { collections: [], selectedId: null, currentId: null }, vocab: { lang: 'en', show: true, items: [] } };
 }
 function migrate(d) {
   d = d && typeof d === 'object' ? d : {};
@@ -1966,6 +1993,14 @@ function migrate(d) {
     c.groups.exclusions = Array.isArray(c.groups.exclusions) ? c.groups.exclusions.filter(p => Array.isArray(p) && p.length === 2 && p[0] !== p[1] && c.students.some(s => s.id === p[0]) && c.students.some(s => s.id === p[1])) : [];
     c.groups.result = Array.isArray(c.groups.result) ? c.groups.result.map(g => Array.isArray(g) ? g.filter(id => c.students.some(s => s.id === id)) : []).filter(g => g.length) : [];
     if (c.groups.resultDate !== todayKey()) { c.groups.result = []; c.groups.resultDate = null; }
+    const puzzle = c.jigsaw && typeof c.jigsaw === 'object' ? c.jigsaw : {};
+    c.jigsaw = {
+      topics: (Array.isArray(puzzle.topics) ? puzzle.topics : ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4']).slice(0, 6).map((title, i) => String(title || `Thema ${i + 1}`).slice(0, 80)),
+      homes: (Array.isArray(puzzle.homes) ? puzzle.homes : []).map(group => Array.isArray(group) ? group.filter(x => x && c.students.some(s => s.id === x.id)).map(x => ({ id: String(x.id), topic: Math.max(0, Math.round(+x.topic) || 0) })) : []),
+      date: typeof puzzle.date === 'string' ? puzzle.date : null,
+      phase: ['home', 'expert', 'return'].includes(puzzle.phase) ? puzzle.phase : 'home',
+    };
+    if (c.jigsaw.topics.length < 3) c.jigsaw.topics = ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4'];
     c.qr = c.qr && typeof c.qr === 'object' ? c.qr : {};
     if (!Array.isArray(c.qr.items)) c.qr.items = normalizeQrLink(String(c.qr.url || '')) ? [{ id: uid(), url: normalizeQrLink(String(c.qr.url)), label: String(c.qr.label || '').slice(0, 100), selected: true }] : [];
     c.qr.items = c.qr.items.filter(i => i && normalizeQrLink(String(i.url || ''))).map(i => ({ id: String(i.id || uid()), url: normalizeQrLink(String(i.url)), label: String(i.label || '').slice(0, 100), selected: !!i.selected }));
@@ -2056,6 +2091,7 @@ const rt = {
   dlgStudent: null, pickFlash: false,
   groupFirst: '',
   groupShown: false,
+  jigsawShown: false,
   presentation: null, presentationActive: false, cameraActive: false, cameraError: '',
   docActive: false, docReady: false, docMode: 'live', docFocusMode: false, docStream: null, docVideo: null, docDevices: [], docDeviceId: '', docShots: [], docIndex: -1, docRequest: 0, docFrameTimer: 0, docError: '', docStatus: '', docCountdownSec: 5, docCountdownRemaining: 0, docCountdownTimer: 0,
   webActive: false,
@@ -2307,6 +2343,8 @@ function showGroupsOnBeamer(c, open = false) {
   if (!result.length) return;
   rt.groupShown = true;
   if (open) {
+    rt.jigsawShown = false;
+    send('jigsaw-hide');
     rt.pathActive = false;
     send('path-hide');
     rt.presentationActive = false;
@@ -2322,6 +2360,85 @@ function showGroupsOnBeamer(c, open = false) {
   send('event', { name: 'groups', data: { groups: result.map((ids, i) => ({ title: `Gruppe ${i + 1}`, names: ids.map(id => c.students.find(s => s.id === id)).filter(Boolean).map(s => displayName(s, c)) })) } });
   if (open) renderAll();
 }
+
+/* ---------- Gruppenpuzzle ---------- */
+function currentJigsaw(c) {
+  if (!c?.jigsaw || c.jigsaw.date !== todayKey() || !c.jigsaw.homes.length) return null;
+  const topics = c.jigsaw.topics.length, present = new Set(presentStudents(c).map(s => s.id));
+  const rows = c.jigsaw.homes.flat(), ids = rows.map(x => x.id);
+  if (ids.length !== present.size || new Set(ids).size !== ids.length || ids.some(id => !present.has(id))) return null;
+  const blocked = new Set(c.groups.exclusions.map(p => [...p].sort().join('|')));
+  for (const home of c.jigsaw.homes) {
+    if (home.length < topics || home.some(x => !Number.isInteger(x.topic) || x.topic < 0 || x.topic >= topics)) return null;
+    if (new Set(home.map(x => x.topic)).size !== topics) return null;
+    for (let i = 0; i < home.length; i++) for (let j = i + 1; j < home.length; j++) if (blocked.has([home[i].id, home[j].id].sort().join('|'))) return null;
+  }
+  return c.jigsaw.homes;
+}
+function makeJigsaw(c) {
+  const students = presentStudents(c), k = c.jigsaw.topics.length;
+  if (students.length < k) { toast(`Für ${k} Themen müssen mindestens ${k} Personen anwesend sein.`); return; }
+  const count = Math.floor(students.length / k);
+  const capacities = Array.from({ length: count }, (_, i) => Math.floor(students.length / count) + (i < students.length % count ? 1 : 0));
+  const blocked = new Set(c.groups.exclusions.map(p => [...p].sort().join('|')));
+  let groups = null;
+  for (let attempt = 0; attempt < 30 && !groups; attempt++) {
+    const trial = capacities.map(() => []), order = shuffle(students).sort((a, b) => c.groups.exclusions.filter(p => p.includes(b.id)).length - c.groups.exclusions.filter(p => p.includes(a.id)).length);
+    let steps = 0;
+    const place = i => {
+      if (++steps > 20000) return false;
+      if (i === order.length) return true;
+      const s = order[i];
+      for (const gi of shuffle(trial.map((_, n) => n))) {
+        const group = trial[gi];
+        if (group.length >= capacities[gi] || group.some(id => blocked.has([id, s.id].sort().join('|')))) continue;
+        group.push(s.id);
+        if (place(i + 1)) return true;
+        group.pop();
+      }
+      return false;
+    };
+    if (place(0)) groups = trial;
+  }
+  if (!groups) { toast('Mit den bestehenden Ausschlüssen lassen sich keine Stammgruppen bilden.'); return; }
+  const totals = Array(k).fill(0);
+  c.jigsaw.homes = groups.map(ids => {
+    const assigned = shuffle(Array.from({ length: k }, (_, i) => i));
+    const rows = ids.slice(0, k).map((id, i) => { totals[assigned[i]]++; return { id, topic: assigned[i] }; });
+    for (const id of ids.slice(k)) {
+      const minimum = Math.min(...totals), choices = shuffle(Array.from({ length: k }, (_, i) => i).filter(i => totals[i] === minimum));
+      const topic = choices[0]; totals[topic]++; rows.push({ id, topic });
+    }
+    return rows;
+  });
+  c.jigsaw.date = todayKey();
+  c.jigsaw.phase = 'home';
+  save(); renderAll();
+}
+function jigsawPayload(c) {
+  const homes = currentJigsaw(c);
+  if (!homes) return null;
+  const name = id => { const s = c.students.find(x => x.id === id); return s ? displayName(s, c) : ''; };
+  const phase = c.jigsaw.phase;
+  const groups = phase === 'expert'
+    ? c.jigsaw.topics.map((title, topic) => ({ title, topic, members: homes.flatMap((home, homeIndex) => home.filter(x => x.topic === topic).map(x => ({ name: name(x.id), detail: `Stammgruppe ${homeIndex + 1}` }))) }))
+    : homes.map((home, i) => ({ title: `Stammgruppe ${i + 1}`, members: home.map(x => ({ name: name(x.id), detail: c.jigsaw.topics[x.topic], topic: x.topic })) }));
+  return { phase, groups, count: c.jigsaw.topics.length };
+}
+function showJigsawOnBeamer(c, open = false) {
+  const data = jigsawPayload(c);
+  if (!data) { toast('Bitte erst eine gültige Einteilung für die heute Anwesenden erstellen.'); return; }
+  if (open) {
+    docHideForOtherMode();
+    rt.groupShown = false; rt.pathActive = false; rt.presentationActive = false; rt.cameraActive = false; rt.youtubeActive = false; rt.qrActive = false; rt.webActive = false; rt.calculatorActive = false;
+    send('event', { name: 'hide' }); send('path-hide'); send('presentation-hide'); send('youtube-hide'); send('web-hide'); send('calculator-hide');
+    openBeamer();
+  }
+  rt.jigsawShown = true;
+  send('jigsaw', { data });
+  if (open) renderAll();
+}
+function hideJigsaw() { rt.jigsawShown = false; send('jigsaw-hide'); renderAll(); }
 
 /* ---------- Karten ---------- */
 function giveCard(studentId, type, note, show) {
@@ -2640,6 +2757,7 @@ function onDashMessage(msg, source) {
     if (rt.qrActive && activeClass()) send('event', { name: 'qr', data: { items: qrSelected(activeClass()) } });
     if (rt.pathActive) { const data = pathPayload(); if (data?.steps.length) send('path', { data }); }
     if (rt.page === 'gruppen' && rt.groupShown && activeClass()) showGroupsOnBeamer(activeClass());
+    if (rt.jigsawShown && activeClass()) showJigsawOnBeamer(activeClass());
   }
   if (msg.type === 'command') {
     if (msg.cmd === 'timer') timerToggle();
@@ -2655,6 +2773,7 @@ function onDashMessage(msg, source) {
     if (msg.cmd === 'path-hide') { rt.pathActive = false; renderAll(); }
     if (msg.cmd === 'calculator-hide') { rt.calculatorActive = false; renderAll(); }
     if (msg.cmd === 'groups-hide') { rt.groupShown = false; if (rt.page === 'gruppen') renderAll(); }
+    if (msg.cmd === 'jigsaw-hide') { rt.jigsawShown = false; if (rt.page === 'gruppen') renderAll(); }
   }
 }
 function openBeamer() {
@@ -3196,7 +3315,24 @@ function pageGruppen(c) {
     <section class="panel s7"><div class="panel-head"><h2>Aktuelle Einteilung</h2>${result.length ? `<span class="muted small">${result.length} Gruppen</span>` : ''}</div>
       ${result.length ? `<div class="group-grid">${result.map((ids, i) => `<div class="group-box"><h3>Gruppe ${i + 1}</h3><ul>${ids.map(id => `<li>${esc(names(id))}</li>`).join('')}</ul></div>`).join('')}</div>` : '<p class="muted">Noch keine Gruppen für heute gebildet. Nach Änderungen an der Anwesenheit bitte neu mischen.</p>'}
     </section>
-  </div>`;
+  </div>${pageJigsaw(c)}`;
+}
+
+function pageJigsaw(c) {
+  const j = c.jigsaw, homes = currentJigsaw(c), pool = presentStudents(c);
+  const name = id => { const s = c.students.find(x => x.id === id); return s ? fullName(s) : 'Entfernte Person'; };
+  const expert = homes ? j.topics.map((_, topic) => homes.flatMap((home, homeIndex) => home.filter(x => x.topic === topic).map(x => ({ ...x, homeIndex })))) : [];
+  const personOptions = homes ? homes.flatMap((home, homeIndex) => home.map(x => `<option value="${esc(x.id)}">${esc(name(x.id))} · Stammgruppe ${homeIndex + 1} · ${esc(j.topics[x.topic])}</option>`)).join('') : '';
+  return `<div class="grid jigsaw-section"><section class="panel s12"><div class="panel-head"><div><h2>Gruppenpuzzle</h2><p class="muted small">Stammgruppen lernen verschiedene Themen und geben ihr Expertenwissen anschließend weiter.</p></div><span class="muted small">${pool.length} heute anwesend</span></div>
+    <div class="jigsaw-setup"><label class="field"><span>Expertenthemen</span><select class="input" data-change="jigsaw-count">${[3,4,5,6].map(n => `<option value="${n}" ${j.topics.length === n ? 'selected' : ''}>${n} Themen</option>`).join('')}</select></label><div class="jigsaw-topics">${j.topics.map((title, i) => `<label class="field"><span class="jigsaw-dot topic-${i}"></span><span>Thema ${i + 1}</span><input class="input" type="text" maxlength="80" value="${esc(title)}" data-change="jigsaw-topic" data-index="${i}" placeholder="Thema ${i + 1}"></label>`).join('')}</div></div>
+    <p class="muted small">Jede Stammgruppe erhält alle Themen. Bei ungerader Zahl arbeiten einzelne Personen am selben Thema. Die Ausschlüsse oben gelten auch hier.</p>
+    <div class="row"><button class="btn primary" data-action="jigsaw-make" ${pool.length < j.topics.length ? 'disabled' : ''}>Stamm- und Expertengruppen bilden</button><button class="btn" data-action="jigsaw-show" ${homes ? '' : 'disabled'}>Am Beamer zeigen</button><button class="btn ghost" data-action="jigsaw-hide" ${rt.jigsawShown ? '' : 'disabled'}>Am Beamer ausblenden</button></div>
+    ${j.homes.length && !homes ? '<p class="jigsaw-warning" role="status">Die gespeicherte Einteilung passt nicht mehr zur heutigen Anwesenheit oder zu den Ausschlüssen. Bitte neu bilden.</p>' : ''}
+    ${homes ? `<div class="jigsaw-phase" role="group" aria-label="Phase am Beamer">${[['home','1 · Stammgruppen'],['expert','2 · Expertengruppen'],['return','3 · Zurück in Stammgruppen']].map(([value,label]) => `<button class="btn ${j.phase === value ? 'primary' : ''}" data-action="jigsaw-phase" data-phase="${value}" aria-pressed="${j.phase === value}">${label}</button>`).join('')}</div>
+      <div class="row"><button class="btn" data-action="timer-toggle" data-live="timer-toggle">${timerToggleLabel()}</button><button class="btn ghost" data-action="nav" data-page="timer">Timer einstellen</button></div>
+      <div class="jigsaw-results"><div><h3>Stammgruppen</h3><div class="group-grid">${homes.map((home, i) => `<div class="group-box"><h3>Stammgruppe ${i + 1}</h3><ul>${home.map(x => `<li>${esc(name(x.id))} <span class="jigsaw-tag topic-${x.topic}">${esc(j.topics[x.topic])}</span></li>`).join('')}</ul></div>`).join('')}</div></div><div><h3>Expertengruppen</h3><div class="group-grid">${expert.map((members, topic) => `<div class="group-box"><h3><span class="jigsaw-dot topic-${topic}"></span>${esc(j.topics[topic])}</h3><ul>${members.map(x => `<li>${esc(name(x.id))} <small class="muted">(Stammgruppe ${x.homeIndex + 1})</small></li>`).join('')}</ul></div>`).join('')}</div></div></div>
+      <div class="jigsaw-swap"><h3>Personen tauschen</h3><p class="muted small">Wähle zwei Personen mit demselben Expertenthema aus verschiedenen Stammgruppen. So bleiben alle Themen in jeder Stammgruppe vertreten.</p><div class="row"><select class="input" id="jigsawSwapA" aria-label="Erste Person"><option value="">Erste Person</option>${personOptions}</select><select class="input" id="jigsawSwapB" aria-label="Zweite Person"><option value="">Zweite Person</option>${personOptions}</select><button class="btn" data-action="jigsaw-swap">Tauschen</button></div></div>` : ''}
+  </section></div>`;
 }
 
 function presentationDocument(html) {
@@ -4265,6 +4401,7 @@ function applyUiTheme() { document.documentElement.dataset.ui = isDarkUi() ? 'da
 
 function renderAll() {
   const c = activeClass(), dark = isDarkUi();
+  if (rt.jigsawShown && !currentJigsaw(c)) { rt.jigsawShown = false; send('jigsaw-hide'); }
   applyUiTheme();
   $('#nav').innerHTML = PAGES.map(([id, label, ic]) => `<button data-action="nav" data-page="${id}" ${rt.page === id ? 'aria-current="page"' : ''}>${icon(ic)}<span>${label}</span></button>`).join('');
   $('#topbar').innerHTML = `
@@ -4547,6 +4684,21 @@ const actions = {
   'groups-make': () => makeGroups(activeClass()),
   'groups-show': () => showGroupsOnBeamer(activeClass(), true),
   'groups-hide': () => { rt.groupShown = false; send('event', { name: 'hide' }); renderAll(); },
+  'jigsaw-make': () => { const c = activeClass(); if (c) { if (rt.jigsawShown) hideJigsaw(); makeJigsaw(c); } },
+  'jigsaw-show': () => showJigsawOnBeamer(activeClass(), true),
+  'jigsaw-hide': hideJigsaw,
+  'jigsaw-phase': el => { const c = activeClass(), phase = el.dataset.phase; if (!c || !currentJigsaw(c) || !['home','expert','return'].includes(phase)) return; c.jigsaw.phase = phase; save(); renderAll(); if (rt.jigsawShown) showJigsawOnBeamer(c); },
+  'jigsaw-swap': () => {
+    const c = activeClass(), homes = currentJigsaw(c), a = $('#jigsawSwapA')?.value, b = $('#jigsawSwapB')?.value;
+    if (!homes || !a || !b || a === b) { toast('Wähle zwei verschiedene Personen aus.'); return; }
+    const ai = homes.findIndex(home => home.some(x => x.id === a)), bi = homes.findIndex(home => home.some(x => x.id === b));
+    if (ai < 0 || bi < 0 || ai === bi) { toast('Wähle Personen aus verschiedenen Stammgruppen.'); return; }
+    const ax = homes[ai].find(x => x.id === a), bx = homes[bi].find(x => x.id === b);
+    if (ax.topic !== bx.topic) { toast('Tauschen ist nur innerhalb desselben Expertenthemas möglich.'); return; }
+    ax.id = b; bx.id = a;
+    if (!currentJigsaw(c)) { ax.id = a; bx.id = b; toast('Dieser Tausch widerspricht einer Ausschlussregel.'); return; }
+    save(); renderAll(); if (rt.jigsawShown) showJigsawOnBeamer(c);
+  },
   'group-exclude': () => {
     const c = activeClass(), a = $('#groupA').value, b = $('#groupB').value;
     if (!a || !b || a === b) { toast('Wähle zwei verschiedene Personen.'); return; }
@@ -4716,11 +4868,13 @@ const changes = {
   'camera-mirror': el => { store.settings.camera.mirror = el.checked; save(); send('camera-prefs', { prefs: store.settings.camera }); },
   'presentation-tool-toggle': el => { if (!['showTimer','showPick'].includes(el.dataset.key)) return; store.settings.presentationTools[el.dataset.key] = el.checked; commit(); },
   'group-size': el => { const c = activeClass(); c.groups.size = clamp(Math.round(+el.value) || 4, 2, 30); c.groups.result = []; commit(); },
+  'jigsaw-count': el => { const c = activeClass(); if (!c) return; const count = clamp(Math.round(+el.value) || 4, 3, 6); c.jigsaw.topics = Array.from({ length: count }, (_, i) => c.jigsaw.topics[i] || `Thema ${i + 1}`); c.jigsaw.homes = []; c.jigsaw.date = null; if (rt.jigsawShown) { rt.jigsawShown = false; send('jigsaw-hide'); } commit(); },
+  'jigsaw-topic': el => { const c = activeClass(), i = Number(el.dataset.index); if (!c || !Number.isInteger(i) || i < 0 || i >= c.jigsaw.topics.length) return; c.jigsaw.topics[i] = el.value.trim().slice(0, 80) || `Thema ${i + 1}`; save(); if (rt.jigsawShown) showJigsawOnBeamer(c); renderAll(); },
   'vocab-edit': el => { const it = findVocab(el.dataset.id); if (it) { it[el.dataset.field] = el.value.trim(); save(); pushState(); } },
   'vocab-show': el => { activeClass().vocab.show = el.checked; save(); pushState(); },
   'vocab-lang': el => { activeClass().vocab.lang = el.value; commit(); },
   'vocab-email': el => { store.settings.vocabEmail = el.value.trim(); save(); },
-  'class-select': el => { store.activeClassId = el.value; rt.streakSec = 0; rt.recordAnnounced = false; rt.youtubeActive = false; rt.qrActive = false; rt.webActive = false; rt.pathActive = false; rt.calculatorActive = false; rt.pathEditStepId = null; rt.pathImport = null; send('youtube-hide'); send('web-hide'); send('path-hide'); send('calculator-hide'); send('event', { name: 'hide' }); $('#calculatorFrame').contentWindow?.postMessage({ app: 'ta-calculator', type: 'hydrate', data: activeClass()?.calculator || null }, '*'); commit(); },
+  'class-select': el => { store.activeClassId = el.value; rt.streakSec = 0; rt.recordAnnounced = false; rt.youtubeActive = false; rt.qrActive = false; rt.webActive = false; rt.pathActive = false; rt.calculatorActive = false; rt.jigsawShown = false; send('jigsaw-hide'); rt.pathEditStepId = null; rt.pathImport = null; send('youtube-hide'); send('web-hide'); send('path-hide'); send('calculator-hide'); send('event', { name: 'hide' }); $('#calculatorFrame').contentWindow?.postMessage({ app: 'ta-calculator', type: 'hydrate', data: activeClass()?.calculator || null }, '*'); commit(); },
   'pick-norepeat': el => { store.settings.pickNoRepeat = el.checked; commit(); },
   'set-bool': el => { store.settings[el.dataset.key] = el.checked; if (el.dataset.key === 'showStarsOnBeamer' && !el.checked) send('event', { name: 'stars-hide' }); commit(); },
   'noise-showlevel': el => { store.settings.noise.showLevel = el.checked; save(); pushState(); },
@@ -5065,6 +5219,11 @@ function beamerHTML() {
       <div class="bm-calc-work"><section class="bm-calc-card"><small>RECHNUNG</small><div class="bm-calc-formula" id="bmCalcExpression"></div></section><section class="bm-calc-card result"><small>ERGEBNIS</small><div class="bm-calc-formula" id="bmCalcResult"></div></section></div>
       <div class="bm-calc-history" id="bmCalcHistory" hidden></div>
     </div>
+    <div class="bm-jigsaw" id="bmJigsaw" hidden>
+      <button class="bm-presentation-exit" id="bmJigsawExit" type="button">Zur Beamer-Ansicht</button>
+      <header class="bm-jigsaw-head"><h1>Gruppenpuzzle</h1><span class="bm-jigsaw-phase" id="bmJigsawPhase"></span><button class="bm-jigsaw-timer" id="bmJigsawTimer" type="button" title="Timer starten oder pausieren" hidden></button></header>
+      <div class="bm-jigsaw-groups" id="bmJigsawGroups"></div>
+    </div>
     <div class="bm-presentation-tools" id="bmPresentationTools" role="toolbar" aria-label="Präsentationshilfen" hidden><button type="button" id="bmPresentationTimerButton">Timer</button><button type="button" id="bmPresentationPickButton">Zufall</button></div>
     <div class="bm-presentation-timer" id="bmPresentationTimer" hidden><span id="bmPresentationTimerDigits"></span><small id="bmPresentationTimerLabel"></small></div>
     <div class="bm-presentation-pick" id="bmPresentationPick" role="status" aria-live="polite" hidden><span>Du bist dran</span><strong id="bmPresentationPickName"></strong></div>
@@ -5186,6 +5345,15 @@ function fitCalculatorFormulas() {
   }
 }
 function hideCalculator() { $('#bmCalculator').hidden = true; }
+function showJigsawBeamer(data) {
+  if (!data || !Array.isArray(data.groups)) return;
+  const phaseLabel = { home: '1 · Stammgruppen', expert: '2 · Expertengruppen', return: '3 · Austausch in Stammgruppen' };
+  $('#bmJigsawPhase').textContent = phaseLabel[data.phase] || phaseLabel.home;
+  $('#bmJigsawGroups').innerHTML = data.groups.map(g => `<section class="bm-jigsaw-card"><h2>${g.topic === undefined ? '' : `<span class="jigsaw-dot topic-${g.topic}"></span>`}${esc(g.title)}</h2><ul>${g.members.map(m => `<li><span>${esc(m.name)}</span>${m.topic === undefined ? `<small>${esc(m.detail)}</small>` : `<span class="jigsaw-tag topic-${m.topic}">${esc(m.detail)}</span>`}</li>`).join('')}</ul></section>`).join('');
+  $('#bmJigsaw').hidden = false;
+  beamerTick();
+}
+function hideJigsawBeamer() { $('#bmJigsaw').hidden = true; }
 function showYoutube(url) {
   if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(url)) return;
   const frame = $('#bmYoutubeFrame');
@@ -5404,6 +5572,9 @@ function beamerTick() {
   $('#bmDate').textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   const root = $('#bm'), t = B.st && B.st.timer, on = !!t && t.state !== 'idle';
+  const jigsawTimer = $('#bmJigsawTimer');
+  jigsawTimer.hidden = !on;
+  if (on) jigsawTimer.textContent = `${t.state === 'paused' ? 'Pausiert · ' : ''}${fmtDur(timerRemaining(t))}`;
   root.classList.toggle('timer-on', on);
   if (on) {
     const rem = timerRemaining(t);
@@ -5601,6 +5772,10 @@ function initBeamer() {
   peerWin = window.opener || null;
   listen((msg, source) => {
     if (source && !peerWin) peerWin = source;
+    if (!$('#bmJigsaw').hidden && (['presentation', 'youtube', 'web', 'path', 'doc-show', 'calculator'].includes(msg.type) || (msg.type === 'event' && ['groups', 'qr'].includes(msg.name)))) {
+      hideJigsawBeamer();
+      send('command', { cmd: 'jigsaw-hide' });
+    }
     if (msg.type === 'state') {
       if (msg.state?.documentCamera?.active) B.docOwner = msg.session || null;
       if (B.docOwner && msg.session !== B.docOwner) return;
@@ -5624,6 +5799,8 @@ function initBeamer() {
     else if (msg.type === 'path-hide') hidePathOnBeamer();
     else if (msg.type === 'calculator') showCalculator(msg.data, msg.historyVisible);
     else if (msg.type === 'calculator-hide') hideCalculator();
+    else if (msg.type === 'jigsaw') showJigsawBeamer(msg.data);
+    else if (msg.type === 'jigsaw-hide') hideJigsawBeamer();
     else if (msg.type === 'doc-show') { B.docOwner = msg.session || null; showDocument(msg.mode); }
     else if (msg.type === 'doc-hide') { if (!B.docOwner || msg.session === B.docOwner) { hideDocument(); B.docOwner = null; } }
     else if (msg.type === 'doc-frame') { if (!B.docOwner || msg.session === B.docOwner) documentFrame(msg.data); }
@@ -5639,6 +5816,8 @@ function initBeamer() {
   $('#bmWebExit').addEventListener('click', () => { hideWeb(); send('command', { cmd: 'web-hide' }); });
   $('#bmPathExit').addEventListener('click', () => { hidePathOnBeamer(); send('command', { cmd: 'path-hide' }); });
   $('#bmCalculatorExit').addEventListener('click', () => { hideCalculator(); send('command', { cmd: 'calculator-hide' }); });
+  $('#bmJigsawExit').addEventListener('click', () => { hideJigsawBeamer(); send('command', { cmd: 'jigsaw-hide' }); });
+  $('#bmJigsawTimer').addEventListener('click', () => send('command', { cmd: 'timer' }));
   window.addEventListener('resize', () => { if (!$('#bmCalculator').hidden) requestAnimationFrame(fitCalculatorFormulas); });
   $('#bmDocumentExit').addEventListener('click', () => { hideDocument(); send('command', { cmd: 'doc-hide' }); });
   $('#bmDocumentFullscreen').addEventListener('click', toggleFullscreen);
