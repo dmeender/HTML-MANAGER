@@ -167,18 +167,24 @@ p { margin: 0 0 10px; }
 .bm-calc-history[hidden] { display: none; }
 .bm-calc-history article { min-width: 0; overflow: hidden; padding: 1.1vh 1vw; border-radius: 1vw; background: #263b51; font-size: clamp(16px, 1.55vw, 30px); }
 .bm-calc-history article div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bm-jigsaw { position: fixed; inset: 0; z-index: 36; display: flex; flex-direction: column; gap: 2vh; padding: 3vh 3vw; background: #101b2b; color: #f6f8fc; }
-.bm-jigsaw-head { display: flex; align-items: center; gap: 2vw; padding-right: 17vw; }
-.bm-jigsaw-head h1 { margin: 0; font-size: clamp(29px, 3.5vw, 58px); }
-.bm-jigsaw-phase { padding: .4em .8em; border: 1px solid #718da8; border-radius: 999px; font-size: clamp(17px, 1.7vw, 29px); }
-.bm-jigsaw-timer { margin-left: auto; padding: .3em .65em; border: 1px solid #b9d1e2; border-radius: 10px; background: #263b51; color: white; font-size: clamp(20px, 2.4vw, 42px); font-weight: 800; }
-.bm-jigsaw-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24vw, 320px), 1fr)); gap: 1.3vw; overflow: auto; min-height: 0; flex: 1; align-content: start; }
-.bm-jigsaw-card { min-width: 0; padding: 1.5vw; border: 2px solid #55718b; border-radius: 1.3vw; background: #1b2a3b; }
-.bm-jigsaw-card h2 { margin: 0 0 1vw; font-size: clamp(22px, 2.4vw, 40px); }
+#bm.jigsaw-mode > :not(#bmJigsaw) { display: none !important; }
+.bm-jigsaw { position: fixed; inset: 0; z-index: 36; display: flex; flex-direction: column; gap: 1.5vh; padding: 2.3vh 2.5vw; background: #101b2b; color: #f6f8fc; }
+.bm-jigsaw-head { display: flex; align-items: center; gap: 1.5vw; min-height: 6vh; padding-right: 16vw; }
+.bm-jigsaw-head h1 { margin: 0; font-size: clamp(24px, 2.7vw, 46px); white-space: nowrap; }
+.bm-jigsaw-phase { padding: .35em .7em; border: 1px solid #718da8; border-radius: 999px; font-size: clamp(17px, 1.6vw, 28px); white-space: nowrap; }
+.bm-jigsaw-timer { margin-left: auto; padding: .28em .55em; border: 1px solid #b9d1e2; border-radius: 10px; background: #263b51; color: white; font-size: clamp(18px, 2vw, 34px); font-weight: 800; }
+.bm-jigsaw-groups { display: grid; grid-template-columns: repeat(var(--jigsaw-cols, 3), minmax(0, 1fr)); grid-template-rows: repeat(var(--jigsaw-rows, 2), minmax(0, 1fr)); gap: 1.2vw; min-height: 0; flex: 1; overflow: hidden; }
+.bm-jigsaw-card { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 1.2vw; border: 2px solid #55718b; border-radius: 1.2vw; background: #1b2a3b; overflow: hidden; }
+.bm-jigsaw-card h2 { margin: 0 0 .45em; font-size: 1.2em; line-height: 1.12; }
 .bm-jigsaw-card ul { margin: 0; padding: 0; list-style: none; }
-.bm-jigsaw-card li { display: flex; justify-content: space-between; align-items: baseline; gap: .7em; margin: .55em 0; font-size: clamp(17px, 1.9vw, 32px); }
-.bm-jigsaw-card li small { flex: 0 1 auto; color: #c3d4e4; font-size: .64em; text-align: right; }
-.bm-jigsaw-card .jigsaw-tag { flex: 0 1 auto; font-size: .57em; white-space: normal; text-align: right; }
+.bm-jigsaw-card li { display: flex; justify-content: space-between; align-items: baseline; gap: .5em; margin: .23em 0; font-size: 1em; line-height: 1.17; }
+.bm-jigsaw-card li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.bm-jigsaw-card li small { flex: 0 1 auto; color: #c3d4e4; font-size: .66em; text-align: right; }
+.bm-jigsaw-card .jigsaw-tag { flex: 0 1 auto; font-size: .6em; white-space: normal; text-align: right; }
+.bm-jigsaw-controls { display: flex; align-items: center; justify-content: center; gap: 1vw; min-height: 6vh; }
+.bm-jigsaw-controls button { border: 1px solid #718da8; border-radius: 9px; padding: .45em .8em; background: #263b51; color: #f6f8fc; font-size: clamp(16px, 1.5vw, 26px); font-weight: 700; cursor: pointer; }
+.bm-jigsaw-controls button:disabled { opacity: .35; cursor: default; }
+.bm-jigsaw-controls span { font-size: clamp(15px, 1.4vw, 24px); }
 .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; }
 .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
 .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; min-width: 0; box-shadow: var(--shadow); }
@@ -1802,7 +1808,7 @@ const IS_BEAMER = location.hash === '#beamer';
 // also dort kein Speichern, kein Mikrofon, keine Wörterbuch-Abfrage, nur der Hinweis zum Herunterladen.
 const HOSTED = /(^|\.)classtiles\.de$|^classtiles-labs\.github\.io$/.test(location.hostname);
 const ROLE = IS_BEAMER ? 'beamer' : 'dash';
-const APP_BUILD = 'jigsaw-2026-12-06-35';
+const APP_BUILD = 'jigsaw-board-2026-12-06-36';
 window.__taBuild = APP_BUILD;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1971,7 +1977,7 @@ function newReward() {
   return { total: 0, progressSec: 0, bestStreakSec: 0, weeks: {}, goal: { target: 20, reward: '', base: 0, reachedAt: null } };
 }
 function newClass(name) {
-  return { id: uid(), name: name.trim() || 'Neue Klasse', students: [], reward: newReward(), pick: { drawn: [], history: [] }, groups: { size: 4, exclusions: [], result: [], resultDate: null }, jigsaw: { topics: ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4'], homes: [], date: null, phase: 'home' }, qr: { items: [] }, paths: { items: [], selectedId: null }, calculator: { expression: '', result: '', angle: 'DEG', format: 'BRUCH', history: [], memory: '', lastAnswer: '' }, web: { url: '', title: '' }, youtubeUrl: '', youtube: { collections: [], selectedId: null, currentId: null }, vocab: { lang: 'en', show: true, items: [] } };
+  return { id: uid(), name: name.trim() || 'Neue Klasse', students: [], reward: newReward(), pick: { drawn: [], history: [] }, groups: { size: 4, exclusions: [], result: [], resultDate: null }, jigsaw: { topics: ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4'], homes: [], date: null, phase: 'expert', page: 0, flowVersion: 2 }, qr: { items: [] }, paths: { items: [], selectedId: null }, calculator: { expression: '', result: '', angle: 'DEG', format: 'BRUCH', history: [], memory: '', lastAnswer: '' }, web: { url: '', title: '' }, youtubeUrl: '', youtube: { collections: [], selectedId: null, currentId: null }, vocab: { lang: 'en', show: true, items: [] } };
 }
 function migrate(d) {
   d = d && typeof d === 'object' ? d : {};
@@ -1998,7 +2004,9 @@ function migrate(d) {
       topics: (Array.isArray(puzzle.topics) ? puzzle.topics : ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4']).slice(0, 6).map((title, i) => String(title || `Thema ${i + 1}`).slice(0, 80)),
       homes: (Array.isArray(puzzle.homes) ? puzzle.homes : []).map(group => Array.isArray(group) ? group.filter(x => x && c.students.some(s => s.id === x.id)).map(x => ({ id: String(x.id), topic: Math.max(0, Math.round(+x.topic) || 0) })) : []),
       date: typeof puzzle.date === 'string' ? puzzle.date : null,
-      phase: ['home', 'expert', 'return'].includes(puzzle.phase) ? puzzle.phase : 'home',
+      phase: puzzle.phase === 'return' || (puzzle.flowVersion === 2 && puzzle.phase === 'home') ? 'home' : 'expert',
+      page: Math.max(0, Math.round(+puzzle.page) || 0),
+      flowVersion: 2,
     };
     if (c.jigsaw.topics.length < 3) c.jigsaw.topics = ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4'];
     c.qr = c.qr && typeof c.qr === 'object' ? c.qr : {};
@@ -2412,7 +2420,8 @@ function makeJigsaw(c) {
     return rows;
   });
   c.jigsaw.date = todayKey();
-  c.jigsaw.phase = 'home';
+  c.jigsaw.phase = 'expert';
+  c.jigsaw.page = 0;
   save(); renderAll();
 }
 function jigsawPayload(c) {
@@ -2423,7 +2432,15 @@ function jigsawPayload(c) {
   const groups = phase === 'expert'
     ? c.jigsaw.topics.map((title, topic) => ({ title, topic, members: homes.flatMap((home, homeIndex) => home.filter(x => x.topic === topic).map(x => ({ name: name(x.id), detail: `Stammgruppe ${homeIndex + 1}` }))) }))
     : homes.map((home, i) => ({ title: `Stammgruppe ${i + 1}`, members: home.map(x => ({ name: name(x.id), detail: c.jigsaw.topics[x.topic], topic: x.topic })) }));
-  return { phase, groups, count: c.jigsaw.topics.length };
+  const pageSize = 6, totalPages = Math.max(1, Math.ceil(groups.length / pageSize));
+  c.jigsaw.page = clamp(c.jigsaw.page || 0, 0, totalPages - 1);
+  return { phase, groups: groups.slice(c.jigsaw.page * pageSize, (c.jigsaw.page + 1) * pageSize), count: c.jigsaw.topics.length, page: c.jigsaw.page, totalPages, totalGroups: groups.length };
+}
+function jigsawSetPage(c, delta) {
+  if (!c || !currentJigsaw(c)) return;
+  const total = Math.max(1, Math.ceil((c.jigsaw.phase === 'expert' ? c.jigsaw.topics.length : c.jigsaw.homes.length) / 6));
+  c.jigsaw.page = clamp((c.jigsaw.page || 0) + delta, 0, total - 1);
+  save(); renderAll(); if (rt.jigsawShown) showJigsawOnBeamer(c);
 }
 function showJigsawOnBeamer(c, open = false) {
   const data = jigsawPayload(c);
@@ -2774,6 +2791,8 @@ function onDashMessage(msg, source) {
     if (msg.cmd === 'calculator-hide') { rt.calculatorActive = false; renderAll(); }
     if (msg.cmd === 'groups-hide') { rt.groupShown = false; if (rt.page === 'gruppen') renderAll(); }
     if (msg.cmd === 'jigsaw-hide') { rt.jigsawShown = false; if (rt.page === 'gruppen') renderAll(); }
+    if (msg.cmd === 'jigsaw-page' && rt.jigsawShown) jigsawSetPage(activeClass(), Number(msg.dir) || 0);
+    if (msg.cmd === 'jigsaw-next-phase' && rt.jigsawShown) { const c = activeClass(); if (c && currentJigsaw(c)) { c.jigsaw.phase = c.jigsaw.phase === 'expert' ? 'home' : 'expert'; c.jigsaw.page = 0; save(); renderAll(); showJigsawOnBeamer(c); } }
   }
 }
 function openBeamer() {
@@ -3320,17 +3339,19 @@ function pageGruppen(c) {
 
 function pageJigsaw(c) {
   const j = c.jigsaw, homes = currentJigsaw(c), pool = presentStudents(c);
+  const pageCount = homes ? Math.max(1, Math.ceil((j.phase === 'expert' ? j.topics.length : homes.length) / 6)) : 1;
   const name = id => { const s = c.students.find(x => x.id === id); return s ? fullName(s) : 'Entfernte Person'; };
   const expert = homes ? j.topics.map((_, topic) => homes.flatMap((home, homeIndex) => home.filter(x => x.topic === topic).map(x => ({ ...x, homeIndex })))) : [];
   const personOptions = homes ? homes.flatMap((home, homeIndex) => home.map(x => `<option value="${esc(x.id)}">${esc(name(x.id))} · Stammgruppe ${homeIndex + 1} · ${esc(j.topics[x.topic])}</option>`)).join('') : '';
-  return `<div class="grid jigsaw-section"><section class="panel s12"><div class="panel-head"><div><h2>Gruppenpuzzle</h2><p class="muted small">Stammgruppen lernen verschiedene Themen und geben ihr Expertenwissen anschließend weiter.</p></div><span class="muted small">${pool.length} heute anwesend</span></div>
+  return `<div class="grid jigsaw-section"><section class="panel s12"><div class="panel-head"><div><h2>Gruppenpuzzle</h2><p class="muted small">Zuerst arbeiten die Expertengruppen an ihren Themen. Danach erklären sie das Gelernte in den Stammgruppen.</p></div><span class="muted small">${pool.length} heute anwesend</span></div>
     <div class="jigsaw-setup"><label class="field"><span>Expertenthemen</span><select class="input" data-change="jigsaw-count">${[3,4,5,6].map(n => `<option value="${n}" ${j.topics.length === n ? 'selected' : ''}>${n} Themen</option>`).join('')}</select></label><div class="jigsaw-topics">${j.topics.map((title, i) => `<label class="field"><span class="jigsaw-dot topic-${i}"></span><span>Thema ${i + 1}</span><input class="input" type="text" maxlength="80" value="${esc(title)}" data-change="jigsaw-topic" data-index="${i}" placeholder="Thema ${i + 1}"></label>`).join('')}</div></div>
     <p class="muted small">Jede Stammgruppe erhält alle Themen. Bei ungerader Zahl arbeiten einzelne Personen am selben Thema. Die Ausschlüsse oben gelten auch hier.</p>
     <div class="row"><button class="btn primary" data-action="jigsaw-make" ${pool.length < j.topics.length ? 'disabled' : ''}>Stamm- und Expertengruppen bilden</button><button class="btn" data-action="jigsaw-show" ${homes ? '' : 'disabled'}>Am Beamer zeigen</button><button class="btn ghost" data-action="jigsaw-hide" ${rt.jigsawShown ? '' : 'disabled'}>Am Beamer ausblenden</button></div>
     ${j.homes.length && !homes ? '<p class="jigsaw-warning" role="status">Die gespeicherte Einteilung passt nicht mehr zur heutigen Anwesenheit oder zu den Ausschlüssen. Bitte neu bilden.</p>' : ''}
-    ${homes ? `<div class="jigsaw-phase" role="group" aria-label="Phase am Beamer">${[['home','1 · Stammgruppen'],['expert','2 · Expertengruppen'],['return','3 · Zurück in Stammgruppen']].map(([value,label]) => `<button class="btn ${j.phase === value ? 'primary' : ''}" data-action="jigsaw-phase" data-phase="${value}" aria-pressed="${j.phase === value}">${label}</button>`).join('')}</div>
+    ${homes ? `<div class="jigsaw-phase" role="group" aria-label="Phase am Beamer">${[['expert','1 · Expertengruppen'],['home','2 · Stammgruppen']].map(([value,label]) => `<button class="btn ${j.phase === value ? 'primary' : ''}" data-action="jigsaw-phase" data-phase="${value}" aria-pressed="${j.phase === value}">${label}</button>`).join('')}</div>
+      ${pageCount > 1 ? `<div class="row"><button class="btn" data-action="jigsaw-page" data-dir="-1" ${j.page <= 0 ? 'disabled' : ''}>← Vorherige Gruppen</button><span class="muted">Seite ${Math.min(j.page + 1, pageCount)} von ${pageCount}</span><button class="btn" data-action="jigsaw-page" data-dir="1" ${j.page >= pageCount - 1 ? 'disabled' : ''}>Weitere Gruppen →</button></div>` : ''}
       <div class="row"><button class="btn" data-action="timer-toggle" data-live="timer-toggle">${timerToggleLabel()}</button><button class="btn ghost" data-action="nav" data-page="timer">Timer einstellen</button></div>
-      <div class="jigsaw-results"><div><h3>Stammgruppen</h3><div class="group-grid">${homes.map((home, i) => `<div class="group-box"><h3>Stammgruppe ${i + 1}</h3><ul>${home.map(x => `<li>${esc(name(x.id))} <span class="jigsaw-tag topic-${x.topic}">${esc(j.topics[x.topic])}</span></li>`).join('')}</ul></div>`).join('')}</div></div><div><h3>Expertengruppen</h3><div class="group-grid">${expert.map((members, topic) => `<div class="group-box"><h3><span class="jigsaw-dot topic-${topic}"></span>${esc(j.topics[topic])}</h3><ul>${members.map(x => `<li>${esc(name(x.id))} <small class="muted">(Stammgruppe ${x.homeIndex + 1})</small></li>`).join('')}</ul></div>`).join('')}</div></div></div>
+      <div class="jigsaw-results"><div><h3>Expertengruppen</h3><div class="group-grid">${expert.map((members, topic) => `<div class="group-box"><h3><span class="jigsaw-dot topic-${topic}"></span>${esc(j.topics[topic])}</h3><ul>${members.map(x => `<li>${esc(name(x.id))} <small class="muted">(Stammgruppe ${x.homeIndex + 1})</small></li>`).join('')}</ul></div>`).join('')}</div></div><div><h3>Stammgruppen</h3><div class="group-grid">${homes.map((home, i) => `<div class="group-box"><h3>Stammgruppe ${i + 1}</h3><ul>${home.map(x => `<li>${esc(name(x.id))} <span class="jigsaw-tag topic-${x.topic}">${esc(j.topics[x.topic])}</span></li>`).join('')}</ul></div>`).join('')}</div></div></div>
       <div class="jigsaw-swap"><h3>Personen tauschen</h3><p class="muted small">Wähle zwei Personen mit demselben Expertenthema aus verschiedenen Stammgruppen. So bleiben alle Themen in jeder Stammgruppe vertreten.</p><div class="row"><select class="input" id="jigsawSwapA" aria-label="Erste Person"><option value="">Erste Person</option>${personOptions}</select><select class="input" id="jigsawSwapB" aria-label="Zweite Person"><option value="">Zweite Person</option>${personOptions}</select><button class="btn" data-action="jigsaw-swap">Tauschen</button></div></div>` : ''}
   </section></div>`;
 }
@@ -4687,7 +4708,8 @@ const actions = {
   'jigsaw-make': () => { const c = activeClass(); if (c) { if (rt.jigsawShown) hideJigsaw(); makeJigsaw(c); } },
   'jigsaw-show': () => showJigsawOnBeamer(activeClass(), true),
   'jigsaw-hide': hideJigsaw,
-  'jigsaw-phase': el => { const c = activeClass(), phase = el.dataset.phase; if (!c || !currentJigsaw(c) || !['home','expert','return'].includes(phase)) return; c.jigsaw.phase = phase; save(); renderAll(); if (rt.jigsawShown) showJigsawOnBeamer(c); },
+  'jigsaw-phase': el => { const c = activeClass(), phase = el.dataset.phase; if (!c || !currentJigsaw(c) || !['home','expert'].includes(phase)) return; c.jigsaw.phase = phase; c.jigsaw.page = 0; save(); renderAll(); if (rt.jigsawShown) showJigsawOnBeamer(c); },
+  'jigsaw-page': el => jigsawSetPage(activeClass(), Number(el.dataset.dir) || 0),
   'jigsaw-swap': () => {
     const c = activeClass(), homes = currentJigsaw(c), a = $('#jigsawSwapA')?.value, b = $('#jigsawSwapB')?.value;
     if (!homes || !a || !b || a === b) { toast('Wähle zwei verschiedene Personen aus.'); return; }
@@ -5223,6 +5245,7 @@ function beamerHTML() {
       <button class="bm-presentation-exit" id="bmJigsawExit" type="button">Zur Beamer-Ansicht</button>
       <header class="bm-jigsaw-head"><h1>Gruppenpuzzle</h1><span class="bm-jigsaw-phase" id="bmJigsawPhase"></span><button class="bm-jigsaw-timer" id="bmJigsawTimer" type="button" title="Timer starten oder pausieren" hidden></button></header>
       <div class="bm-jigsaw-groups" id="bmJigsawGroups"></div>
+      <footer class="bm-jigsaw-controls"><button id="bmJigsawPrev" type="button">← Vorherige</button><span id="bmJigsawPage">Seite 1 von 1</span><button id="bmJigsawNext" type="button">Weitere →</button><button id="bmJigsawNextPhase" type="button">Zu den Stammgruppen →</button></footer>
     </div>
     <div class="bm-presentation-tools" id="bmPresentationTools" role="toolbar" aria-label="Präsentationshilfen" hidden><button type="button" id="bmPresentationTimerButton">Timer</button><button type="button" id="bmPresentationPickButton">Zufall</button></div>
     <div class="bm-presentation-timer" id="bmPresentationTimer" hidden><span id="bmPresentationTimerDigits"></span><small id="bmPresentationTimerLabel"></small></div>
@@ -5347,13 +5370,33 @@ function fitCalculatorFormulas() {
 function hideCalculator() { $('#bmCalculator').hidden = true; }
 function showJigsawBeamer(data) {
   if (!data || !Array.isArray(data.groups)) return;
-  const phaseLabel = { home: '1 · Stammgruppen', expert: '2 · Expertengruppen', return: '3 · Austausch in Stammgruppen' };
+  const phaseLabel = { expert: '1 · Expertengruppen', home: '2 · Stammgruppen' };
   $('#bmJigsawPhase').textContent = phaseLabel[data.phase] || phaseLabel.home;
-  $('#bmJigsawGroups').innerHTML = data.groups.map(g => `<section class="bm-jigsaw-card"><h2>${g.topic === undefined ? '' : `<span class="jigsaw-dot topic-${g.topic}"></span>`}${esc(g.title)}</h2><ul>${g.members.map(m => `<li><span>${esc(m.name)}</span>${m.topic === undefined ? `<small>${esc(m.detail)}</small>` : `<span class="jigsaw-tag topic-${m.topic}">${esc(m.detail)}</span>`}</li>`).join('')}</ul></section>`).join('');
+  const grid = $('#bmJigsawGroups'), count = data.groups.length;
+  grid.style.setProperty('--jigsaw-cols', count <= 3 ? Math.max(1, count) : count === 4 ? 2 : 3);
+  grid.style.setProperty('--jigsaw-rows', count <= 3 ? 1 : 2);
+  grid.innerHTML = data.groups.map(g => `<section class="bm-jigsaw-card"><h2>${g.topic === undefined ? '' : `<span class="jigsaw-dot topic-${g.topic}"></span>`}${esc(g.title)}</h2><ul>${g.members.map(m => `<li><span>${esc(m.name)}</span>${m.topic === undefined ? `<small>${esc(m.detail)}</small>` : `<span class="jigsaw-tag topic-${m.topic}">${esc(m.detail)}</span>`}</li>`).join('')}</ul></section>`).join('');
+  const paged = data.totalPages > 1;
+  $('#bmJigsawPrev').hidden = !paged; $('#bmJigsawNext').hidden = !paged; $('#bmJigsawPage').hidden = !paged;
+  $('#bmJigsawPrev').disabled = data.page <= 0; $('#bmJigsawNext').disabled = data.page >= data.totalPages - 1;
+  $('#bmJigsawPage').textContent = `Seite ${data.page + 1} von ${data.totalPages} · ${data.totalGroups} Gruppen`;
+  $('#bmJigsawNextPhase').textContent = data.phase === 'expert' ? 'Zu den Stammgruppen →' : '← Zu den Expertengruppen';
   $('#bmJigsaw').hidden = false;
+  $('#bm').classList.add('jigsaw-mode');
+  requestAnimationFrame(fitJigsawCards);
   beamerTick();
 }
-function hideJigsawBeamer() { $('#bmJigsaw').hidden = true; }
+function fitJigsawCards() {
+  for (const card of $$('#bmJigsawGroups .bm-jigsaw-card')) {
+    let size = Math.min(29, Math.max(19, innerWidth * .019));
+    card.style.fontSize = size + 'px';
+    while (size > 14 && (card.scrollHeight > card.clientHeight + 2 || card.scrollWidth > card.clientWidth + 2)) {
+      size -= 1;
+      card.style.fontSize = size + 'px';
+    }
+  }
+}
+function hideJigsawBeamer() { $('#bmJigsaw').hidden = true; $('#bm').classList.remove('jigsaw-mode'); }
 function showYoutube(url) {
   if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(url)) return;
   const frame = $('#bmYoutubeFrame');
@@ -5818,7 +5861,10 @@ function initBeamer() {
   $('#bmCalculatorExit').addEventListener('click', () => { hideCalculator(); send('command', { cmd: 'calculator-hide' }); });
   $('#bmJigsawExit').addEventListener('click', () => { hideJigsawBeamer(); send('command', { cmd: 'jigsaw-hide' }); });
   $('#bmJigsawTimer').addEventListener('click', () => send('command', { cmd: 'timer' }));
-  window.addEventListener('resize', () => { if (!$('#bmCalculator').hidden) requestAnimationFrame(fitCalculatorFormulas); });
+  $('#bmJigsawPrev').addEventListener('click', () => send('command', { cmd: 'jigsaw-page', dir: -1 }));
+  $('#bmJigsawNext').addEventListener('click', () => send('command', { cmd: 'jigsaw-page', dir: 1 }));
+  $('#bmJigsawNextPhase').addEventListener('click', () => send('command', { cmd: 'jigsaw-next-phase' }));
+  window.addEventListener('resize', () => { if (!$('#bmCalculator').hidden) requestAnimationFrame(fitCalculatorFormulas); if (!$('#bmJigsaw').hidden) requestAnimationFrame(fitJigsawCards); });
   $('#bmDocumentExit').addEventListener('click', () => { hideDocument(); send('command', { cmd: 'doc-hide' }); });
   $('#bmDocumentFullscreen').addEventListener('click', toggleFullscreen);
   $('#bmWebExternal').addEventListener('click', e => {
@@ -5848,6 +5894,7 @@ function initBeamer() {
   document.addEventListener('mousemove', wake);
   wake();
   document.addEventListener('keydown', e => {
+    if (!$('#bmJigsaw').hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); send('command', { cmd: 'jigsaw-page', dir: e.key === 'ArrowLeft' ? -1 : 1 }); return; }
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
     else if (e.key === 'Escape') hideOverlay();
     else if (e.key === ' ') { e.preventDefault(); send('command', { cmd: 'timer' }); }
