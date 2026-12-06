@@ -1808,7 +1808,7 @@ const IS_BEAMER = location.hash === '#beamer';
 // also dort kein Speichern, kein Mikrofon, keine Wörterbuch-Abfrage, nur der Hinweis zum Herunterladen.
 const HOSTED = /(^|\.)classtiles\.de$|^classtiles-labs\.github\.io$/.test(location.hostname);
 const ROLE = IS_BEAMER ? 'beamer' : 'dash';
-const APP_BUILD = 'jigsaw-board-2026-12-06-36';
+const APP_BUILD = 'jigsaw-expert-limit-2026-12-06-37';
 window.__taBuild = APP_BUILD;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1977,7 +1977,7 @@ function newReward() {
   return { total: 0, progressSec: 0, bestStreakSec: 0, weeks: {}, goal: { target: 20, reward: '', base: 0, reachedAt: null } };
 }
 function newClass(name) {
-  return { id: uid(), name: name.trim() || 'Neue Klasse', students: [], reward: newReward(), pick: { drawn: [], history: [] }, groups: { size: 4, exclusions: [], result: [], resultDate: null }, jigsaw: { topics: ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4'], homes: [], date: null, phase: 'expert', page: 0, flowVersion: 2 }, qr: { items: [] }, paths: { items: [], selectedId: null }, calculator: { expression: '', result: '', angle: 'DEG', format: 'BRUCH', history: [], memory: '', lastAnswer: '' }, web: { url: '', title: '' }, youtubeUrl: '', youtube: { collections: [], selectedId: null, currentId: null }, vocab: { lang: 'en', show: true, items: [] } };
+  return { id: uid(), name: name.trim() || 'Neue Klasse', students: [], reward: newReward(), pick: { drawn: [], history: [] }, groups: { size: 4, exclusions: [], result: [], resultDate: null }, jigsaw: { topics: ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4'], homes: [], date: null, phase: 'expert', page: 0, flowVersion: 2, maxExpertSize: 6, expertSlots: {} }, qr: { items: [] }, paths: { items: [], selectedId: null }, calculator: { expression: '', result: '', angle: 'DEG', format: 'BRUCH', history: [], memory: '', lastAnswer: '' }, web: { url: '', title: '' }, youtubeUrl: '', youtube: { collections: [], selectedId: null, currentId: null }, vocab: { lang: 'en', show: true, items: [] } };
 }
 function migrate(d) {
   d = d && typeof d === 'object' ? d : {};
@@ -2007,8 +2007,11 @@ function migrate(d) {
       phase: puzzle.phase === 'return' || (puzzle.flowVersion === 2 && puzzle.phase === 'home') ? 'home' : 'expert',
       page: Math.max(0, Math.round(+puzzle.page) || 0),
       flowVersion: 2,
+      maxExpertSize: clamp(Math.round(+puzzle.maxExpertSize) || 6, 2, 12),
+      expertSlots: puzzle.expertSlots && typeof puzzle.expertSlots === 'object' && !Array.isArray(puzzle.expertSlots) ? Object.fromEntries(Object.entries(puzzle.expertSlots).filter(([id, slot]) => c.students.some(s => s.id === id) && Number.isInteger(slot) && slot >= 0)) : {},
     };
     if (c.jigsaw.topics.length < 3) c.jigsaw.topics = ['Thema 1', 'Thema 2', 'Thema 3', 'Thema 4'];
+    if (c.jigsaw.homes.length && !jigsawExpertSlotsValid(c)) rebalanceExpertSlots(c);
     c.qr = c.qr && typeof c.qr === 'object' ? c.qr : {};
     if (!Array.isArray(c.qr.items)) c.qr.items = normalizeQrLink(String(c.qr.url || '')) ? [{ id: uid(), url: normalizeQrLink(String(c.qr.url)), label: String(c.qr.label || '').slice(0, 100), selected: true }] : [];
     c.qr.items = c.qr.items.filter(i => i && normalizeQrLink(String(i.url || ''))).map(i => ({ id: String(i.id || uid()), url: normalizeQrLink(String(i.url)), label: String(i.label || '').slice(0, 100), selected: !!i.selected }));
@@ -2381,7 +2384,46 @@ function currentJigsaw(c) {
     if (new Set(home.map(x => x.topic)).size !== topics) return null;
     for (let i = 0; i < home.length; i++) for (let j = i + 1; j < home.length; j++) if (blocked.has([home[i].id, home[j].id].sort().join('|'))) return null;
   }
+  if (!jigsawExpertSlotsValid(c)) return null;
   return c.jigsaw.homes;
+}
+function jigsawExpertSlotsValid(c) {
+  const max = c.jigsaw.maxExpertSize, slots = c.jigsaw.expertSlots || {};
+  if (!Number.isInteger(max) || max < 2 || max > 12) return false;
+  for (let topic = 0; topic < c.jigsaw.topics.length; topic++) {
+    const members = c.jigsaw.homes.flat().filter(x => x.topic === topic), count = Math.ceil(members.length / max), sizes = Array(count).fill(0);
+    for (const member of members) {
+      const slot = slots[member.id];
+      if (!Number.isInteger(slot) || slot < 0 || slot >= count) return false;
+      if (++sizes[slot] > max) return false;
+    }
+  }
+  return true;
+}
+function rebalanceExpertSlots(c) {
+  const max = c.jigsaw.maxExpertSize, slots = {};
+  for (let topic = 0; topic < c.jigsaw.topics.length; topic++) {
+    const members = c.jigsaw.homes.flatMap((home, homeIndex) => home.filter(x => x.topic === topic).map(x => ({ id: x.id, homeIndex })));
+    if (!members.length) continue;
+    const count = Math.ceil(members.length / max);
+    const capacities = Array.from({ length: count }, (_, i) => Math.floor(members.length / count) + (i < members.length % count ? 1 : 0));
+    const groups = capacities.map(() => []);
+    for (const member of members) {
+      const choices = groups.map((group, i) => ({ i, group })).filter(({ i, group }) => group.length < capacities[i]);
+      choices.sort((a, b) => a.group.filter(x => x.homeIndex === member.homeIndex).length - b.group.filter(x => x.homeIndex === member.homeIndex).length || a.group.length - b.group.length);
+      groups[choices[0].i].push(member);
+      slots[member.id] = choices[0].i;
+    }
+  }
+  c.jigsaw.expertSlots = slots;
+}
+function jigsawExpertGroups(c) {
+  const max = c.jigsaw.maxExpertSize, slots = c.jigsaw.expertSlots;
+  return c.jigsaw.topics.flatMap((title, topic) => {
+    const members = c.jigsaw.homes.flatMap((home, homeIndex) => home.filter(x => x.topic === topic).map(x => ({ ...x, homeIndex })));
+    const count = Math.ceil(members.length / max);
+    return Array.from({ length: count }, (_, slot) => ({ title: count > 1 ? `${title} · Expertengruppe ${String.fromCharCode(65 + slot)}` : title, topic, slot, members: members.filter(x => slots[x.id] === slot) }));
+  });
 }
 function makeJigsaw(c) {
   const students = presentStudents(c), k = c.jigsaw.topics.length;
@@ -2420,6 +2462,7 @@ function makeJigsaw(c) {
     return rows;
   });
   c.jigsaw.date = todayKey();
+  rebalanceExpertSlots(c);
   c.jigsaw.phase = 'expert';
   c.jigsaw.page = 0;
   save(); renderAll();
@@ -2430,7 +2473,7 @@ function jigsawPayload(c) {
   const name = id => { const s = c.students.find(x => x.id === id); return s ? displayName(s, c) : ''; };
   const phase = c.jigsaw.phase;
   const groups = phase === 'expert'
-    ? c.jigsaw.topics.map((title, topic) => ({ title, topic, members: homes.flatMap((home, homeIndex) => home.filter(x => x.topic === topic).map(x => ({ name: name(x.id), detail: `Stammgruppe ${homeIndex + 1}` }))) }))
+    ? jigsawExpertGroups(c).map(group => ({ title: group.title, topic: group.topic, members: group.members.map(x => ({ name: name(x.id), detail: `Stammgruppe ${x.homeIndex + 1}` })) }))
     : homes.map((home, i) => ({ title: `Stammgruppe ${i + 1}`, members: home.map(x => ({ name: name(x.id), detail: c.jigsaw.topics[x.topic], topic: x.topic })) }));
   const pageSize = 6, totalPages = Math.max(1, Math.ceil(groups.length / pageSize));
   c.jigsaw.page = clamp(c.jigsaw.page || 0, 0, totalPages - 1);
@@ -2438,7 +2481,7 @@ function jigsawPayload(c) {
 }
 function jigsawSetPage(c, delta) {
   if (!c || !currentJigsaw(c)) return;
-  const total = Math.max(1, Math.ceil((c.jigsaw.phase === 'expert' ? c.jigsaw.topics.length : c.jigsaw.homes.length) / 6));
+  const total = Math.max(1, Math.ceil((c.jigsaw.phase === 'expert' ? jigsawExpertGroups(c).length : c.jigsaw.homes.length) / 6));
   c.jigsaw.page = clamp((c.jigsaw.page || 0) + delta, 0, total - 1);
   save(); renderAll(); if (rt.jigsawShown) showJigsawOnBeamer(c);
 }
@@ -3339,19 +3382,21 @@ function pageGruppen(c) {
 
 function pageJigsaw(c) {
   const j = c.jigsaw, homes = currentJigsaw(c), pool = presentStudents(c);
-  const pageCount = homes ? Math.max(1, Math.ceil((j.phase === 'expert' ? j.topics.length : homes.length) / 6)) : 1;
+  const pageCount = homes ? Math.max(1, Math.ceil((j.phase === 'expert' ? jigsawExpertGroups(c).length : homes.length) / 6)) : 1;
   const name = id => { const s = c.students.find(x => x.id === id); return s ? fullName(s) : 'Entfernte Person'; };
-  const expert = homes ? j.topics.map((_, topic) => homes.flatMap((home, homeIndex) => home.filter(x => x.topic === topic).map(x => ({ ...x, homeIndex })))) : [];
+  const expert = homes ? jigsawExpertGroups(c) : [];
   const personOptions = homes ? homes.flatMap((home, homeIndex) => home.map(x => `<option value="${esc(x.id)}">${esc(name(x.id))} · Stammgruppe ${homeIndex + 1} · ${esc(j.topics[x.topic])}</option>`)).join('') : '';
+  const expertOptions = homes ? expert.flatMap(group => group.members.map(x => `<option value="${esc(x.id)}">${esc(name(x.id))} · ${esc(group.title)}</option>`)).join('') : '';
   return `<div class="grid jigsaw-section"><section class="panel s12"><div class="panel-head"><div><h2>Gruppenpuzzle</h2><p class="muted small">Zuerst arbeiten die Expertengruppen an ihren Themen. Danach erklären sie das Gelernte in den Stammgruppen.</p></div><span class="muted small">${pool.length} heute anwesend</span></div>
-    <div class="jigsaw-setup"><label class="field"><span>Expertenthemen</span><select class="input" data-change="jigsaw-count">${[3,4,5,6].map(n => `<option value="${n}" ${j.topics.length === n ? 'selected' : ''}>${n} Themen</option>`).join('')}</select></label><div class="jigsaw-topics">${j.topics.map((title, i) => `<label class="field"><span class="jigsaw-dot topic-${i}"></span><span>Thema ${i + 1}</span><input class="input" type="text" maxlength="80" value="${esc(title)}" data-change="jigsaw-topic" data-index="${i}" placeholder="Thema ${i + 1}"></label>`).join('')}</div></div>
-    <p class="muted small">Jede Stammgruppe erhält alle Themen. Bei ungerader Zahl arbeiten einzelne Personen am selben Thema. Die Ausschlüsse oben gelten auch hier.</p>
+    <div class="jigsaw-setup"><div><label class="field"><span>Expertenthemen</span><select class="input" data-change="jigsaw-count">${[3,4,5,6].map(n => `<option value="${n}" ${j.topics.length === n ? 'selected' : ''}>${n} Themen</option>`).join('')}</select></label><label class="field" style="margin-top:12px"><span>Maximale Größe einer Expertengruppe</span><input class="num" type="number" min="2" max="12" value="${j.maxExpertSize}" data-change="jigsaw-max-expert"></label></div><div class="jigsaw-topics">${j.topics.map((title, i) => `<label class="field"><span class="jigsaw-dot topic-${i}"></span><span>Thema ${i + 1}</span><input class="input" type="text" maxlength="80" value="${esc(title)}" data-change="jigsaw-topic" data-index="${i}" placeholder="Thema ${i + 1}"></label>`).join('')}</div></div>
+    <p class="muted small">Jede Stammgruppe erhält alle Themen. Zu große Expertengruppen werden als A, B usw. geteilt. Eine Änderung der Höchstgröße verteilt die Expertengruppen neu. Die Ausschlüsse oben gelten für Stammgruppen.</p>
     <div class="row"><button class="btn primary" data-action="jigsaw-make" ${pool.length < j.topics.length ? 'disabled' : ''}>Stamm- und Expertengruppen bilden</button><button class="btn" data-action="jigsaw-show" ${homes ? '' : 'disabled'}>Am Beamer zeigen</button><button class="btn ghost" data-action="jigsaw-hide" ${rt.jigsawShown ? '' : 'disabled'}>Am Beamer ausblenden</button></div>
     ${j.homes.length && !homes ? '<p class="jigsaw-warning" role="status">Die gespeicherte Einteilung passt nicht mehr zur heutigen Anwesenheit oder zu den Ausschlüssen. Bitte neu bilden.</p>' : ''}
     ${homes ? `<div class="jigsaw-phase" role="group" aria-label="Phase am Beamer">${[['expert','1 · Expertengruppen'],['home','2 · Stammgruppen']].map(([value,label]) => `<button class="btn ${j.phase === value ? 'primary' : ''}" data-action="jigsaw-phase" data-phase="${value}" aria-pressed="${j.phase === value}">${label}</button>`).join('')}</div>
       ${pageCount > 1 ? `<div class="row"><button class="btn" data-action="jigsaw-page" data-dir="-1" ${j.page <= 0 ? 'disabled' : ''}>← Vorherige Gruppen</button><span class="muted">Seite ${Math.min(j.page + 1, pageCount)} von ${pageCount}</span><button class="btn" data-action="jigsaw-page" data-dir="1" ${j.page >= pageCount - 1 ? 'disabled' : ''}>Weitere Gruppen →</button></div>` : ''}
       <div class="row"><button class="btn" data-action="timer-toggle" data-live="timer-toggle">${timerToggleLabel()}</button><button class="btn ghost" data-action="nav" data-page="timer">Timer einstellen</button></div>
-      <div class="jigsaw-results"><div><h3>Expertengruppen</h3><div class="group-grid">${expert.map((members, topic) => `<div class="group-box"><h3><span class="jigsaw-dot topic-${topic}"></span>${esc(j.topics[topic])}</h3><ul>${members.map(x => `<li>${esc(name(x.id))} <small class="muted">(Stammgruppe ${x.homeIndex + 1})</small></li>`).join('')}</ul></div>`).join('')}</div></div><div><h3>Stammgruppen</h3><div class="group-grid">${homes.map((home, i) => `<div class="group-box"><h3>Stammgruppe ${i + 1}</h3><ul>${home.map(x => `<li>${esc(name(x.id))} <span class="jigsaw-tag topic-${x.topic}">${esc(j.topics[x.topic])}</span></li>`).join('')}</ul></div>`).join('')}</div></div></div>
+      <div class="jigsaw-results"><div><h3>Expertengruppen <small class="muted">(höchstens ${j.maxExpertSize} Personen)</small></h3><div class="group-grid">${expert.map(group => `<div class="group-box"><h3><span class="jigsaw-dot topic-${group.topic}"></span>${esc(group.title)} <small class="muted">(${group.members.length})</small></h3><ul>${group.members.map(x => `<li>${esc(name(x.id))} <small class="muted">(Stammgruppe ${x.homeIndex + 1})</small></li>`).join('')}</ul></div>`).join('')}</div></div><div><h3>Stammgruppen</h3><div class="group-grid">${homes.map((home, i) => `<div class="group-box"><h3>Stammgruppe ${i + 1}</h3><ul>${home.map(x => `<li>${esc(name(x.id))} <span class="jigsaw-tag topic-${x.topic}">${esc(j.topics[x.topic])}</span></li>`).join('')}</ul></div>`).join('')}</div></div></div>
+      <div class="jigsaw-swap"><h3>Expertengruppen anpassen</h3><p class="muted small">Eine Person kann in eine Teilgruppe mit freiem Platz wechseln. Zwei Personen desselben Themas können ihre Teilgruppen tauschen.</p><div class="row"><select class="input" id="jigsawExpertA" aria-label="Person zum Verschieben oder Tauschen"><option value="">Erste Person</option>${expertOptions}</select><select class="input" id="jigsawExpertB" aria-label="Person zum Tauschen"><option value="">Ohne zweite Person: verschieben</option>${expertOptions}</select><select class="input" id="jigsawExpertTarget" aria-label="Zielgruppe"><option value="">Zielgruppe</option>${expert.map(group => `<option value="${group.topic}:${group.slot}">${esc(group.title)}</option>`).join('')}</select><button class="btn" data-action="jigsaw-expert-adjust">Anpassen</button></div><p class="muted small">Zum Verschieben erste Person und Zielgruppe wählen. Zum Tauschen zwei Personen desselben Themas wählen.</p></div>
       <div class="jigsaw-swap"><h3>Personen tauschen</h3><p class="muted small">Wähle zwei Personen mit demselben Expertenthema aus verschiedenen Stammgruppen. So bleiben alle Themen in jeder Stammgruppe vertreten.</p><div class="row"><select class="input" id="jigsawSwapA" aria-label="Erste Person"><option value="">Erste Person</option>${personOptions}</select><select class="input" id="jigsawSwapB" aria-label="Zweite Person"><option value="">Zweite Person</option>${personOptions}</select><button class="btn" data-action="jigsaw-swap">Tauschen</button></div></div>` : ''}
   </section></div>`;
 }
@@ -4721,6 +4766,26 @@ const actions = {
     if (!currentJigsaw(c)) { ax.id = a; bx.id = b; toast('Dieser Tausch widerspricht einer Ausschlussregel.'); return; }
     save(); renderAll(); if (rt.jigsawShown) showJigsawOnBeamer(c);
   },
+  'jigsaw-expert-adjust': () => {
+    const c = activeClass(), a = $('#jigsawExpertA')?.value, b = $('#jigsawExpertB')?.value, target = $('#jigsawExpertTarget')?.value;
+    if (!c || !currentJigsaw(c) || !a) { toast('Wähle zuerst eine Person.'); return; }
+    const rows = c.jigsaw.homes.flat(), first = rows.find(x => x.id === a), slots = c.jigsaw.expertSlots;
+    if (!first) return;
+    if (b) {
+      const second = rows.find(x => x.id === b);
+      if (!second || a === b || first.topic !== second.topic || slots[a] === slots[b]) { toast('Wähle zwei Personen desselben Themas aus verschiedenen Expertengruppen.'); return; }
+      [slots[a], slots[b]] = [slots[b], slots[a]];
+    } else {
+      const [topicText, slotText] = String(target).split(':'), topic = Number(topicText), slot = Number(slotText);
+      const group = jigsawExpertGroups(c).find(x => x.topic === topic && x.slot === slot);
+      if (!target || !group || topic !== first.topic || slots[a] === slot) { toast('Wähle eine andere Teilgruppe desselben Themas.'); return; }
+      const source = jigsawExpertGroups(c).find(x => x.topic === topic && x.slot === slots[a]);
+      if (source?.members.length <= 1) { toast('Die bisherige Expertengruppe darf nicht leer werden.'); return; }
+      if (group.members.length >= c.jigsaw.maxExpertSize) { toast('Diese Expertengruppe ist voll. Wähle zum Tauschen eine zweite Person.'); return; }
+      slots[a] = slot;
+    }
+    save(); renderAll(); if (rt.jigsawShown) showJigsawOnBeamer(c);
+  },
   'group-exclude': () => {
     const c = activeClass(), a = $('#groupA').value, b = $('#groupB').value;
     if (!a || !b || a === b) { toast('Wähle zwei verschiedene Personen.'); return; }
@@ -4890,7 +4955,8 @@ const changes = {
   'camera-mirror': el => { store.settings.camera.mirror = el.checked; save(); send('camera-prefs', { prefs: store.settings.camera }); },
   'presentation-tool-toggle': el => { if (!['showTimer','showPick'].includes(el.dataset.key)) return; store.settings.presentationTools[el.dataset.key] = el.checked; commit(); },
   'group-size': el => { const c = activeClass(); c.groups.size = clamp(Math.round(+el.value) || 4, 2, 30); c.groups.result = []; commit(); },
-  'jigsaw-count': el => { const c = activeClass(); if (!c) return; const count = clamp(Math.round(+el.value) || 4, 3, 6); c.jigsaw.topics = Array.from({ length: count }, (_, i) => c.jigsaw.topics[i] || `Thema ${i + 1}`); c.jigsaw.homes = []; c.jigsaw.date = null; if (rt.jigsawShown) { rt.jigsawShown = false; send('jigsaw-hide'); } commit(); },
+  'jigsaw-count': el => { const c = activeClass(); if (!c) return; const count = clamp(Math.round(+el.value) || 4, 3, 6); c.jigsaw.topics = Array.from({ length: count }, (_, i) => c.jigsaw.topics[i] || `Thema ${i + 1}`); c.jigsaw.homes = []; c.jigsaw.expertSlots = {}; c.jigsaw.date = null; if (rt.jigsawShown) { rt.jigsawShown = false; send('jigsaw-hide'); } commit(); },
+  'jigsaw-max-expert': el => { const c = activeClass(); if (!c) return; c.jigsaw.maxExpertSize = clamp(Math.round(+el.value) || 6, 2, 12); if (c.jigsaw.homes.length) rebalanceExpertSlots(c); c.jigsaw.page = 0; save(); renderAll(); if (rt.jigsawShown && currentJigsaw(c)) showJigsawOnBeamer(c); },
   'jigsaw-topic': el => { const c = activeClass(), i = Number(el.dataset.index); if (!c || !Number.isInteger(i) || i < 0 || i >= c.jigsaw.topics.length) return; c.jigsaw.topics[i] = el.value.trim().slice(0, 80) || `Thema ${i + 1}`; save(); if (rt.jigsawShown) showJigsawOnBeamer(c); renderAll(); },
   'vocab-edit': el => { const it = findVocab(el.dataset.id); if (it) { it[el.dataset.field] = el.value.trim(); save(); pushState(); } },
   'vocab-show': el => { activeClass().vocab.show = el.checked; save(); pushState(); },
