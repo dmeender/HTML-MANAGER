@@ -122,7 +122,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .side-foot .credit:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 
 .main { min-width: 0; display: flex; flex-direction: column; }
-.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 12px 32px; min-height: 64px; background: var(--topbar); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; padding: 10px 16px; min-height: 55px; background: var(--topbar); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
 .class-pick { display: flex; align-items: center; gap: 10px; }
 .class-pick label { color: var(--text-2); font-size: 14px; }
 .class-pick select { font-weight: 700; font-size: 16px; padding: 8px 38px 8px 14px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--field) var(--chevron) no-repeat right 14px center; appearance: none; cursor: pointer; max-width: 260px; }
@@ -670,6 +670,128 @@ dialog::backdrop { background: rgba(10, 20, 45, .42); backdrop-filter: blur(3px)
   .laut-row .mini-ampel { grid-auto-flow: column; justify-self: start; width: max-content; }
   .pick.big .pick-result { font-size: 56px; }
   .timer.big .timer-display { font-size: 76px; }
+}
+
+
+.privacyChoice { width:100%;text-align:left;background:var(--card);color:var(--text);border:1px solid var(--border-strong);padding:14px;border-radius:12px;margin:0 0 10px;display:grid;gap:4px;cursor:pointer }
+.privacyChoice span { font-size:14px;line-height:1.45 }
+.privacyChoice[aria-pressed=true] { border-color:var(--focus);background:var(--accent-soft) }
+.privacyButton[data-mode=discreet] { background:#ffdf91;color:#372307 }
+.privacyButton[data-mode=protected] { background:#17604e;color:white }
+#monitor .privacyButton { margin-top:10px;width:100% }
+.coverControls { display:flex;gap:4px;flex-wrap:wrap }
+.coverControls kbd { font:600 11px system-ui;opacity:.75;border:1px solid currentColor;border-radius:4px;padding:0 3px }
+.coverControls [aria-pressed=true] { background:#151922;color:white;box-shadow:0 0 0 2px #e8a126 }
+.coverControls [data-cover=white][aria-pressed=true] { background:white;color:#151922 }
+#coverNotice { position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;background:#ffd474;color:#211905;box-shadow:0 4px 20px #0003;white-space:nowrap }
+#screenCover { position:fixed;inset:0;z-index:2147483647;cursor:none }
+#monitorToggle[aria-expanded=true] { background:var(--accent);color:var(--on-accent) }
+.monitor-open .shell { margin-right:330px }
+#monitor { position:fixed;right:0;top:0;width:330px;height:100dvh;background:var(--card);border-left:1px solid var(--border);padding:14px;z-index:10;overflow:auto }
+#monitor:not(.floating) { left:auto!important;top:0!important;width:330px!important }
+#monitor.floating { top:85px;right:16px;width:420px;min-width:min(280px,100vw);max-width:100vw;height:auto;max-height:100dvh;resize:horizontal;border:1px solid var(--border-strong);border-radius:16px;box-shadow:0 12px 42px #121c3940 }
+#monitor.floating #monitorGrip { cursor:move;touch-action:none;user-select:none }
+#monitor.floating #monitorGrip:before { content:"⠿  ";color:var(--text-2) }
+.monitorBar { display:flex;align-items:center;gap:6px;min-height:40px }
+#monitorGrip { flex:1;padding:8px 0 }
+.monitorBar .btn { padding:6px 10px;font-size:13px }
+#monitorStage { margin-top:10px;position:relative;overflow:hidden;aspect-ratio:16/9;background:#101e37;color:white;border-radius:8px }
+#monitorStatus { position:absolute;inset:0;align-content:center;text-align:center;padding:16px;font-size:14px }
+#monitorFrame { position:absolute;top:0;left:0;transform-origin:top left;border:none;pointer-events:none;max-width:none }
+.layoutControl { display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600 }
+.layoutControl select { font:inherit;min-width:0;flex:1;padding:8px;border-radius:9px;color:var(--text);background:var(--field);border:1px solid var(--border-strong) }
+#monitor .layoutControl { margin-top:12px }
+/* Die Vorschau verändert die Breite der Kopfzeile auch ohne Fensterwechsel. */
+.topbar { container:toolbar / inline-size }
+.topRow,.topInfo,.topTools,.topSegments { display:flex;align-items:center }
+.topRow { width:100%;gap:12px;flex-wrap:wrap }
+.topInfo { flex:1 1 0;min-width:0;gap:12px }
+.topInfo .class-pick { min-width:0;gap:7px }
+.topInfo .class-pick :is(label,span,select),.topbar .btn { font-size:13px }
+.topInfo .class-pick select { height:34px;min-width:0;max-width:180px;padding:0 28px 0 10px;background-position:right 9px center;border-radius:8px;text-overflow:ellipsis }
+.topInfo .class-pick span { white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.topInfo .status { flex:none;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;gap:5px }
+.topInfo [data-live=beamer-status] span:last-child { display:none }
+.topTools { gap:8px;flex:none }
+.topbar .btn { height:34px;border-radius:8px;gap:6px;padding:0 10px }
+.topbar .ic { width:18px;height:18px }
+.topbar .layoutControl { position:relative }
+.topbar .layoutControl select { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer }
+.topbar .layoutControl:focus-within { outline:2px solid var(--focus);outline-offset:2px }
+.topbar .layoutControl:has(:disabled) { opacity:.62 }
+.topbar .layoutControl select:disabled { cursor:not-allowed }
+.topTools .dropMark { width:10px;height:10px }
+.topSegments { margin:0 3px;padding:0 11px;gap:0;flex-wrap:nowrap;position:relative }
+.topSegments::before,.topSegments::after { content:"";position:absolute;height:20px;width:1px;background:var(--border-strong);left:0 }
+.topSegments::after { left:auto;right:0 }
+.topSegments .btn,.topTools .icon-only { padding:0;width:35px }
+.topSegments .btn { border-radius:0;position:relative }
+.topSegments .btn:first-child { border-radius:8px 0 0 8px }
+.topSegments .btn:last-child { border-radius:0 8px 8px 0 }
+.topSegments .btn + .btn { margin-left:-1px }
+.topSegments .btn:is(:hover,:focus-visible,[aria-pressed=true],[aria-expanded=true]) { z-index:1 }
+.topSegments [aria-pressed=true] { box-shadow:inset 0 0 0 2px #e8a126 }
+.topSegments [data-cover=black] .ic { color:#161922;stroke:#9296a2 }
+.topSegments [data-cover=white] .ic { color:white;stroke:#818594 }
+@container toolbar (max-width: 930px) {
+  .topInfo .class-pick label,.topTools .beamerLabel { display:none }
+  .topTools .primary { width:35px;padding:0 }
+  .topInfo .class-pick select { max-width:135px }
+  .topTools { gap:6px }
+  .topSegments { padding:0 8px;margin:0 1px }
+}
+@container toolbar (max-width: 710px) {
+  .topTools .choiceLabel { display:none }
+  .topTools :is(.privacyButton,.layoutControl) { padding:0 6px;gap:3px }
+  .topSegments { padding:0 6px }
+  .topInfo,.topRow { gap:8px }
+}
+@container toolbar (max-width: 495px) {
+  .topInfo { flex-basis:100% }
+  .topInfo [data-live=top-timer] { margin-left:auto }
+  .topTools { flex:1 1 100%;justify-content:space-between;flex-wrap:wrap;gap:4px }
+  .topSegments { padding:0;margin:0 }
+  .topSegments::before,.topSegments::after { display:none }
+}
+
+.bm[data-layout]:not([data-layout=standard]) > :is(.bm-top,.bm-main,.bm-bottom) { display:none }
+.bm > #layoutStage { position:fixed;inset:5vh 5vw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4vmin;text-align:center }
+#layoutStage h1 { font-size:6.5vmin;font-weight:650;line-height:1.15;letter-spacing:-.025em;margin:0 }
+.layoutTime { display:grid;place-items:center;gap:2vmin;font-size:min(27vmin,26vw);font-variant-numeric:tabular-nums }
+#layoutDigits { font-weight:650;line-height:1;letter-spacing:-.045em }
+#layoutDigits.long { font-size:.71em }
+#layoutDigits.urgent { color:var(--b-warn) }
+#layoutHint { font-size:4vmin;color:var(--b-dim);line-height:1.25 }
+.layoutStatus,.layoutLight { display:flex;align-items:center;justify-content:center;gap:2vmin }
+.layoutStatus { font-size:3.5vmin;font-weight:650;gap:5vmin }
+.layoutLight:before { content:"";width:1.35em;height:1.35em;border-radius:50%;background:var(--signal);box-shadow:0 0 0 .16em var(--b-faint) }
+.layoutLight[data-light=green] { --signal:#37cf86 }
+.layoutLight[data-light=yellow] { --signal:#ffbf41 }
+.layoutLight[data-light=red] { --signal:#ff6357 }
+.layoutStars { color:var(--b-star) }
+.layoutText { max-height:22vh;font-size:5vmin;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-width:100% }
+.bm[data-layout=task] #layoutStage { display:grid;grid-template-columns: minmax(0,1fr) 30%;text-align:left;gap:5vw }
+.bm[data-layout=task] article { min-width:0 }
+.bm[data-layout=task] h1 { font-size:4.5vmin;color:var(--b-dim);margin-bottom:4vh }
+.bm[data-layout=task] .layoutText { max-height:72vh;font-size:6vmin;font-weight:550 }
+.bm[data-layout=task] aside { display:grid;gap:7vh;text-align:center;padding:6vh 1vw;border-radius:3vmin;background:var(--b-pill) }
+.bm[data-layout=task] .layoutTime { font-size:8vw }
+.bm[data-layout=task] .layoutStatus { flex-direction:column }
+.bm[data-layout=groups] #layoutStage { align-items:stretch;gap:2vh }
+#layoutStage header { display:flex;align-items:center;justify-content:space-between }
+#layoutStage header .layoutTime { font-size:8vmin;gap:0 }
+#layoutStage header #layoutHint { font-size:2.5vmin }
+.layoutTeams { flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18vw,32vmin),1fr));gap:1.4vmin;font-size:3.6vmin;overflow:auto;align-content:safe center;text-align:left;line-height:1.35 }
+.layoutTeams article { background:var(--b-pill);padding:1.7vmin 2vmin;border-radius:1.8vmin;overflow-wrap:anywhere }
+.layoutTeams h2 { font-size:.86em;color:var(--b-star);margin:0 0 .5em }
+.bm > #mediaLight { position:fixed;bottom:4vh;right:3vw;z-index:51;pointer-events:none;font-size:3vmin }
+.bm:not([data-layout=media]) #mediaLight { display:none }
+.bm[data-layout=exam] .layoutText { font-size:4vmin;color:var(--b-dim) }
+@media (orientation:portrait) {
+  .bm[data-layout=task] #layoutStage { grid-template-columns:1fr;grid-template-rows:1fr auto }
+  .bm[data-layout=task] aside { grid-template-columns:1fr 1fr;padding:3vh 2vw }
+  .bm[data-layout=task] .layoutText { max-height:54vh }
+  .layoutTeams { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 
 /* ===================== Beamer ===================== */
@@ -1810,7 +1932,7 @@ const IS_BEAMER = location.hash === '#beamer';
 // also dort kein Speichern, kein Mikrofon, keine Wörterbuch-Abfrage, nur der Hinweis zum Herunterladen.
 const HOSTED = /(^|\.)classtiles\.de$|^classtiles-labs\.github\.io$/.test(location.hostname);
 const ROLE = IS_BEAMER ? 'beamer' : 'dash';
-const APP_BUILD = 'jigsaw-expert-limit-2026-12-06-37';
+const APP_BUILD = 'layouts-2026-12-12-41';
 window.__taBuild = APP_BUILD;
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1881,18 +2003,263 @@ function starStatus(source, light, nextInSec, yellowPolicy, redPolicy) {
 let peerWin = null;
 let channel = null;
 try { channel = new BroadcastChannel('teaching-assistant'); } catch (e) { channel = null; }
+// Die Schutzstufe gehört zum Lehrergerät und bleibt beim Backup-Import erhalten.
+const privacyKey = STORE_KEY + '.privacy';
+const privacyLabels = {normal:'Normal', discreet:'Diskret', protected:'Geschützt'};
+let privacy = 'normal', privacyRevision = 0, privacySession = null;
+if (!IS_BEAMER && !HOSTED) {
+  try {
+    const saved = localStorage.getItem(privacyKey);
+    if (saved && Object.hasOwn(privacyLabels, saved)) privacy = saved;
+  } catch (_) { /* Nur für diese Sitzung verfügbar. */ }
+}
+
+function ensureNumbers(c) {
+  const used = new Set();
+  let next = 1;
+  const reserved = new Set(c.students.map(s=>s.beamerNumber));
+  for (const s of c.students) {
+    if (!Number.isSafeInteger(s.beamerNumber) || s.beamerNumber < 1 || used.has(s.beamerNumber)) {
+      while (reserved.has(next) || used.has(next)) next++;
+      s.beamerNumber = next;
+    }
+    used.add(s.beamerNumber);
+  }
+}
+const layouts = {
+  standard:'Standardunterricht', quiet:'Stillarbeit', task:'Arbeitsauftrag',
+  groups:'Gruppenarbeit', media:'Präsentation & Medien', exam:'Klassenarbeit'
+};
+
+const shortLayouts = {standard:'Standard',quiet:'Stillarbeit',task:'Auftrag',groups:'Gruppen',media:'Medien',exam:'Prüfung'};
+function toolbarChoice(symbol,label) {
+  return `${icon(symbol)}<span class="choiceLabel">${esc(label)}</span>${icon('down','dropMark')}`;
+}
+function layoutControl(compact=false) {
+  const hint = privacy==='protected' ? 'Geschützt · nur Standardansicht' : 'Layout · '+layouts[rt.layout];
+  return `<label class="layoutControl ${compact?'btn':''}" title="${esc(hint)}">${compact?toolbarChoice('panes',shortLayouts[rt.layout]):'Layout'}<select aria-label="Beamerlayout" data-change="beamer-layout" ${privacy==='protected'?'disabled':''}>
+    ${Object.entries(layouts).map(([id,name])=>`<option value="${id}" ${rt.layout===id?'selected':''} ${privacy==='discreet' && ['task','media'].includes(id)?'disabled':''}>${esc(name)}</option>`).join('')}
+  </select></label>`;
+}
+function refreshLayoutControls() {
+  $$('.layoutControl').forEach(el => {
+    const select = el.querySelector('select');
+    select.value = rt.layout;
+    select.disabled = privacy==='protected';
+    for (const option of select.options) option.disabled = privacy==='discreet' && ['task','media'].includes(option.value);
+    el.title = select.disabled ? 'Geschützt · nur Standardansicht' : 'Layout · '+layouts[rt.layout];
+    const label = el.querySelector('.choiceLabel');
+    if (label) label.textContent = shortLayouts[rt.layout];
+  });
+}
+function changeLayout(id) {
+  if (!Object.hasOwn(layouts,id) || privacy==='protected' || (privacy==='discreet' && ['task','media'].includes(id))) return;
+  const c = activeClass();
+  rt.layout = id;
+  rt.groupShown = id==='groups' && currentGroups(c).length>0;
+  rt.layoutClass = c?.id;
+  rt.qrActive = false;
+  rt.jigsawShown = false;
+  rt.pathActive = false;
+  rt.calculatorActive = false;
+  send('event',{name:'hide'});
+  send('jigsaw-hide'); send('path-hide'); send('calculator-hide');
+  if (id!=='media') {
+    docHideForOtherMode();
+    rt.presentationActive = rt.cameraActive = rt.youtubeActive = rt.webActive = false;
+    send('presentation-hide'); send('youtube-hide'); send('web-hide');
+  }
+  refreshLayoutControls();
+  pushState();
+  if (id==='task' && !store.message.trim()) toast('Trage den Arbeitsauftrag unter „Hinweis am Beamer“ ein.');
+  if (id==='groups' && !rt.groupShown) toast('Erstelle oder zeige eine Einteilung im Bereich Gruppen.');
+  if (id==='media' && !(rt.presentationActive || rt.docActive || rt.webActive || rt.youtubeActive)) toast('Starte eine Präsentation, Kamera, Webseite oder ein Video.');
+}
+function layoutState(c) {
+  if (privacy==='protected') return {layout:'standard'};
+  const layout = rt.layout;
+  if (layout!=='groups' || !rt.groupShown || !c || c.id!==rt.layoutClass) return {layout};
+  const names = new Map(c.students.map(s=>[s.id,displayName(s,c)]));
+  return {layout, teams:currentGroups(c).map(ids=>ids.map(id=>names.get(id)))};
+}
+function layoutClock(t, now) {
+  const clock = d=>pad(d.getHours())+':'+pad(d.getMinutes());
+  const running = t.state==='running';
+  return {
+    digits:t.state==='idle' ? clock(now) : fmtDur(timerRemaining(t)),
+    hint:running ? 'Abgabe um '+clock(new Date(t.endAt))+' Uhr' :
+      t.state==='paused' ? 'Pausiert' : t.state==='done' ? 'Die Zeit ist um' : 'Uhrzeit'
+  };
+}
+function renderLayout(st) {
+  const root = $('#bm'), stage = $('#layoutStage');
+  const id = Object.hasOwn(layouts, st.layout) ? st.layout : 'standard';
+  root.dataset.layout = id;
+  stage.hidden = id==='standard';
+  if (stage.hidden) {
+    if (B.layoutKey) stage.replaceChildren();
+    B.layoutKey = null;
+    $('#mediaLight').hidden = true;
+    return;
+  }
+  const task = st.message.trim();
+  const teams = st.teams || [];
+  const key = JSON.stringify([id,task,teams,st.reward?.total,st.noise.source,st.noise.light]);
+  if (key===B.layoutKey) return;
+  B.layoutKey = key;
+  const time = '<div class="layoutTime"><strong id="layoutDigits"></strong><span id="layoutHint"></span></div>';
+  const light = st.noise.source==='off' ? '' : `<span class="layoutLight" data-light="${esc(st.noise.light)}">${({green:'Grün',yellow:'Gelb',red:'Rot'})[st.noise.light]||''}</span>`;
+  const stars = st.reward ? `<span class="layoutStars">★ ${esc(st.reward.total)}</span>` : '';
+  const status = `<div class="layoutStatus">${light}${stars}</div>`;
+  const title = `<h1>${esc(layouts[id])}</h1>`;
+  if (id==='task') {
+    stage.innerHTML = `<article>${title}<div class="layoutText">${esc(task || 'Der Arbeitsauftrag folgt.')}</div></article><aside>${time}${status}</aside>`;
+  } else if (id==='groups') {
+    const cards = teams.map((team,i)=>`<article><h2>Gruppe ${i+1}</h2>${team.map(name=>`<div>${esc(name)}</div>`).join('')}</article>`).join('');
+    stage.innerHTML = `<header>${title}${time}</header><div class="layoutTeams">${cards||'Die Einteilung folgt.'}</div>${status}`;
+  } else {
+    const note = id==='quiet' ? task || 'Bitte arbeitet leise.' : id==='exam' ? 'Viel Erfolg!' : '';
+    stage.innerHTML = `${title}${time}<div class="layoutText">${esc(note)}</div>${id==='exam'?'':status}`;
+  }
+  fitLayout();
+}
+function fitLayout() {
+  const container = $('#layoutStage .layoutTeams') || $('#layoutStage .layoutText');
+  if (!container || !container.clientHeight) return;
+  container.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(container).fontSize);
+  while (size>14 && container.scrollHeight>container.clientHeight+1) container.style.fontSize = --size+'px';
+}
+function tickLayout(st,now) {
+  if (!st || $('#layoutStage').hidden) return;
+  const t = st.timer, clock = layoutClock(t,now);
+  setText('layoutDigits',clock.digits);
+  setText('layoutHint',st.layout==='exam' || t.state!=='running' ? clock.hint : 'Restzeit');
+  $('#layoutDigits').classList.toggle('long',clock.digits.length>5);
+  $('#layoutDigits').classList.toggle('urgent',t.state==='running' && timerRemaining(t)<=60);
+  const badge = $('#mediaLight');
+  badge.hidden = st.layout!=='media' || st.noise.source==='off' ||
+    ['bmPresentation','bmDocument','bmWeb','bmYoutube'].every(id=>$('#'+id).hidden);
+  badge.dataset.light = st.noise.light;
+}
+
+function privacyButton(compact=false) {
+  return `<button class="btn small privacyButton" data-action="privacy" data-mode="${privacy}" aria-haspopup="dialog" aria-label="Privatsphäre · ${privacyLabels[privacy]}" title="Privatsphäre · ${privacyLabels[privacy]} · Sofortschutz (P)">${compact?toolbarChoice('shield',privacyLabels[privacy]):'Privatsphäre · '+privacyLabels[privacy]}</button>`;
+}
+function showPrivacy() {
+  const dlg = $('#privacyDialog'), c = activeClass();
+  const descriptions = {
+    normal:'Namen, Nachrichten und Medien gemäß den Unterrichtseinstellungen zeigen.',
+    discreet:'Zufallsauswahl und Gruppen mit festen Nummern anzeigen. Namen, Karten, Texte und Medien ausblenden.',
+    protected:'Nur Uhr, Timer, Ampel und Sterne anzeigen. Auch Gruppen und Zufallsauswahl bleiben privat.'
+  };
+  dlg.innerHTML = `<div class="panel"><div class="panel-head"><h2 id="privacyTitle">Privatsphäre am Beamer</h2><button class="btn small" data-action="privacy-close" aria-label="Schließen">×</button></div>
+    ${Object.entries(privacyLabels).map(([key,label]) => `<button class="privacyChoice" data-action="privacy-set" data-mode="${key}" aria-pressed="${key===privacy}"><strong>${label}${key===privacy?' · aktiv':''}</strong><span>${descriptions[key]}</span></button>`).join('')}
+    <p class="muted small">P aktiviert sofort „Geschützt“. Zum Freigeben hier eine andere Stufe wählen. Bei „Normal“ werden gespeicherte Nachrichten und Vokabeln wieder sichtbar.</p>
+    ${privacy==='discreet' && c ? `<details><summary>Nummern · nur für dich</summary>${[...c.students].sort((a,b)=>a.beamerNumber-b.beamerNumber).map(s=>`<p>Nr. ${s.beamerNumber} · ${esc(fullName(s))}</p>`).join('')}</details>` : ''}
+    </div>`;
+  if (!dlg.open) dlg.showModal();
+}
+function changePrivacy(mode) {
+  if (!Object.hasOwn(privacyLabels, mode) || privacy === mode) return;
+  privacy = mode;
+  privacyRevision++;
+  if (mode==='protected' || (mode==='discreet' && ['task','media'].includes(rt.layout))) rt.layout='standard';
+  refreshLayoutControls();
+  try { localStorage.setItem(privacyKey,mode); } catch (_) { toast('Schutzstufe gilt nur für diese Sitzung.'); }
+  const keepTeams = mode==='discreet' && rt.layout==='groups' && rt.groupShown;
+  // Keine vorher gestarteten Medien durch die Freigabe erneut öffnen.
+  for (const key of ['calculatorActive','pathActive','webActive','youtubeActive','presentationActive','cameraActive','qrActive','groupShown','jigsawShown','docActive','docReady']) rt[key] = false;
+  rt.groupShown = keepTeams;
+  docCancelCountdown(false);
+  clearTimeout(rt.docFrameTimer);
+  if ($('#cardShow')) {
+    $('#cardShow').checked = false;
+    $('#cardShow').disabled = mode !== 'normal';
+  }
+  if (mode === 'discreet' && activeClass()) { ensureNumbers(activeClass()); save(); }
+  $('#monitorFrame').hidden = true;
+  pushState();
+  $$('.privacyButton').forEach(el => { el.outerHTML = privacyButton(!!el.closest('.topbar')); });
+  if ($('#privacyDialog').open) showPrivacy();
+  toast('Beamer · '+privacyLabels[mode]);
+}
+function privacyShortcut(e) {
+  if (e.key.toLowerCase() !== 'p' || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey ||
+      e.target.isContentEditable || e.target.closest('input,textarea,select,[role="textbox"]')) return false;
+  e.preventDefault();
+  if (!e.repeat) {
+    if (IS_BEAMER) {
+      if (privacy !== 'protected') {
+        privacy = 'protected';
+        clearPrivateContent();
+        if (B.st) applyState(privateState(B.st));
+      }
+      send('command', {cmd:'protect'});
+    } else changePrivacy('protected');
+  }
+  return true;
+}
+function privateState(st) {
+  const t = st.timer, r = st.reward;
+  return {
+    layout:privacy==='discreet' && ['quiet','exam','groups'].includes(st.layout) ? st.layout : 'standard',
+    teams:privacy==='discreet' && st.layout==='groups' ? st.teams : undefined,
+    className:'', message:'', theme:st.theme, clockStyle:st.clockStyle, noise:st.noise,
+    timer:{state:t.state, durationSec:t.durationSec, remainingSec:t.remainingSec, endAt:t.endAt, label:''},
+    reward:r ? {total:r.total, progress:r.progress, nextInSec:r.nextInSec, yellowPolicy:r.yellowPolicy, redPolicy:r.redPolicy} : null
+  };
+}
+function allowedPrivateMessage(type, name, mode) {
+  if (mode === 'normal' || type === 'state' || type === 'screen-cover') return true;
+  if (type === 'event' && name === 'hide') return true;
+  return mode === 'discreet' && (type === 'jigsaw' || type === 'jigsaw-hide' || (type === 'event' && ['groups','pick'].includes(name)));
+}
+function clearPrivateContent() {
+  B.docOwner = null;
+  hideOverlay(); hidePresentation(); hideYoutube(); hideWeb(); hidePathOnBeamer();
+  hideJigsawBeamer(); hideCalculator(); hideDocument();
+  $('#bmToasts').replaceChildren();
+  $('#bmTimerLabel').textContent = '';
+  $('#bmVocabList').replaceChildren();
+  B.vocabKey = '';
+  $('#bmGoalTitle').textContent = '';
+  $('#bmPresentationPickName').textContent = '';
+  $('#bmPresentationPickButton').textContent = 'Zufall';
+}
+
 const seenIds = [];
 
 function send(type, payload = {}) {
-  const msg = { app: 'ta', from: ROLE, build: APP_BUILD, session: SESSION_ID, id: uid(), type, ...payload };
+  if (!IS_BEAMER && !allowedPrivateMessage(type, payload.name, privacy)) return;
+  if (!IS_BEAMER && privacy !== 'normal' && type === 'state') payload = {state:privateState(payload.state)};
+  const msg = { app: 'ta', from: ROLE, privacy, privacyRevision, build: APP_BUILD, session: SESSION_ID, id: uid(), type, ...payload };
   if (peerWin && !peerWin.closed) { try { peerWin.postMessage(msg, '*'); } catch (e) { /* Fenster weg */ } }
   if (channel) { try { channel.postMessage(msg); } catch (e) { /* Kanal geschlossen */ } }
 }
 function listen(handler) {
   const receive = (msg, source) => {
     if (!msg || msg.app !== 'ta' || msg.from === ROLE || seenIds.includes(msg.id)) return;
+    // Beim direkt geöffneten Beamer kann kein zweites Dashboard die Stufe aufheben.
+    if (IS_BEAMER && window.opener && !window.opener.closed && source !== window.opener) return;
+    if (IS_BEAMER && msg.type !== 'screen-cover') {
+      if (msg.type === 'state') {
+        if (!Object.hasOwn(privacyLabels,msg.privacy)) return;
+        if (msg.session === privacySession && msg.privacyRevision < privacyRevision) return;
+        if (privacy === 'protected' && msg.privacy !== privacy && msg.session === privacySession && msg.privacyRevision === privacyRevision) return;
+        if (privacy !== msg.privacy || privacySession !== msg.session && msg.privacy !== 'normal') clearPrivateContent();
+        privacy = msg.privacy;
+        privacyRevision = msg.privacyRevision;
+        privacySession = msg.session;
+      }
+      if (msg.privacy !== privacy || !allowedPrivateMessage(msg.type, msg.name, privacy)) return;
+    }
     seenIds.push(msg.id);
     if (seenIds.length > 300) seenIds.splice(0, 100);
+    if (msg.type === 'screen-cover') {
+      if (!source || source === peerWin) setCover(msg.mode);
+      return;
+    }
     handler(msg, source);
   };
   window.addEventListener('message', e => receive(e.data, e.source));
@@ -1931,6 +2298,11 @@ const LIGHT_NAMES = { red: 'Rot', yellow: 'Gelb', green: 'Grün' };
 const DEMO_NAMES = ['Anna Becker', 'Ben Schulz', 'Clara Wagner', 'David Hoffmann', 'Elif Yılmaz', 'Emil Fischer', 'Finn Weber', 'Greta Schäfer', 'Hannah Koch', 'Jonas Richter', 'Lea Klein', 'Leon Wolf', 'Lina Neumann', 'Luca Schwarz', 'Max Werner', 'Max Peters', 'Mia Zimmermann', 'Milan Braun', 'Noah Krüger', 'Paula Hartmann', 'Samira Haddad', 'Theo Lange', 'Tom Krause', 'Yusuf Demir', 'Zoe Lehmann'];
 
 const ICONS = {
+  panes: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M14 9v11"/>',
+  shield: '<path d="M12 2.5 4 6v5c0 5 3.2 8.5 8 10.5 4.8-2 8-5.5 8-10.5V6z"/><path d="m8.8 12 2.1 2.1 4.5-4.6"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  swatch: '<rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor" stroke-width="1.5"/>',
+  down: '<path d="m4 8 8 8 8-8" stroke-width="3"/>',
   board: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4"/>',
   dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.3" fill="currentColor" stroke="none"/>',
   timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 2M9.5 3h5"/>',
@@ -1946,7 +2318,7 @@ const ICONS = {
   swap: '<path d="M7 8h12l-3.5-3.5M17 16H5l3.5 3.5"/>',
   screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
 };
-const icon = name => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+const icon = (name, extra='') => `<svg class="ic${extra ? ' '+extra : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 const PAGES = [
   ['unterricht', 'Unterricht', 'board'],
   ['zufall', 'Zufall', 'dice'],
@@ -2095,7 +2467,7 @@ function saveNow() {
 }
 
 const rt = {
-  page: 'unterricht',
+  page: 'unterricht', layout:'standard', layoutClass:null,
   calculatorActive: false, calculatorHistoryVisible: false,
   lastPing: 0, lastPush: 0, lastTick: 0, lastSave: 0, dirty: false,
   noise: { source: 'off', light: 'off', manualLight: 'green', level: 0, cand: null, candSince: 0 },
@@ -2129,6 +2501,7 @@ const byLast = (a, b) => coll.compare(a.last || a.first, b.last || b.first) || c
 const presentStudents = c => c.students.filter(s => s.absentOn !== todayKey());
 
 function displayName(s, c) {
+  if (privacy !== 'normal') return Number.isSafeInteger(s.beamerNumber) ? 'Nr. ' + s.beamerNumber : '–';
   const mode = store.settings.nameMode, first = s.first.trim(), last = s.last.trim();
   if (mode === 'full' || !first) return fullName(s);
   if (mode === 'first') return first;
@@ -2352,6 +2725,7 @@ function makeGroups(c) {
   showGroupsOnBeamer(c, true);
 }
 function showGroupsOnBeamer(c, open = false) {
+  if (privacy === 'protected') { rt.groupShown = false; return; }
   const result = currentGroups(c);
   if (!result.length) return;
   rt.groupShown = true;
@@ -2370,7 +2744,8 @@ function showGroupsOnBeamer(c, open = false) {
     send('web-hide');
     openBeamer();
   }
-  send('event', { name: 'groups', data: { groups: result.map((ids, i) => ({ title: `Gruppe ${i + 1}`, names: ids.map(id => c.students.find(s => s.id === id)).filter(Boolean).map(s => displayName(s, c)) })) } });
+  if (rt.layout==='groups') { rt.layoutClass=c.id; pushState(); }
+  else send('event', { name: 'groups', data: { groups: result.map((ids, i) => ({ title: `Gruppe ${i + 1}`, names: ids.map(id => c.students.find(s => s.id === id)).filter(Boolean).map(s => displayName(s, c)) })) } });
   if (open) renderAll();
 }
 
@@ -2475,8 +2850,8 @@ function jigsawPayload(c) {
   const name = id => { const s = c.students.find(x => x.id === id); return s ? displayName(s, c) : ''; };
   const phase = c.jigsaw.phase;
   const groups = phase === 'expert'
-    ? jigsawExpertGroups(c).map(group => ({ title: group.title, topic: group.topic, members: group.members.map(x => ({ name: name(x.id), detail: `Stammgruppe ${x.homeIndex + 1}` })) }))
-    : homes.map((home, i) => ({ title: `Stammgruppe ${i + 1}`, members: home.map(x => ({ name: name(x.id), detail: c.jigsaw.topics[x.topic], topic: x.topic })) }));
+    ? jigsawExpertGroups(c).map(group => ({ title: privacy === 'discreet' ? `Thema ${group.topic + 1} · ${String.fromCharCode(65 + group.slot)}` : group.title, topic: group.topic, members: group.members.map(x => ({ name: name(x.id), detail: `Stammgruppe ${x.homeIndex + 1}` })) }))
+    : homes.map((home, i) => ({ title: `Stammgruppe ${i + 1}`, members: home.map(x => ({ name: name(x.id), detail: privacy === 'discreet' ? `Thema ${x.topic + 1}` : c.jigsaw.topics[x.topic], topic: x.topic })) }));
   const pageSize = 6, totalPages = Math.max(1, Math.ceil(groups.length / pageSize));
   c.jigsaw.page = clamp(c.jigsaw.page || 0, 0, totalPages - 1);
   return { phase, groups: groups.slice(c.jigsaw.page * pageSize, (c.jigsaw.page + 1) * pageSize), count: c.jigsaw.topics.length, page: c.jigsaw.page, totalPages, totalGroups: groups.length };
@@ -2777,6 +3152,7 @@ function snapshot() {
     };
   }
   return {
+    ...layoutState(c),
     className: c ? c.name : '',
     theme: st.beamerTheme,
     clockStyle: st.clockStyle,
@@ -2807,6 +3183,7 @@ function onDashMessage(msg, source) {
     return;
   }
   if (msg.type === 'hello') {
+    if (screenCover) send('screen-cover', { mode:screenCover });
     pushState();
     if (rt.calculatorActive) send('calculator', { data: activeClass()?.calculator || null, historyVisible: rt.calculatorHistoryVisible });
     if (rt.presentationActive && rt.presentation) {
@@ -2822,6 +3199,7 @@ function onDashMessage(msg, source) {
     if (rt.jigsawShown && activeClass()) showJigsawOnBeamer(activeClass());
   }
   if (msg.type === 'command') {
+    if (msg.cmd === 'protect') { changePrivacy('protected'); pushState(); return; }
     if (msg.cmd === 'timer') timerToggle();
     if (msg.cmd === 'pick') pickRandom();
     if (msg.cmd === 'presentation-hide') { rt.presentationActive = false; rt.cameraActive = false; renderAll(); }
@@ -2834,7 +3212,7 @@ function onDashMessage(msg, source) {
     if (msg.cmd === 'qr-hide') { rt.qrActive = false; renderAll(); }
     if (msg.cmd === 'path-hide') { rt.pathActive = false; renderAll(); }
     if (msg.cmd === 'calculator-hide') { rt.calculatorActive = false; renderAll(); }
-    if (msg.cmd === 'groups-hide') { rt.groupShown = false; if (rt.page === 'gruppen') renderAll(); }
+    if (msg.cmd === 'groups-hide' && rt.layout!=='groups') { rt.groupShown = false; if (rt.page === 'gruppen') renderAll(); }
     if (msg.cmd === 'jigsaw-hide') { rt.jigsawShown = false; if (rt.page === 'gruppen') renderAll(); }
     if (msg.cmd === 'jigsaw-page' && rt.jigsawShown) jigsawSetPage(activeClass(), Number(msg.dir) || 0);
     if (msg.cmd === 'jigsaw-next-phase' && rt.jigsawShown) { const c = activeClass(); if (c && currentJigsaw(c)) { c.jigsaw.phase = c.jigsaw.phase === 'expert' ? 'home' : 'expert'; c.jigsaw.page = 0; save(); renderAll(); showJigsawOnBeamer(c); } }
@@ -2866,14 +3244,17 @@ function live(key, value, apply) {
 }
 function updateLive() {
   const connected = Date.now() - rt.lastPing < 5000;
-  live('beamer-status', connected, (el, v) => { el.innerHTML = `<span class="dot ${v ? 'on' : ''}"></span><span>${v ? 'Beamer verbunden' : 'Beamer nicht verbunden'}</span>`; });
-  live('beamer-btn', connected, (el, v) => { el.lastChild.textContent = v ? ' Beamer-Fenster zeigen' : ' Beamer öffnen'; });
+  live('beamer-status', connected, (el, v) => { el.title = v ? 'Beamer verbunden' : 'Beamer nicht verbunden'; el.setAttribute('role','img'); el.setAttribute('aria-label',el.title); el.innerHTML = `<span class="dot ${v ? 'on' : ''}"></span><span>${v ? 'Beamer verbunden' : 'Beamer nicht verbunden'}</span>`; });
+  live('beamer-btn', connected, (el, v) => { el.title = v ? 'Beamer-Fenster zeigen' : 'Beamer öffnen'; el.setAttribute('aria-label', el.title); });
 
   const t = store.timer, rem = timerRemaining(t);
   live('timer-display', fmtDur(rem), (el, v) => { el.textContent = v; });
   live('timer-bar', t.durationSec ? (rem / t.durationSec).toFixed(3) : '0', (el, v) => { el.style.width = (v * 100) + '%'; });
   live('timer-toggle', timerToggleLabel(), (el, v) => { el.textContent = v; });
-  live('top-timer', t.state === 'idle' ? '' : `${t.state === 'paused' ? 'Timer pausiert' : t.state === 'done' ? 'Timer abgelaufen' : 'Timer'} ${fmtDur(rem)}`, (el, v) => { el.textContent = v; el.hidden = !v; });
+  live('top-timer', t.state === 'idle' ? '' : `${t.state === 'paused' ? 'Timer pausiert' : t.state === 'done' ? 'Timer abgelaufen' : 'Timer'} ${fmtDur(rem)}`, (el, v) => {
+    el.title = v; el.setAttribute('aria-label',v); el.hidden = !v;
+    el.innerHTML = v ? icon('timer') + (t.state==='paused'?'Ⅱ ':t.state==='done'?'✓ ':'') + fmtDur(rem) : '';
+  });
 
   const n = rt.noise, s = store.settings.noise;
   const zone = n.level >= s.red ? 'red' : n.level >= s.yellow ? 'yellow' : 'green';
@@ -3329,9 +3710,9 @@ function pageUnterricht(c) {
     ${vocabPanel(c, 's7')}
     <section class="panel s5">
       <div class="panel-head"><h2>Hinweis am Beamer</h2></div>
-      <p class="muted small">Steht unter der Uhr, zum Beispiel die aktuelle Aufgabe.</p>
+      <p class="muted small">Für das Layout „Arbeitsauftrag“ kannst du hier mehrere Zeilen eingeben.</p>
       <div class="row nowrap">
-        <input type="text" value="${esc(store.message)}" data-input="message" placeholder="z. B. Buch S. 34, Nr. 2 a bis c" aria-label="Hinweis am Beamer">
+        <textarea rows="3" class="input" style="flex:1;min-width:0;resize:vertical" data-input="message" placeholder="z. B. Buch S. 34, Nr. 2 a bis c" aria-label="Hinweis am Beamer">${esc(store.message)}</textarea>
         <button class="btn ghost" data-action="message-clear">Leeren</button>
       </div>
     </section>
@@ -3476,6 +3857,7 @@ function docStopCamera() {
 function docStop() { docStopCamera(); rt.docActive = false; rt.docReady = false; if (rt.docShots.length) { rt.docIndex = Math.max(0,rt.docIndex); rt.docMode = 'shot'; } send('doc-hide'); renderAll(); }
 function docHideForOtherMode() { if (rt.docActive) { docCancelCountdown(false); rt.docActive = false; rt.docReady = false; clearTimeout(rt.docFrameTimer); send('doc-hide'); } }
 function docShow() {
+  if (privacy !== 'normal') { toast('Die Kamera bleibt im Privatsphärenmodus lokal.'); return; }
   const shot = rt.docShots[rt.docIndex];
   rt.docError = '';
   if (rt.docMode === 'live' && !rt.docStream && shot) rt.docMode = 'shot';
@@ -3505,6 +3887,7 @@ function docSelect(index) {
   renderAll();
 }
 function docFrameLoop() {
+  if (privacy !== 'normal') return;
   clearTimeout(rt.docFrameTimer);
   if (!rt.docActive || rt.docMode !== 'live' || !rt.docStream) return;
   const video = rt.docVideo;
@@ -3512,7 +3895,7 @@ function docFrameLoop() {
     const canvas = document.createElement('canvas'), scale = Math.min(1, 960 / video.videoWidth, 720 / video.videoHeight);
     canvas.width = Math.round(video.videoWidth * scale); canvas.height = Math.round(video.videoHeight * scale);
     canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-    const message = { app:'ta', from:ROLE, build:APP_BUILD, session:SESSION_ID, id:uid(), type:'doc-frame', data:canvas.toDataURL('image/jpeg', .68) };
+    const message = { app:'ta', from:ROLE, build:APP_BUILD, session:SESSION_ID, id:uid(), type:'doc-frame', privacy, privacyRevision, data:canvas.toDataURL('image/jpeg', .68) };
     if (peerWin && !peerWin.closed) { try { peerWin.postMessage(message, '*'); } catch (_) { /* BroadcastChannel kann übernehmen */ } }
     if (channel) { try { channel.postMessage(message); } catch (_) { /* nächstes Bild erneut versuchen */ } }
   }
@@ -4473,18 +4856,25 @@ function applyUiTheme() { document.documentElement.dataset.ui = isDarkUi() ? 'da
 
 function renderAll() {
   const c = activeClass(), dark = isDarkUi();
+  if (privacy === 'discreet' && c) ensureNumbers(c);
   if (rt.jigsawShown && !currentJigsaw(c)) { rt.jigsawShown = false; send('jigsaw-hide'); }
   applyUiTheme();
   $('#nav').innerHTML = PAGES.map(([id, label, ic]) => `<button data-action="nav" data-page="${id}" ${rt.page === id ? 'aria-current="page"' : ''}>${icon(ic)}<span>${label}</span></button>`).join('');
   $('#topbar').innerHTML = `
+    <div class="topRow"><div class="topInfo">
     <div class="class-pick">
-      ${store.classes.length ? `<label for="classSel">Klasse</label><select id="classSel" data-change="class-select">${store.classes.map(k => `<option value="${k.id}" ${k.id === store.activeClassId ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select>` : '<span class="muted">Noch keine Klasse</span>'}
+      ${store.classes.length ? `<label for="classSel">Klasse</label><select id="classSel" aria-label="Klasse" title="${esc(c?.name || 'Klasse wählen')}" data-change="class-select">${store.classes.map(k => `<option value="${k.id}" ${k.id === store.activeClassId ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select>` : '<span class="muted">Noch keine Klasse</span>'}
     </div>
     <div class="status" data-live="beamer-status"></div>
     <div class="status" data-live="top-timer" hidden></div>
-    <span class="spacer"></span>
-    <button class="btn ghost icon-only" data-action="ui-toggle" aria-label="${dark ? 'Helles Design' : 'Dunkles Design'}" title="${dark ? 'Helles Design' : 'Dunkles Design'}">${icon(dark ? 'sun' : 'moon')}</button>
-    <button class="btn primary" data-action="open-beamer" data-live="beamer-btn">${icon('screen')}<span> Beamer öffnen</span></button>`;
+    </div>
+    <div class="topTools" role="group" aria-label="Beamer und Darstellung">
+      ${layoutControl(true)}
+      ${privacyButton(true)}
+      ${coverControls(true)}
+      <button class="btn ghost icon-only" data-action="ui-toggle" aria-label="${dark ? 'Helles Design' : 'Dunkles Design'}" title="${dark ? 'Helles Design' : 'Dunkles Design'}">${icon(dark ? 'sun' : 'moon')}</button>
+      <button class="btn primary" data-action="open-beamer" data-live="beamer-btn">${icon('screen')}<span class="beamerLabel">Beamer</span></button>
+    </div></div>`;
   const pages = { unterricht: pageUnterricht, zufall: pageZufall, gruppen: pageGruppen, praesentation: pagePraesentation, dokumentenkamera: pageDokumentenkamera, youtube: pageYoutube, qr: pageQr, lern: pageLernpfad, promptwerkstatt: pagePromptWerkstatt, taschenrechner: pageTaschenrechner, timer: pageTimer, laut: pageLaut, karten: pageKarten, sterne: pageSterne, vokabeln: pageVokabeln, klassen: pageKlassen, einstellungen: pageEinstellungen };
   const anonActive = rt.page === 'anonymisierer';
   $('#page').hidden = anonActive || rt.page === 'taschenrechner';
@@ -4520,7 +4910,7 @@ function openStudentDialog(id) {
       <button class="iconbtn" data-action="dlg-close" aria-label="Schließen">×</button>
     </div>
     <label class="field"><span>Notiz (optional, nur für dich)</span><textarea id="cardNote" rows="2" placeholder="Was ist passiert?"></textarea></label>
-    <label class="check"><input type="checkbox" id="cardShow" ${store.settings.showCardsOnBeamer ? 'checked' : ''}><span>Am Beamer zeigen</span></label>
+    <label class="check"><input type="checkbox" id="cardShow" ${privacy !== 'normal' ? 'disabled' : ''} ${privacy === 'normal' && store.settings.showCardsOnBeamer ? 'checked' : ''}><span>Am Beamer zeigen</span></label>
     <div class="card-buttons">
       <button class="cardbtn green" data-action="give-card" data-type="green"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONS.star}</svg><span>Lob</span></button>
       <button class="cardbtn yellow" data-action="give-card" data-type="yellow"><span>Gelbe Karte</span></button>
@@ -4537,6 +4927,11 @@ function openStudentDialog(id) {
 
 /* ---------- Aktionen ---------- */
 const actions = {
+  privacy: showPrivacy,
+  'privacy-close': () => $('#privacyDialog').close(),
+  'privacy-set': el => { $('#privacyDialog').close(); changePrivacy(el.dataset.mode); },
+  cover: el => toggleCover(el.dataset.cover),
+  'release-cover': () => toggleCover(screenCover),
   'calculator-show': () => {
     if (!activeClass()) return;
     docHideForOtherMode();
@@ -4925,6 +5320,7 @@ const actions = {
 };
 
 const changes = {
+  'beamer-layout': el => changeLayout(el.value),
   'doc-device': el => { rt.docDeviceId = el.value; if (rt.docStream) docStart(); },
   'doc-file': el => { const files = Array.from(el.files); el.value = ''; if (files.length) docImportFiles(files); },
   'path-prompt-differentiate': el => { rt.pathPromptFields.differentiate = el.checked; updatePathPromptUi(); },
@@ -5105,6 +5501,145 @@ const submits = {
   },
 };
 
+// Sitzungszustand, unabhängig von Timer, Klasse und Medien.
+let screenCover = '';
+function coverControls(compact=false) {
+  const buttons = [['black','Schwarzbild','B'],['white','Weißbild','W']].map(([mode,label,key]) =>
+    `<button class="btn small" data-action="cover" data-cover="${mode}" aria-label="${label}" aria-pressed="${screenCover===mode}" aria-keyshortcuts="${key}" title="${label} umschalten (${key})">${compact?icon('swatch'):`${label} <kbd>${key}</kbd>`}</button>`).join('');
+  const preview = compact ? `<button class="btn" id="monitorToggle" data-action="monitor" aria-controls="monitor" aria-expanded="${!$('#monitor').hidden}" title="Live-Vorschau umschalten" aria-label="Live-Vorschau">${icon('eye')}</button>` : '';
+  return `<div class="coverControls ${compact?'topSegments':''}" role="group" aria-label="Beamerbild">${buttons}${preview}</div>`;
+}
+function setCover(mode) {
+  if (!['', 'black', 'white'].includes(mode)) return;
+  screenCover = mode;
+  if (IS_BEAMER) {
+    const layer = $('#screenCover');
+    layer.hidden = !mode;
+    layer.style.backgroundColor = mode;
+    $('#bm').inert = !!mode;
+    if (mode && document.fullscreenElement && document.fullscreenElement !== document.documentElement)
+      document.exitFullscreen().catch(() => {});
+  } else {
+    $$('[data-action="cover"]').forEach(btn => btn.setAttribute('aria-pressed', String(mode === btn.dataset.cover)));
+    const notice = $('#coverNotice');
+    notice.hidden = !mode;
+    notice.textContent = mode ? (mode === 'black' ? 'Schwarzbild' : 'Weißbild') + ' aktiv · Bild freigeben' : '';
+  }
+}
+function toggleCover(mode) {
+  setCover(screenCover === mode ? '' : mode);
+  send('screen-cover', { mode: screenCover });
+}
+function coverShortcut(e) {
+  if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey ||
+      e.target.isContentEditable || e.target.closest('input,textarea,select,[role="textbox"]') || $('#dlg')?.open) return false;
+  const key = e.key.toLowerCase();
+  if (key !== 'b' && key !== 'w') return false;
+  e.preventDefault();
+  if (!e.repeat) toggleCover(key === 'b' ? 'black' : 'white');
+  return true;
+}
+
+// Nur auf Anfrage an das zugehörige Lehrerfenster antworten.
+function reportPreview(target) {
+  if (screenCover) {
+    target.postMessage({app:'ta-preview', privacy, privacyRevision, width:innerWidth, height:innerHeight,
+      html:`<div style="position:fixed;inset:0;background:${screenCover}"></div>`}, '*');
+    return;
+  }
+  const view = $('#bm').cloneNode(true);
+  view.querySelectorAll('[hidden],script,canvas,.bm-controls').forEach(el => el.remove());
+  view.querySelectorAll('iframe,video,#bmDocument').forEach(el => {
+    const label = document.createElement('div');
+    label.style.cssText = 'position:absolute;inset:0;display:grid;place-content:center;background:#152544;color:white;font:600 5vmin system-ui;text-align:center';
+    label.textContent = (el.title || 'Kamera') + ' · keine Bildvorschau';
+    el.replaceWith(label);
+  });
+  target.postMessage({app:'ta-preview', privacy, privacyRevision, width:innerWidth, height:innerHeight, html:view.outerHTML}, '*');
+}
+
+function initPreview() {
+  const box = $('#monitor'), stage = $('#monitorStage'), frame = $('#monitorFrame');
+  const status = $('#monitorStatus'), dock = $('#monitorDock');
+  let floating = false, last = 0, width = 0, height = 0, previous = '';
+  const compact = matchMedia('(max-width: 1330px)');
+  const free = () => floating || compact.matches;
+  function fit() {
+    if (box.hidden) return;
+    if (free() && box.style.left) {
+      box.style.left = clamp(box.offsetLeft, 0, Math.max(0, innerWidth-box.offsetWidth))+'px';
+      box.style.top = clamp(box.offsetTop, 0, Math.max(0, innerHeight-box.offsetHeight))+'px';
+    }
+    if (width) frame.style.transform = 'scale('+stage.clientWidth/width+')';
+  }
+  function position() {
+    document.body.classList.toggle('monitor-open', !box.hidden && !free());
+    box.classList.toggle('floating', free());
+    dock.hidden = compact.matches;
+    dock.textContent = floating ? 'Andocken' : 'Lösen';
+    fit();
+  }
+  function poll() {
+    if (box.hidden) return;
+    if (!peerWin || peerWin.closed || Date.now()-last > 3000 || document.hidden) {
+      frame.hidden = true;
+      status.hidden = false;
+      status.textContent = !peerWin || peerWin.closed ? 'Beamer öffnen, um die Vorschau zu sehen.' : 'Warte auf Beamerbild …';
+    }
+    if (peerWin && !peerWin.closed && !document.hidden)
+      peerWin.postMessage({app:'ta-preview-request'}, '*');
+  }
+  window.addEventListener('message', e => {
+    const m = e.data;
+    if (box.hidden || !peerWin || e.source !== peerWin || m?.app !== 'ta-preview' || m.privacy !== privacy || m.privacyRevision !== privacyRevision || !m.width || !m.height) return;
+    const doc = frame.contentDocument;
+    if (!doc?.body || !doc.getElementById('monitorRoot')) return;
+    last = Date.now();
+    status.hidden = true;
+    frame.hidden = false;
+    if (width !== m.width || height !== m.height) {
+      width = m.width; height = m.height;
+      stage.style.aspectRatio = width+'/'+height;
+      frame.style.width = width+'px';
+      frame.style.height = height+'px';
+    }
+    if (previous !== m.html) {
+      doc.getElementById('monitorRoot').innerHTML = m.html;
+      previous = m.html;
+    }
+    fit();
+  });
+  actions.monitor = () => {
+    box.hidden = !box.hidden;
+    $('#monitorToggle').setAttribute('aria-expanded', String(!box.hidden));
+    if (box.hidden) {
+      last = 0; previous = '';
+      frame.contentDocument?.getElementById('monitorRoot')?.replaceChildren();
+    } else if (!frame.hasAttribute('srcdoc')) {
+      const css = Array.from(document.querySelectorAll('style'), s => s.textContent).join('\n');
+      frame.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:"><style>${css} *{animation:none!important;transition:none!important}</style><body class="beamer idle"><div id="monitorRoot"></div>`;
+    }
+    position(); poll();
+  };
+  dock.onclick = () => { floating = !floating; position(); };
+  const grip = $('#monitorGrip');
+  grip.onpointerdown = e => {
+    if (!free() || e.button !== 0) return;
+    grip.setPointerCapture(e.pointerId);
+    const dx = e.clientX-box.offsetLeft, dy = e.clientY-box.offsetTop;
+    grip.onpointermove = ev => {
+      box.style.left = ev.clientX-dx+'px';
+      box.style.top = ev.clientY-dy+'px';
+      fit();
+    };
+  };
+  grip.onlostpointercapture = () => grip.onpointermove = null;
+  new ResizeObserver(fit).observe(box);
+  window.addEventListener('resize', position);
+  document.addEventListener('visibilitychange', poll);
+  setInterval(poll, 400);
+}
+
 function initDashboard() {
   document.body.classList.add('dash');
   $('#app').innerHTML = `
@@ -5121,10 +5656,21 @@ function initDashboard() {
         <main class="page anonymizer-page" id="anonPage" hidden><iframe class="anonymizer-frame" id="anonFrame" title="Anonymisierer" sandbox="allow-scripts" allow="clipboard-write" referrerpolicy="no-referrer"></iframe></main>
       </div>
     </div>
+    <button class="btn" id="coverNotice" data-action="release-cover" hidden></button>
+    <aside id="monitor" hidden aria-label="Beamer-Vorschau">
+      <div class="monitorBar"><strong id="monitorGrip">Beamer</strong><button class="btn" id="monitorDock">Lösen</button><button class="btn" data-action="monitor" aria-label="Vorschau schließen">×</button></div>
+      <div id="monitorStage"><span id="monitorStatus" role="status"></span><iframe hidden id="monitorFrame" title="Aktuelle Beameransicht" sandbox="allow-same-origin" tabindex="-1"></iframe></div>
+      ${coverControls()}
+      ${layoutControl()}
+      ${privacyButton()}
+      <div class="monitorBar"><span class="status" data-live="beamer-status"></span></div>
+    </aside>
     <video id="docCaptureVideo" muted autoplay playsinline aria-hidden="true" style="position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:0;pointer-events:none"></video>
+    <dialog id="privacyDialog" aria-labelledby="privacyTitle"></dialog>
     <dialog id="dlg" aria-label="Schüler:in"></dialog>
     <div class="toasts" id="toasts" aria-live="polite"></div>`;
 
+  initPreview();
   const anonFrame = $('#anonFrame');
   anonFrame.addEventListener('load', () => anonFrame.contentWindow?.postMessage({ app: 'ta-anon-theme', ui: isDarkUi() ? 'dark' : 'light' }, '*'));
   window.addEventListener('message', e => {
@@ -5147,6 +5693,10 @@ function initDashboard() {
 
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
+    if (el && privacy !== 'normal' && (['calculator-show','doc-show','presentation-show','web-show','youtube-show','qr-show','path-show','liga-show','camera-toggle'].includes(el.dataset.action) ||
+        privacy === 'protected' && ['groups-show','call-student','jigsaw-show'].includes(el.dataset.action))) {
+      e.preventDefault(); toast('Am Beamer gesperrt · Privatsphäre '+privacyLabels[privacy]); return;
+    }
     if (el && !el.disabled && actions[el.dataset.action]) { e.preventDefault(); actions[el.dataset.action](el, e); return; }
     const dlg = $('#dlg');
     if (e.target === dlg) dlg.close();   // Klick auf den Hintergrund
@@ -5189,6 +5739,7 @@ function initDashboard() {
   darkQuery.addEventListener('change', () => { if (store.settings.uiTheme === 'auto') renderAll(); });
   // Tastenkürzel, solange nicht in ein Feld getippt wird
   document.addEventListener('keydown', e => {
+    if (privacyShortcut(e) || $('#privacyDialog')?.open || coverShortcut(e)) return;
     if (document.fullscreenElement === $('#docPreviewWrap') && rt.docMode === 'shot' && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const direction = { ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up', ArrowDown:'down' }[e.key];
       if (direction) { e.preventDefault(); docPanSelected(direction); return; }
@@ -5220,6 +5771,8 @@ function setText(id, str) {
 function beamerHTML() {
   return `
   <div class="bm no-ampel" id="bm" data-theme="board">
+    <section id="layoutStage" hidden></section>
+    <div id="mediaLight" class="layoutLight" hidden></div>
     <header class="bm-top">
       <div class="bm-class" id="bmClass"></div>
       <div class="bm-when"><span id="bmDate"></span><span class="t" id="bmTime"></span></div>
@@ -5596,6 +6149,8 @@ function documentCountdown(remaining) {
 
 function applyState(st) {
   B.st = st;
+  renderLayout(st);
+  tickLayout(st,new Date());
   if (st.calculator?.active) showCalculator(st.calculator.data, st.calculator.historyVisible);
   else if (!$('#bmCalculator').hidden) hideCalculator();
   if (st.documentCamera?.active) {
@@ -5676,6 +6231,7 @@ function renderGoal(r) {
 
 function beamerTick() {
   const now = new Date();
+  tickLayout(B.st,now);
   const hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
   setText('bmHM', hm);
   setText('bmS', pad(now.getSeconds()));
@@ -5706,7 +6262,8 @@ function beamerTick() {
     box.classList.toggle('running', t.state === 'running');
   }
   const presentationTimer = $('#bmPresentationTimer'), prefs = B.st?.presentationTools || {}, overlayTime = B.presentationTimer || t;
-  presentationTimer.hidden = !B.presentationVisible || prefs.showTimer === false || !overlayTime || overlayTime.state === 'idle';
+  const mediaActive = B.st?.layout==='media' && ['bmDocument','bmWeb','bmYoutube'].some(id=>!$('#'+id).hidden);
+  presentationTimer.hidden = (!B.presentationVisible && !mediaActive) || prefs.showTimer === false || !overlayTime || overlayTime.state === 'idle';
   presentationTimer.classList.toggle('is-visible', !presentationTimer.hidden);
   if (!presentationTimer.hidden) {
     const camera = $('#bmCamera');
@@ -5850,6 +6407,7 @@ function confetti() {
   })(start);
 }
 function handleEvent(name, d) {
+  if (B.st?.layout==='exam' && ['goal','star','record','timerEnd'].includes(name)) return;
   if (name === 'pick') overlayPick(d);
   else if (name === 'card') overlayCard(d);
   else if (name === 'goal') overlayGoal(d);
@@ -5883,8 +6441,11 @@ function initHostedHint() {
 function initBeamer() {
   document.body.classList.add('beamer');
   document.title = 'Teaching Assistant Beamer';
-  $('#app').innerHTML = beamerHTML();
+  $('#app').innerHTML = beamerHTML() + '<div id="screenCover" hidden></div>';
   peerWin = window.opener || null;
+  window.addEventListener('message', e => {
+    if (e.source && e.source === peerWin && e.data?.app === 'ta-preview-request') reportPreview(e.source);
+  });
   listen((msg, source) => {
     if (source && !peerWin) peerWin = source;
     if (!$('#bmJigsaw').hidden && (['presentation', 'youtube', 'web', 'path', 'doc-show', 'calculator'].includes(msg.type) || (msg.type === 'event' && ['groups', 'qr'].includes(msg.name)))) {
@@ -5936,7 +6497,7 @@ function initBeamer() {
   $('#bmJigsawPrev').addEventListener('click', () => send('command', { cmd: 'jigsaw-page', dir: -1 }));
   $('#bmJigsawNext').addEventListener('click', () => send('command', { cmd: 'jigsaw-page', dir: 1 }));
   $('#bmJigsawNextPhase').addEventListener('click', () => send('command', { cmd: 'jigsaw-next-phase' }));
-  window.addEventListener('resize', () => { if (!$('#bmCalculator').hidden) requestAnimationFrame(fitCalculatorFormulas); if (!$('#bmJigsaw').hidden) requestAnimationFrame(fitJigsawCards); });
+  window.addEventListener('resize', () => { fitLayout(); if (!$('#bmCalculator').hidden) requestAnimationFrame(fitCalculatorFormulas); if (!$('#bmJigsaw').hidden) requestAnimationFrame(fitJigsawCards); });
   $('#bmDocumentExit').addEventListener('click', () => { hideDocument(); send('command', { cmd: 'doc-hide' }); });
   $('#bmDocumentFullscreen').addEventListener('click', toggleFullscreen);
   $('#bmWebExternal').addEventListener('click', e => {
@@ -5966,6 +6527,7 @@ function initBeamer() {
   document.addEventListener('mousemove', wake);
   wake();
   document.addEventListener('keydown', e => {
+    if (privacyShortcut(e) || $('#privacyDialog')?.open || coverShortcut(e)) return;
     if (!$('#bmJigsaw').hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); send('command', { cmd: 'jigsaw-page', dir: e.key === 'ArrowLeft' ? -1 : 1 }); return; }
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
     else if (e.key === 'Escape') hideOverlay();
