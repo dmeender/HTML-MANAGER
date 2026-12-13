@@ -17,7 +17,7 @@ Die Sperre betrifft nur die Dashboard-Ansicht. Sie ist kein Zugriffsschutz für 
 
 ## Manager und weitere Planung
 
-Die 33 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Ein Bereichswechsel setzt sie zurück.
+Die 34 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Ein Bereichswechsel setzt sie zurück.
 
 ### Phase 2 – Unterrichtsalltag
 

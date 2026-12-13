@@ -297,3 +297,5 @@ mark{background:#fef08a;color:inherit;border-radius:3px}
   #navigation button{font-size:14px}
   #navigation [data-view="Unterrichtsmappen"]{grid-column:1/-1}
 }
+.material-password{flex-basis:100%}
+.material-password code{user-select:all}

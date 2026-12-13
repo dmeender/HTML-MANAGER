@@ -128,11 +128,22 @@
       const actions=document.createElement('div');actions.className='resource-actions';
       const open=document.createElement('a');open.className='resource-open';open.textContent='Öffnen ↗';open.href=page.file;open.target='_blank';open.rel='noopener';
       const copy=document.createElement('button');copy.className='resource-copy';copy.type='button';copy.textContent='Link kopieren';
-      copy.addEventListener('click',async()=>{
-        const url=new URL(page.file,siteRoot).href;let copied=false;
-        try{await navigator.clipboard.writeText(url);copied=true}catch{
-          const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();try{copied=document.execCommand('copy')}catch{}field.remove();
+      async function copyText(text){
+        try{
+          await navigator.clipboard.writeText(text);
+          return true;
+        }catch{
+          const field=document.createElement('textarea');
+          field.value=text;
+          field.style.position='fixed';
+          field.style.opacity='0';
+          document.body.append(field);
+          field.select();
+          try{return document.execCommand('copy')}catch{return false}finally{field.remove()}
         }
+      }
+      copy.addEventListener('click',async()=>{
+        const copied=await copyText(new URL(page.file,siteRoot).href);
         status.textContent=copied?'Link kopiert':'Kopieren nicht möglich';
         if(!copied&&!actions.querySelector('.resource-link'))actions.append(resourceLink(page));
       });
@@ -163,7 +174,24 @@
           updateStar();
           if(view==='Favoriten')render();
         });
-        actions.append(copy,star,status);
+        actions.append(copy,star);
+        if(page.password){
+          const row=document.createElement('div');
+          row.className='tool-password private material-password';
+          const value=document.createElement('code');
+          value.textContent=page.password;
+          const passwordCopy=document.createElement('button');
+          passwordCopy.type='button';
+          passwordCopy.className='resource-copy';
+          passwordCopy.textContent='Passwort kopieren';
+          passwordCopy.addEventListener('click',async()=>{
+            status.textContent=await copyText(page.password)
+              ?'Passwort kopiert':'Bitte das Passwort markieren und manuell kopieren.';
+          });
+          row.append('Passwort',value,passwordCopy);
+          actions.append(row);
+        }
+        actions.append(status);
         if(view!=='Unterrichtsmappen'){
           const add=folderButton('＋ Zur Unterrichtsmappe hinzufügen',()=>chooseFolder(page,status),'folder-add');
           actions.append(add);

@@ -42,6 +42,8 @@
       ]},{name:'Mediencheck',pages:[
         {presentable:true,kind:'Lernweg',title:'App+On – Schüler-Lernweg',description:'Fünf Etappen zu Persönlichkeitsrechten, belastenden Inhalten, Cybermobbing und Handynutzung mit Ergebnisabgabe.',file:'inhalte/werte-und-normen/klasse-6/mediencheck/AppOn_Schueler.html',bundle:'App+On · Mediencheck',bundleRole:'Schüler-Lernweg'},
         {kind:'Lehrer-Dashboard',title:'App+On – Lehrer-Dashboard',description:'Ergebnisse per QR-Code oder JSON importieren, Lernstände auswerten und Musterlösungen ansehen.',file:'inhalte/werte-und-normen/klasse-6/mediencheck/AppOn_Lehrkraft.html',bundle:'App+On · Mediencheck',bundleRole:'Lehrer-Dashboard'}
+      ]}]},{name:'Klasse 7',topics:[{name:'Soziale Rollen',pages:[
+        {presentable:true,kind:'Präsentation',title:'Soziale Rollen',description:'Passwortgeschützte Präsentation für Werte und Normen in Klasse 7.',password:'Rolle7',file:'inhalte/werte-und-normen/klasse-7/soziale-rollen/soziale-rollen.html'}
       ]}]},{name:'Klasse 8',topics:[{name:'Weihnachten',pages:[
         {kind:'Präsentation',title:'Weihnachten weltweit – Lehrerpräsentation',description:'Rechercheprojekt zum Vergleich von Weihnachtsbräuchen in zwei Ländern, mit Beispielen, Leitfrage und Lehrernotizen.',file:'inhalte/werte-und-normen/klasse-8/weihnachten/Lehrerpraesentation_Weihnachtsbraeuche_Klasse8_OFFLINE.html'}
       ]}]},{name:'Klasse 10',topics:[{name:'Wahrheit und Wirklichkeit',pages:[
