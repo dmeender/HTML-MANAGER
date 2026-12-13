@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HTML-Manager · Dashboard</title>
   <link rel="stylesheet" href="dashboard.css">
+  <script src="preferences.js"></script>
   <script src="auth-config.js"></script>
   <script src="vault.js"></script>
   <script src="catalog.js"></script>
@@ -35,6 +36,7 @@
       <strong>Weitere Bereiche</strong>
       <button data-view="Lumara"><span>✧</span>Lumara</button>
       <button class="private" data-view="Lehrkraft-Bereich"><span>✦</span>Lehrkraft-Bereich</button>
+      <button class="private" id="settingsButton" aria-haspopup="dialog"><span aria-hidden="true">⚙</span>Einstellungen</button>
     </nav>
     <main>
       <div class="page-heading"><h1 id="heading">Meine Unterrichtsseiten</h1><span class="count" id="count" role="status"></span></div>
@@ -83,6 +85,24 @@
       </section>
     </main>
   </div>
+  <dialog class="lumara-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" id="settingsForm">
+      <div class="dialog-head"><div><span class="eyebrow">HTML-Manager</span><h2 id="settingsTitle">Einstellungen</h2></div>
+        <button class="dialog-close" aria-label="Schließen">×</button></div>
+      <fieldset><legend>Darstellung</legend>
+        <label>Design<select name="theme"><option value="system">Systemeinstellung</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
+        <label>Standardansicht<select name="layout"><option value="cards">Karten</option><option value="list">Liste</option></select></label>
+        <label>Schriftgröße<select name="size"><option value="small">Klein</option><option value="normal">Normal</option><option value="large">Groß</option></select></label>
+        <label>Kartenabstände<select name="spacing"><option value="compact">Kompakt</option><option value="normal">Normal</option><option value="roomy">Großzügig</option></select></label>
+      </fieldset>
+      <fieldset><legend>Automatische Sperre</legend>
+        <label>Bei Inaktivität<select name="idle"><option value="0">Deaktiviert</option><option value="5">Nach 5 Minuten</option><option value="15">Nach 15 Minuten</option><option value="30">Nach 30 Minuten</option><option value="60">Nach 60 Minuten</option></select></label>
+        <p>Die Sperre gilt auch beim Präsentieren. Aktivitäten in anderen Tabs zählen nicht. Bereits geöffnete Unterrichtsseiten bleiben offen.</p>
+      </fieldset>
+      <p role="status" id="settingsNotice"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="settingsReset">Standardwerte</button><button class="lumara-create">Fertig</button></div>
+    </form>
+  </dialog>
   <dialog id="folderDialog" class="lumara-dialog" aria-labelledby="folderHeading">
     <div class="dialog-head"><h2 id="folderHeading"></h2><button class="dialog-close" aria-label="Schließen" onclick="this.closest('dialog').close()">×</button></div>
     <p id="folderTarget"></p>
@@ -516,6 +536,7 @@
       catch{preview.focus();preview.select();$('lumaraStatus').textContent='Der Auftrag ist unten markiert. Kopiere ihn mit Strg/Cmd + C und füge ihn in Codex ein.'}
     });
     $('lockButton').addEventListener('click',showLock);
+    preferences.init();
     initVault();
     render();
   </script>

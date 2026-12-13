@@ -32,6 +32,10 @@ Unter „Mein Unterricht → Unterrichtsmappen“ eine Mappe anlegen. Materialie
 
 „Exportieren“ speichert eine JSON-Datei **einschließlich privater Notizen** und Verweisen auf die Katalogdateien. „Importieren“ fügt eine Kopie hinzu. Namenskonflikte werden durch Nummerierung gelöst. Ohne Export sind die Mappen an das Browserprofil und die Website gebunden. Beim Löschen der Websitedaten gehen sie verloren.
 
-### Für später vorgemerkt
+### Phase 3 – Einstellungen
 
-- **Phase 3 – verbleibende Punkte** – Dark Mode, persönliche Darstellungseinstellungen und optionale automatische Sperre nach Inaktivität.
+Unter „Weitere Bereiche → Einstellungen“ werden Änderungen sofort für dieses Browserprofil gespeichert. Die Standardwerte sind Systemdesign, Karten, normale Schrift und normale Abstände. Der Umschalter neben den Filtern und die Standardansicht verwenden dieselbe Auswahl. Die Gestaltung betrifft den Manager einschließlich Sperrbildschirm, nicht die eigenständigen Materialien.
+
+Die automatische Sperre ist anfangs ausgeschaltet. Optional sperrt sich der jeweilige Manager-Tab nach 5, 15, 30 oder 60 Minuten ohne Eingabe, auch im Präsentationsmodus. Die Rückkehr aus einem Hintergrundtab prüft das Zeitlimit erneut. Geöffnete Materialien und andere Tabs bleiben unabhängig. „Standardwerte“ setzt nur die Anzeigeoptionen und die automatische Sperre zurück.
+
+Bei der Veröffentlichung auch `preferences.js` mit hochladen. Der lokale Test läuft mit `node tests/preferences.cjs`.

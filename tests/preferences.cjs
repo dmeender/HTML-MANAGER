@@ -1,0 +1,70 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(require.resolve('../preferences.js'),'utf8');
+const storage = new Map();
+
+function setup() {
+  let now = 0, pending, locks = 0;
+  const listeners = {};
+  const listen = (event,fn) => { listeners[event]=fn; };
+  const system = {matches:true,addEventListener:listen};
+  const document = {documentElement:{dataset:{}},body:{dataset:{layout:'list'}},addEventListener:listen};
+  const fields = Object.fromEntries(['layout','theme','size','spacing','idle'].map(k=>[k,{}]));
+  const controls = {settingsDialog:{showModal(){}},settingsForm:{elements:fields},lockScreen:{hidden:true}};
+  const $ = id => controls[id] ??= {};
+  const context = {
+    document, $, window:{matchMedia:()=>system,addEventListener:listen},
+    Date:{now:()=>now}, setTimeout:(fn,delay)=>pending={fn,at:now+delay}, clearTimeout:()=>pending=null,
+    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    layoutKey:'layout', setLayout:v=>document.body.dataset.layout=v,
+    maskPasswords(){}, showLock(){locks++;controls.lockScreen.hidden=false}
+  };
+  vm.runInNewContext(source+'\npreferences.init()',context);
+  $('settingsButton').onclick();
+  return {fields,root:document.documentElement.dataset,system,listeners,$,
+    save:()=>$('settingsForm').onchange(),locked:()=>locks,
+    advance(ms,background=false){
+      now+=ms;
+      if (!background && pending && pending.at<=now) pending.fn();
+    }};
+}
+
+const app=setup();
+assert.equal(app.root.theme,'dark');
+app.system.matches=false;
+app.listeners.change();
+assert.equal(app.root.theme,'light');
+assert.equal(app.fields.layout.value,'list');
+app.fields.theme.value='dark';
+app.fields.size.value='large';
+app.fields.spacing.value='compact';
+app.fields.layout.value='cards';
+app.save();
+assert.equal(storage.get('layout'),'cards');
+app.listeners.change();
+assert.equal(app.root.theme,'dark');
+assert.equal(setup().root.spacing,'compact');
+assert.equal(setup().root.size,'large');
+app.advance(7200000);
+assert.equal(app.locked(),0);
+for(const minutes of [5,15,30,60]){
+  const test=setup();
+  test.fields.idle.value=String(minutes);
+  test.save();
+  test.advance(minutes*60000-1000);
+  test.listeners.keydown({isTrusted:true});
+  test.advance(1000);
+  assert.equal(test.locked(),0);
+  test.advance(minutes*60000-1000);
+  assert.equal(test.locked(),1);
+}
+const wake=setup();
+wake.save();
+wake.advance(7200000,true);
+wake.listeners.visibilitychange();
+assert.equal(wake.locked(),1);
+app.$('settingsReset').onclick();
+assert.equal(app.fields.idle.value,'0');
+assert.equal(app.root.theme,'light');
+console.log('Anzeige, Speicherung, Standardwerte, vier Zeitlimits und Hintergrundpause geprüft.');

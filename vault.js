@@ -20,6 +20,7 @@ function maskPasswords() {
   document.querySelectorAll('.vault-row').forEach(row => row.mask());
 }
 function showLock() {
+  preferences.stop();
   lockGeneration++;
   passwords = null;
   maskPasswords();
@@ -105,6 +106,7 @@ function initVault() {
       if (generation !== lockGeneration) return;
       passwords = result;
       $('lockScreen').hidden = true;
+      preferences.start();
       document.querySelector('header').inert = document.querySelector('.app-shell').inert = false;
       $('search').focus();
     } catch {
