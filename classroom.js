@@ -46,7 +46,7 @@ function drawCode(canvas, url) {
 
 function showCode(page) {
   const canvas = $('qrCanvas');
-  const url = new URL(page.file, siteRoot).href;
+  const url = materialUrl(page.file, siteRoot);
   drawCode(canvas, url);
   $('qrTitle').textContent = page.title;
   $('qrDownload').href = canvas.toDataURL('image/png');

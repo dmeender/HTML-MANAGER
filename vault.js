@@ -84,6 +84,7 @@ function initVault() {
   for (const link of document.querySelectorAll('.tool-card a[href], a.tool-card[href]')) {
     const file = link.getAttribute('href');
     if (!file.endsWith('.html')) continue;
+    prepareMaterialLink(link,file);
     const group = document.createElement('div');
     group.className = 'vault-tool';
     link.replaceWith(group);

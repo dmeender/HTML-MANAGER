@@ -139,6 +139,20 @@
     const $=id=>document.getElementById(id);
     const siteRoot='https://dmeender.github.io/HTML-MANAGER/';
 
+    // Keep catalog paths stable for the vault, favorites and lesson folders.
+    function materialUrl(file,base=document.baseURI){
+      const url=new URL(file,base);
+      if(/^https?:$/.test(url.protocol))url.searchParams.set('v',Date.now().toString(36));
+      return url.href;
+    }
+    function prepareMaterialLink(link,file){
+      const refresh=()=>{link.href=materialUrl(file)};
+      refresh();
+      link.addEventListener('click',refresh);
+      link.addEventListener('auxclick',refresh);
+      link.addEventListener('contextmenu',refresh);
+    }
+
 
     async function copyText(text){
       try{
@@ -176,10 +190,10 @@
 
     function resourceActions(page){
       const actions=document.createElement('div');actions.className='resource-actions';
-      const open=document.createElement('a');open.className='resource-open';open.textContent='Öffnen ↗';open.href=page.file;open.target='_blank';open.rel='noopener';
+      const open=document.createElement('a');open.className='resource-open';open.textContent='Öffnen ↗';prepareMaterialLink(open,page.file);open.target='_blank';open.rel='noopener';
       const copy=document.createElement('button');copy.className='resource-copy';copy.type='button';copy.textContent='Link kopieren';
       copy.addEventListener('click',async()=>{
-        const copied=await copyText(new URL(page.file,siteRoot).href);
+        const copied=await copyText(materialUrl(page.file,siteRoot));
         status.textContent=copied?'Link kopiert':'Kopieren nicht möglich';
         if(!copied&&!actions.querySelector('.resource-link'))actions.append(resourceLink(page));
       });
@@ -232,7 +246,7 @@
     function resourceLink(page){
       const line=document.createElement('div');line.className='resource-link';
       const label=document.createElement('span');label.textContent='Link';
-      const link=document.createElement('a');link.href=page.file;link.target='_blank';link.rel='noopener';link.textContent=new URL(page.file,siteRoot).href;
+      const link=document.createElement('a');prepareMaterialLink(link,page.file);link.target='_blank';link.rel='noopener';link.textContent=materialUrl(page.file,siteRoot);
       line.append(label,link);return line;
     }
     function showTopicDetails(subject,group,topic,pages,button){

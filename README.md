@@ -39,3 +39,9 @@ Unter „Weitere Bereiche → Einstellungen“ werden Änderungen sofort für di
 Die automatische Sperre ist anfangs ausgeschaltet. Optional sperrt sich der jeweilige Manager-Tab nach 5, 15, 30 oder 60 Minuten ohne Eingabe, auch im Präsentationsmodus. Die Rückkehr aus einem Hintergrundtab prüft das Zeitlimit erneut. Geöffnete Materialien und andere Tabs bleiben unabhängig. „Standardwerte“ setzt nur die Anzeigeoptionen und die automatische Sperre zurück.
 
 Bei der Veröffentlichung auch `preferences.js` mit hochladen. Der lokale Test läuft mit `node tests/preferences.cjs`.
+
+### Versionsanzeige und Cache
+
+Bei HTTP(S) erhält der Materiallink beim Öffnen, Kopieren oder Erzeugen eines QR-Codes einen neuen Zeitstempel im Parameter `v`. Dieser Wert dient nur der Cache-Umgehung. Lokale Dateipfade und gespeicherte Zuordnungen bleiben unverändert. Bereits geöffnete Tabs und früher verteilte Links werden nicht automatisch aktualisiert.
+
+Der Teaching Assistant zeigt die ersten acht Hex-Zeichen des zufälligen Salts seiner verschlüsselten Fassung als Versionskennung. Bei erneuter Verschlüsselung wechselt die Kennung. Der Dateistand folgt der Änderungszeit, die der Browser für die lokale oder ausgelieferte Datei meldet. Das Datum kann sich beim Kopieren oder Veröffentlichen ändern.
