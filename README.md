@@ -2,22 +2,21 @@
 
 Das Dashboard wird auf GitHub Pages als statische Website veröffentlicht. Die HTML-Seiten unter `inhalte/` sind eigenständig und direkt erreichbar.
 
-## Passwort einrichten
+## Verschlüsselung und Anmeldung
 
-1. `setup.html` lokal im Browser öffnen und ein eigenes Passwort (mindestens 12 Zeichen) festlegen.
-2. Die heruntergeladene `auth-config.js` neben `index.html` speichern.
-3. Beide Dateien und den Ordner `inhalte/` in ein öffentliches GitHub-Repository hochladen.
-4. Unter **Settings → Pages** als Quelle **Deploy from a branch**, Branch **main** und Ordner **/(root)** wählen. Die Datei `.nojekyll` sorgt dafür, dass GitHub Pages die statischen Dateien unverändert ausliefert.
+Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Das Masterpasswort entschlüsselt ihn über `vault.js` lokal im Browser. Jede der 40 HTML-Dateien unter `inhalte/` hat ein eigenes zufälliges Passwort. Links und QR-Codes enthalten nur die Adresse. Die Lumara-Textdateien sind weiterhin öffentlich.
 
-Die Startseite heißt `index.html`. Nach der Veröffentlichung liegt sie unter `https://<GitHub-Name>.github.io/<Repository-Name>/`.
-
-Die Sperre betrifft nur die Dashboard-Ansicht. Sie ist kein Zugriffsschutz für veröffentlichte Dateien oder deren URLs. Das Passwort selbst wird nicht gespeichert, aber der Prüfwert liegt auf der öffentlichen Website. Deshalb ein starkes, nur hier verwendetes Passwort wählen.
-
-`setup.html` dient nur der lokalen Einrichtung und wird durch `.gitignore` nicht veröffentlicht.
+- Bei jedem Neuladen neu entsperren. „Sperren“ verwirft den Zugriff auf die entschlüsselte Liste. Angezeigte Passwörter werden nach 15 Sekunden, beim Tabwechsel und beim Präsentieren verborgen. Die Zwischenablage und bereits geöffnete Unterrichtsseiten bleiben davon unberührt.
+- Die Dateipfade dienen als Schlüssel. Beim Umbenennen oder Ergänzen von Dateien auch den Speicher aktualisieren. Die verschlüsselten HTML-Dateien, den Manager und die passende Konfiguration gemeinsam sichern und veröffentlichen.
+- Das frühere Setup für reine Passwortprüfung darf die Konfiguration nicht überschreiben. Ohne Masterpasswort können die Materialpasswörter aus dem Speicher nicht wiederhergestellt werden. Masterpasswort separat sicher aufbewahren.
+- Format für Speicher und Materialien: Base64 aus 16 Byte zufälligem Salt, 12 Byte IV und AES-256-GCM-Chiffrat mit 16 Byte Tag. PBKDF2-SHA-256 mit 600 000 Iterationen. Der Speicher enthält ein JSON-Objekt aus relativem Pfad und Passwort.
+- Ältere öffentliche Git-Versionen und heruntergeladene Kopien bleiben zugänglich. Nur die jeweils verschlüsselte Fassung ist geschützt. Der Katalog selbst bleibt öffentlich lesbar.
 
 ## Manager und weitere Planung
 
 Die 34 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Ein Bereichswechsel setzt sie zurück.
+
+Über „Karten“ und „Liste“ neben den Filtern lässt sich die Darstellung wechseln. Der Browser speichert die Auswahl lokal. In der Liste öffnet „•••“ die Aktionen zum Kopieren des Links und Hinzufügen zu einer Mappe. Das Auge zeigt das Passwort an, die Zwischenablage kopiert es.
 
 ### Phase 2 – Unterrichtsalltag
 

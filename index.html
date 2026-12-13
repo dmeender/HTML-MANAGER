@@ -6,6 +6,7 @@
   <title>HTML-Manager · Dashboard</title>
   <link rel="stylesheet" href="dashboard.css">
   <script src="auth-config.js"></script>
+  <script src="vault.js"></script>
   <script src="catalog.js"></script>
   <script src="vendor/qr.js"></script>
   <script src="classroom.js"></script>
@@ -48,6 +49,10 @@
         </select>
         <button id="clearRecent" class="secondary-button" hidden>Verlauf leeren</button>
         <button id="reset" class="secondary-button" hidden>Zurücksetzen</button>
+        <div class="layout-switch" role="group" aria-label="Materialansicht">
+          <button data-layout="cards" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Karten</button>
+          <button data-layout="list" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>Liste</button>
+        </div>
       </div>
       <div class="panel" id="catalog"></div>
       <section class="detail-panel" id="topicDetails" aria-labelledby="detailTitle" hidden>
@@ -73,7 +78,7 @@
             <div class="tool-links"><a href="inhalte/vorlagen/Bob_2_Uebungspaket.html" target="_blank" rel="noopener">Bob 2 üben ↗</a><a href="inhalte/vorlagen/Bob_2_Uebungspaket_erstellen.html" target="_blank" rel="noopener">Worttraining 0.6 erstellen ↗</a><a href="inhalte/vorlagen/Bob_der_Rechtschreiber.html" target="_blank" rel="noopener">Mastervorlage öffnen ↗</a><a href="inhalte/vorlagen/Bob_Anleitung_Lehrkraefte.html" target="_blank" rel="noopener">Anleitung öffnen ↗</a></div>
           </article>
           <a class="tool-card" data-search="lehrkraft werkzeuge teaching assistant klassen gruppenpuzzle präsentation unterricht beamer layouts privatsphäre" href="inhalte/lehrkraft-werkzeuge/TeachingAssistant.html" target="_blank" rel="noopener"><span class="tool-card-icon" aria-hidden="true">✦</span><span class="tool-card-copy"><strong>Teaching Assistant</strong><small>Klassen, Gruppenpuzzle, Beamer-Layouts und Privatsphäre-Einstellungen an einem Ort.</small></span><span class="tool-card-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" data-search="lehrkraft fortbildung app on medienkompetenz handytag cybermobbing digitaler schutz passwort" href="inhalte/lehrkraft-fortbildung/AppOn_Lehrerfortbildung.html" target="_blank" rel="noopener"><span class="tool-card-icon" aria-hidden="true">◈</span><span class="tool-card-copy"><strong>App+On · Lehrerfortbildung</strong><small>Präsentation und Materialien zu Medienkompetenz, digitalem Schutz und dem Handytag.</small><span class="tool-password">Passwort: <code>AppOn#26!K7</code></span></span><span class="tool-card-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" data-search="lehrkraft fortbildung app on medienkompetenz handytag cybermobbing digitaler schutz passwort" href="inhalte/lehrkraft-fortbildung/AppOn_Lehrerfortbildung.html" target="_blank" rel="noopener"><span class="tool-card-icon" aria-hidden="true">◈</span><span class="tool-card-copy"><strong>App+On · Lehrerfortbildung</strong><small>Präsentation und Materialien zu Medienkompetenz, digitalem Schutz und dem Handytag.</small></span><span class="tool-card-arrow" aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
@@ -109,39 +114,50 @@
       <label id="promptPreviewWrap" hidden>Erzeugter Auftrag<textarea id="lumaraPreview" rows="8" readonly></textarea></label>
     </form>
   </dialog>
-  <div class="lock" id="lockScreen" hidden><form class="lock-card" id="unlockForm"><div class="lock-icon" aria-hidden="true">◈</div><h2>Dashboard entsperren</h2><p id="lockHint">Gib dein Passwort ein.</p><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Entsperren</button><p class="error" id="lockError" role="alert"></p></form></div>
+  <div class="lock" id="lockScreen"><form class="lock-card" id="unlockForm"><div class="lock-icon" aria-hidden="true">◈</div><h2>Dashboard entsperren</h2><p id="lockHint">Gib dein Masterpasswort ein.</p><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Entsperren</button><p class="error" id="lockError" role="alert"></p></form></div>
   <script>
     const $=id=>document.getElementById(id);
-    const stateKey='unterricht-dashboard-unlocked-v1';
-    const auth=window.DASHBOARD_AUTH;
-    const encode=s=>new TextEncoder().encode(s);
-    const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-    async function passwordHash(password){
-      const key=await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveBits']);
-      return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(auth.salt.match(/../g),h=>parseInt(h,16)),iterations:auth.iterations,hash:'SHA-256'},key,256));
-    }
-    function showLock(){document.querySelector('header').inert=document.querySelector('.app-shell').inert=true;localStorage.removeItem(stateKey);$('lockScreen').hidden=false;$('password').value='';if(auth)$('password').focus()}
     const siteRoot='https://dmeender.github.io/HTML-MANAGER/';
 
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch{
+        const field=document.createElement('textarea');
+        field.value=text;
+        field.style.position='fixed';
+        field.style.opacity='0';
+        document.body.append(field);
+        field.select();
+        try{return document.execCommand('copy')}catch{return false}finally{field.remove()}
+      }
+    }
+    const layoutKey='unterricht-layout-v1';
+    function setLayout(layout){
+      maskPasswords();
+      document.body.dataset.layout=layout;
+      for(const button of layoutButtons){
+        button.setAttribute('aria-pressed',String(button.dataset.layout===layout));
+      }
+      for(const more of document.querySelectorAll('.more-actions'))more.setAttribute('aria-expanded','false');
+    }
+    const layoutButtons=document.querySelectorAll('.layout-switch button');
+    for(const button of layoutButtons){
+      button.addEventListener('click',()=>{
+        setLayout(button.dataset.layout);
+        try{localStorage.setItem(layoutKey,button.dataset.layout)}catch{}
+      });
+    }
+    let initialLayout='cards';
+    try{if(localStorage.getItem(layoutKey)==='list')initialLayout='list'}catch{}
+    setLayout(initialLayout);
 
     function resourceActions(page){
       const actions=document.createElement('div');actions.className='resource-actions';
       const open=document.createElement('a');open.className='resource-open';open.textContent='Öffnen ↗';open.href=page.file;open.target='_blank';open.rel='noopener';
       const copy=document.createElement('button');copy.className='resource-copy';copy.type='button';copy.textContent='Link kopieren';
-      async function copyText(text){
-        try{
-          await navigator.clipboard.writeText(text);
-          return true;
-        }catch{
-          const field=document.createElement('textarea');
-          field.value=text;
-          field.style.position='fixed';
-          field.style.opacity='0';
-          document.body.append(field);
-          field.select();
-          try{return document.execCommand('copy')}catch{return false}finally{field.remove()}
-        }
-      }
       copy.addEventListener('click',async()=>{
         const copied=await copyText(new URL(page.file,siteRoot).href);
         status.textContent=copied?'Link kopiert':'Kopieren nicht möglich';
@@ -151,7 +167,7 @@
       status.setAttribute('role','status');
       const qr=document.createElement('button');
       qr.className='resource-copy';
-      qr.textContent='QR-Code';
+      qr.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3m3-7v3m-7 4h1m5 0h2"/></svg>QR-Code';
       qr.addEventListener('click',()=>showCode(page));
       actions.append(open,qr);
       if(!presenting){
@@ -175,25 +191,19 @@
           if(view==='Favoriten')render();
         });
         actions.append(copy,star);
-        if(page.password){
-          const row=document.createElement('div');
-          row.className='tool-password private material-password';
-          const value=document.createElement('code');
-          value.textContent=page.password;
-          const passwordCopy=document.createElement('button');
-          passwordCopy.type='button';
-          passwordCopy.className='resource-copy';
-          passwordCopy.textContent='Passwort kopieren';
-          passwordCopy.addEventListener('click',async()=>{
-            status.textContent=await copyText(page.password)
-              ?'Passwort kopiert':'Bitte das Passwort markieren und manuell kopieren.';
-          });
-          row.append('Passwort',value,passwordCopy);
-          actions.append(row);
-        }
+        actions.append(passwordRow(page.file));
         actions.append(status);
         if(view!=='Unterrichtsmappen'){
           const add=folderButton('＋ Zur Unterrichtsmappe hinzufügen',()=>chooseFolder(page,status),'folder-add');
+          const more=folderButton('•••',()=>{
+            const expanded=more.getAttribute('aria-expanded')==='true';
+            more.setAttribute('aria-expanded',String(!expanded));
+          },'resource-copy more-actions');
+          more.setAttribute('aria-expanded','false');
+          more.setAttribute('aria-label','Weitere Aktionen für '+page.title);
+          more.title='Link kopieren oder zur Mappe hinzufügen';
+          copy.classList.add('copy-link');
+          actions.insertBefore(more,copy);
           actions.append(add);
         }
       }
@@ -215,12 +225,12 @@
       for(const page of pages){if(!presenting&&page.bundle){if(!bundles.has(page.bundle))bundles.set(page.bundle,[]);bundles.get(page.bundle).push(page)}}
       for(const [name,bundlePages] of bundles){
         const card=document.createElement('article');card.className='detail-card detail-bundle';
-        if(bundlePages.length===3)card.classList.add('detail-bundle-three');
+
         const badge=document.createElement('span');badge.className='detail-badge';badge.textContent='Zusammengehöriges Paket';
         const title=document.createElement('h3');title.textContent=name;
         card.append(badge,title);
         for(const page of bundlePages){
-          const item=document.createElement('div');item.className='bundle-item';
+          const item=document.createElement('div');item.className='bundle-item material';
           const role=document.createElement('strong');role.textContent=page.bundleRole;
           const text=document.createElement('p');text.textContent=page.description;
           item.append(role,text,resourceActions(page));card.append(item);
@@ -228,7 +238,7 @@
         grid.append(card);
       }
       for(const page of pages.filter(page=>presenting||!page.bundle)){
-        const card=document.createElement('article');card.className='detail-card';
+        const card=document.createElement('article');card.className='detail-card material';
         const title=document.createElement('h3');title.textContent=page.title;
         const desc=document.createElement('p');desc.textContent=page.description;
         card.append(title,desc,resourceActions(page));grid.append(card);
@@ -289,6 +299,7 @@
       return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss');
     }
     function render(){
+      maskPasswords();
       closeTopic();
       const query=normalize($('search').value.trim());
       const grade=$('grade').value, kind=$('kind').value;
@@ -338,7 +349,7 @@
       let visible=0;
       function resultCard(page,context){
         const result=document.createElement('article');
-        result.className='result';
+        result.className='result material';
         if(context){
           const path=document.createElement('small');
           path.textContent=context;
@@ -357,7 +368,7 @@
       $('clearRecent').hidden=list!==recent||!recent.items().length;
       if(list){
         const grid=document.createElement('div');
-        grid.className='topics subject-math';
+        grid.className='topics results subject-math';
         for(const file of list.items()){
           if(!library.has(file))continue;
           const {page,subject,group,topic}=library.get(file);
@@ -378,7 +389,7 @@
           if(grade&&grade!==group.name)continue;
           const row=document.createElement('div');row.className='row';
           const label=document.createElement('h3');label.textContent=group.name;row.append(label);
-          const topics=document.createElement('div');topics.className='topics';
+          const topics=document.createElement('div');topics.className=direct?'topics results':'topics';
           for(const topic of group.topics){
             const matching=topic.pages.filter(page=>pageMatches(page,subject,group,topic));
             if(!matching.length)continue;
@@ -414,6 +425,7 @@
             &&(!grade||card.dataset.search.includes(grade.toLowerCase()))
             &&matches(area,type,card.dataset.search,card.textContent);
           card.hidden=!show;
+          if(card.parentElement.classList.contains('vault-tool'))card.parentElement.hidden=!show;
           if(show)count++;
         }
         return count;
@@ -504,14 +516,8 @@
       catch{preview.focus();preview.select();$('lumaraStatus').textContent='Der Auftrag ist unten markiert. Kopiere ihn mit Strg/Cmd + C und füge ihn in Codex ein.'}
     });
     $('lockButton').addEventListener('click',showLock);
-    $('unlockForm').addEventListener('submit',async e=>{
-      e.preventDefault();$('lockError').textContent='';
-      try{if(await passwordHash($('password').value)===auth.hash){localStorage.setItem(stateKey,auth.hash);$('lockScreen').hidden=true;document.querySelector('header').inert=document.querySelector('.app-shell').inert=false;$('password').value=''}else $('lockError').textContent='Das Passwort stimmt nicht.'}
-      catch{$('lockError').textContent='Die Passwortprüfung ist hier nicht verfügbar. Öffne die Seite über HTTPS oder einen lokalen Webserver.'}
-    });
+    initVault();
     render();
-    if(!auth){$('lockScreen').hidden=false;$('lockHint').textContent='Das Passwort ist noch nicht eingerichtet. Öffne setup.html auf deinem Computer.';$('unlockForm').querySelector('label').hidden=true;$('password').hidden=true;$('unlockForm').querySelector('button').hidden=true}
-    else if(localStorage.getItem(stateKey)!==auth.hash)showLock();
   </script>
 </body>
 </html>
