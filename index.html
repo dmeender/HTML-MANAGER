@@ -57,10 +57,14 @@
         </div>
       </div>
       <div class="panel" id="catalog"></div>
-      <section class="detail-panel" id="topicDetails" aria-labelledby="detailTitle" hidden>
-        <div class="detail-heading"><div><p class="detail-path" id="detailPath"></p><h2 id="detailTitle"></h2><p id="detailSummary"></p></div><button class="secondary-button" id="closeDetails" type="button">Schließen</button></div>
+      <dialog class="detail-panel" id="topicDetails" aria-labelledby="detailTitle" aria-describedby="detailSummary">
+        <div class="detail-heading">
+          <div><p class="detail-path" id="detailPath"></p><h2 id="detailTitle" tabindex="-1" autofocus></h2><p id="detailSummary"></p></div>
+          <button class="secondary-button" id="topicPresent" type="button"></button>
+          <button class="dialog-close" id="closeDetails" type="button" aria-label="Thema schließen">×</button>
+        </div>
         <div class="detail-grid" id="detailGrid"></div>
-      </section>
+      </dialog>
       <section class="lumara-section" id="lumara-pakete" aria-labelledby="lumara-heading">
         <div class="section-heading"><div><span class="eyebrow">Lernspiel</span><h2 id="lumara-heading">Lumara-Lernpakete</h2><p>Textpakete für Lumara. Lade die gewünschte Datei herunter und importiere sie im Spiel.</p></div><div class="section-actions"><span class="section-count">5 Pakete</span><a class="lumara-game-link" href="https://digitalteaching.github.io/lumara/" target="_blank" rel="noopener noreferrer">Lumara-Spiel öffnen ↗</a><button class="lumara-create" id="createLumara" type="button">＋ Lernpaket erstellen</button></div></div>
         <div class="lumara-grid">
@@ -286,12 +290,11 @@
         const desc=document.createElement('p');desc.textContent=page.description;
         card.append(title,desc,resourceActions(page));grid.append(card);
       }
-      button.closest('.row').append(panel);
-      panel.hidden=false;
-      button.setAttribute('aria-expanded','true');
-      $('detailTitle').tabIndex=-1;
-      $('detailTitle').focus({preventScroll:true});
-      panel.scrollIntoView({block:'start'});
+      $('topicPresent').textContent=$('present').textContent;
+      button.focus({preventScroll:true});
+      panel.topic=topic;
+      panel.showModal();
+      grid.scrollTop=0;
     }
 
     let view='Alle';
@@ -315,8 +318,7 @@
     let previousView=null;
     const topicButtons=new Map();
     $('present').addEventListener('click',()=>{
-      const active=document.querySelector('.topic[aria-expanded="true"]');
-      let topic=active?.topic;
+      let topic=$('topicDetails').open?$('topicDetails').topic:null;
       let y=window.scrollY;
       if(!presenting){
         previousView={view,selectedFolder,topic,y,search:$('search').value,grade:$('grade').value,kind:$('kind').value};
@@ -336,12 +338,11 @@
       applyMode();
       render();
       const target=topicButtons.get(topic);
-      if(target?.matches('button'))target.click();
-      if(presenting&&target){
-        const section=target.matches('button')?$('topicDetails'):target;
-        section.scrollIntoView({block:'start',behavior:'instant'});
+      window.scrollTo({top:presenting&&!target?0:y,behavior:'instant'});
+      if(target){
+        target.scrollIntoView({block:'nearest',behavior:'instant'});
+        target.click();
       }
-      else window.scrollTo({top:presenting?0:y,behavior:'instant'});
     });
     $('clearRecent').addEventListener('click',()=>{
       if(confirm('Die Liste „Zuletzt geöffnet“ auf diesem Gerät leeren?')){
@@ -352,13 +353,6 @@
     const grades=new Set(catalog.flatMap(s=>s.groups.map(g=>g.name).filter(n=>n.startsWith('Klasse '))));
     for(const grade of [...grades].sort((a,b)=>a.localeCompare(b,'de',{numeric:true}))) {
       $('grade').add(new Option(grade,grade));
-    }
-    function closeTopic(){
-      const active=document.querySelector('.topic[aria-expanded="true"]');
-      active?.setAttribute('aria-expanded','false');
-      $('topicDetails').hidden=true;
-      $('catalog').after($('topicDetails'));
-      return active;
     }
     function normalize(value){
       return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss');
@@ -389,7 +383,7 @@
       topicButtons.clear();
       updateFilters();
       maskPasswords();
-      closeTopic();
+      $('topicDetails').close();
       const query=normalize($('search').value.trim());
       const grade=$('grade').value, kind=$('kind').value;
       const aliases={wun:'werte und normen',info:'informatik',zinsen:'zins',jahrgang:'klasse'};
@@ -490,29 +484,22 @@
             const matching=topic.pages.filter(page=>pageMatches(page,subject,group,topic));
             if(!matching.length)continue;
             visible+=matching.length;
-            if(!direct&&matching.length===1){
-              const item=resultCard(matching[0],topic.name);
-              topicButtons.set(topic,item);
-              topics.append(item);
-              continue;
-            }
             if(direct){
               for(const page of matching)topics.append(resultCard(page));
               continue;
             }
             const card=document.createElement('div');card.className='topic-card';
-            const button=document.createElement('button');button.className='topic';button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','topicDetails');
+            const button=document.createElement('button');button.className='topic';button.type='button';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','topicDetails');
             const name=document.createElement('span');name.className='topic-name';name.textContent=topic.name;
             const detail=document.createElement('span');detail.className='topic-detail';detail.textContent=matching.length===1?'1 Seite':matching.length+' Seiten';
-            const chevron=document.createElement('span');chevron.className='topic-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='→';
-            button.topic=topic;topicButtons.set(topic,button);
+            const chevron=document.createElement('span');chevron.className='topic-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='›';
+            topicButtons.set(topic,button);
             button.append(name,detail,chevron);card.append(button);
             topics.append(card);
             button.addEventListener('click',()=>{
-              if(closeTopic()!==button)showTopicDetails(subject,group,topic,matching,button);
+              showTopicDetails(subject,group,topic,matching,button);
             });
           }
-          if(topics.querySelector('.material'))topics.classList.add('results');
           if(topics.childElementCount){
             shown=true;
             row.append(topics);
@@ -585,7 +572,14 @@
         window.scrollTo(0,0);
       });
     }
-    $('closeDetails').addEventListener('click',()=>closeTopic()?.focus());
+    $('closeDetails').addEventListener('click',()=>$('topicDetails').close());
+    $('topicPresent').addEventListener('click',()=>$('present').click());
+    $('topicDetails').addEventListener('close',()=>{
+      if(!$('topicDetails').open){
+        $('detailGrid').replaceChildren();
+        $('topicDetails').topic=null;
+      }
+    });
     document.addEventListener('keydown',event=>{
       if(!$('lockScreen').hidden||document.querySelector('dialog[open]'))return;
       if(event.key==='Escape'){
@@ -596,7 +590,6 @@
           $('menuToggle').setAttribute('aria-expanded','false');
           $('menuToggle').focus();
         }
-        else if(!$('topicDetails').hidden&&event.target!==$('search'))closeTopic()?.focus();
         return;
       }
       if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
