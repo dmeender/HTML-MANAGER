@@ -334,8 +334,8 @@ body[data-layout=list] .material>.resource-actions{grid-column:2;grid-row:1/4;ju
 body[data-layout=list] .material .resource-actions .star{right:auto;left:6px;top:10px}
 body[data-layout=list] .material .more-actions{display:inline-flex}
 body[data-layout=list] .material .more-actions[aria-expanded=false]~:is(.copy-link,.folder-add){display:none}
-body[data-layout=list] .material .vault-row:not(:has([aria-pressed=true],span:not(:empty))){flex:0 0 auto;width:auto;font-size:0;padding:0;gap:0;background:transparent}
-body[data-layout=list] .material .vault-row:not(:has([aria-pressed=true],span:not(:empty))) code{display:none}
+body[data-layout=list] .material .vault-row:not(.labeled-password):not(:has([aria-pressed=true],span:not(:empty))){flex:0 0 auto;width:auto;font-size:0;padding:0;gap:0;background:transparent}
+body[data-layout=list] .material .vault-row:not(.labeled-password):not(:has([aria-pressed=true],span:not(:empty))) code{display:none}
 body[data-layout=list] .material .vault-row button{background:transparent;border-color:transparent;color:var(--muted,#475569)}
 body[data-layout=list] .material .vault-row button:hover{background:var(--subtle,#e2e8f0)}
 body[data-layout=list] .material .folder-add{text-align:right}

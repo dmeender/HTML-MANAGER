@@ -4,7 +4,7 @@ Das Dashboard wird auf GitHub Pages als statische Website veröffentlicht. Die H
 
 ## Verschlüsselung und Anmeldung
 
-Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Das Masterpasswort entschlüsselt ihn über `vault.js` lokal im Browser. Jede der 47 HTML-Dateien unter `inhalte/` hat ein eigenes zufälliges Passwort. Links und QR-Codes enthalten nur die Adresse. Die Lumara-Textdateien sind weiterhin öffentlich.
+Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Das Masterpasswort entschlüsselt ihn über `vault.js` lokal im Browser. Jede der 48 HTML-Dateien unter `inhalte/` hat ein eigenes zufälliges Passwort. Links und QR-Codes enthalten nur die Adresse. Die Lumara-Textdateien sind weiterhin öffentlich.
 
 - Bei jedem Neuladen neu entsperren. „Sperren“ verwirft den Zugriff auf die entschlüsselte Liste. Angezeigte Passwörter werden nach 15 Sekunden, beim Tabwechsel und beim Präsentieren verborgen. Die Zwischenablage und bereits geöffnete Unterrichtsseiten bleiben davon unberührt.
 - Die Dateipfade dienen als Schlüssel. Beim Umbenennen oder Ergänzen von Dateien auch den Speicher aktualisieren. Die verschlüsselten HTML-Dateien, den Manager und die passende Konfiguration gemeinsam sichern und veröffentlichen.
@@ -14,7 +14,7 @@ Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Da
 
 ## Manager und weitere Planung
 
-Die 41 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Ein Bereichswechsel setzt sie zurück.
+Die 42 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Ein Bereichswechsel setzt sie zurück.
 
 Über „Karten“ und „Liste“ neben den Filtern lässt sich die Darstellung wechseln. Der Browser speichert die Auswahl lokal. In der Liste öffnet „•••“ die Aktionen zum Kopieren des Links und Hinzufügen zu einer Mappe. Das Auge zeigt das Passwort an, die Zwischenablage kopiert es.
 
@@ -45,3 +45,5 @@ Bei der Veröffentlichung auch `preferences.js` mit hochladen. Der lokale Test l
 Bei HTTP(S) erhält der Materiallink beim Öffnen, Kopieren oder Erzeugen eines QR-Codes einen neuen Zeitstempel im Parameter `v`. Dieser Wert dient nur der Cache-Umgehung. Lokale Dateipfade und gespeicherte Zuordnungen bleiben unverändert. Bereits geöffnete Tabs und früher verteilte Links werden nicht automatisch aktualisiert.
 
 Der Teaching Assistant zeigt die ersten acht Hex-Zeichen des zufälligen Salts seiner verschlüsselten Fassung als Versionskennung. Bei erneuter Verschlüsselung wechselt die Kennung. Der Dateistand folgt der Änderungszeit, die der Browser für die lokale oder ausgelieferte Datei meldet. Das Datum kann sich beim Kopieren oder Veröffentlichen ändern.
+
+Das Flottenduell hat ein separates Lehrkraft-Passwort für den Tippmodus. Nur das Spielpasswort an Lernende weitergeben. Der zusätzliche Eintrag im Passwortspeicher verwendet den Pfad mit dem Zusatz `#tap`.

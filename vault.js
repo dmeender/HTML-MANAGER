@@ -32,7 +32,7 @@ function showLock() {
   $('password').focus();
 }
 
-function passwordRow(file) {
+function passwordRow(file,label='Passwort') {
   const row = document.createElement('div');
   row.className = 'tool-password private material-password vault-row';
   const value = document.createElement('code');
@@ -49,12 +49,12 @@ function passwordRow(file) {
     button.setAttribute('aria-label', label);
     button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>';
   }
-  icon(copy,'Passwort kopieren','M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h6');
+  icon(copy,label+' kopieren','M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h6');
   let timer;
   row.mask = () => {
     clearTimeout(timer);
     value.textContent = '••••••••';
-    icon(reveal,'Passwort anzeigen','M2 12Q12 -3 22 12Q12 27 2 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0');
+    icon(reveal,label+' anzeigen','M2 12Q12 -3 22 12Q12 27 2 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0');
     reveal.setAttribute('aria-pressed','false');
     status.textContent = '';
   };
@@ -63,7 +63,7 @@ function passwordRow(file) {
     if (presenting || !passwords?.[file] || reveal.getAttribute('aria-pressed') === 'true') return row.mask();
     maskPasswords();
     value.textContent = passwords[file];
-    icon(reveal,'Passwort verbergen','M3 3l18 18M2 12Q12 -3 22 12Q12 27 2 12Z');
+    icon(reveal,label+' verbergen','M3 3l18 18M2 12Q12 -3 22 12Q12 27 2 12Z');
     reveal.setAttribute('aria-pressed','true');
     timer = setTimeout(row.mask,15000);
   };
@@ -72,10 +72,11 @@ function passwordRow(file) {
     const generation = lockGeneration;
     const ok = await copyText(passwords[file]);
     if (generation === lockGeneration && !presenting) {
-      status.textContent = ok ? 'Passwort kopiert' : 'Bitte anzeigen und manuell kopieren.';
+      status.textContent = ok ? label+' kopiert' : 'Bitte anzeigen und manuell kopieren.';
     }
   };
-  row.append('Passwort',value,reveal,copy,status);
+  if(label!=='Passwort')row.classList.add('labeled-password');
+  row.append(label,value,reveal,copy,status);
   return row;
 }
 

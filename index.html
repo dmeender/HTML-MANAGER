@@ -225,7 +225,9 @@
           if(view==='Favoriten')render();
         });
         actions.append(copy,star);
-        actions.append(passwordRow(page.file));
+        if(page.tapMode){
+          actions.append(passwordRow(page.file,'Spielpasswort'),passwordRow(page.file+'#tap','Tippmodus (Lehrkraft)'));
+        }else actions.append(passwordRow(page.file));
         actions.append(status);
         if(view!=='Unterrichtsmappen'){
           const add=folderButton('＋ Zur Unterrichtsmappe hinzufügen',()=>chooseFolder(page,status),'folder-add');
