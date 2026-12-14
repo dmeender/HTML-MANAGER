@@ -62,7 +62,7 @@ function chooseFolder(page, status, edit = null) {
   $('folderChoices').replaceChildren();
   function assign(folder) {
     addStep(folder, page);
-    status.textContent = 'Hinzugefügt zu „' + folder.name + '“';
+    feedback(status,'Hinzugefügt zu „' + folder.name + '“');
     dialog.close();
   }
   if (page) {
@@ -141,7 +141,9 @@ function moveStep(folder, from, to) {
   folder.steps.splice(to, 0, folder.steps.splice(from, 1)[0]);
   saveFolders();
   render();
-  $('step-' + to).focus();
+  const moved = $('step-' + to);
+  moved.focus({preventScroll:true});
+  moved.scrollIntoView({block:'nearest'});
 }
 
 function editStep(folder, step, index) {
@@ -253,9 +255,16 @@ function renderFolders(matches) {
   const select = document.createElement('select');
   select.setAttribute('aria-label','Material auswählen');
   select.add(new Option('Material auswählen …',''));
+  const groups = new Map();
   for (const {page,subject,group} of library.values()) {
     if (!folder.steps.some(s => s.file === page.file)) {
-      select.add(new Option(subject.name+' · '+group.name+' · '+page.title,page.file));
+      if (!groups.has(group)) {
+        const section = document.createElement('optgroup');
+        section.label = subject.name+' · '+group.name;
+        groups.set(group,section);
+        select.append(section);
+      }
+      groups.get(group).append(new Option(page.title,page.file));
     }
   }
   const add = folderButton('Hinzufügen', () => {

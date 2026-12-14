@@ -14,7 +14,7 @@ Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Da
 
 ## Manager und weitere Planung
 
-Die 42 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Ein Bereichswechsel setzt sie zurück.
+Die 42 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Beim Wechsel zwischen Übersicht und Fächern bleibt eine verfügbare Klasse ausgewählt. Suche und Materialart werden zurückgesetzt. Beim Beenden der Präsentation kehrt der Manager im selben Seitenaufruf zur vorherigen Ansicht zurück.
 
 Über „Karten“ und „Liste“ neben den Filtern lässt sich die Darstellung wechseln. Der Browser speichert die Auswahl lokal. In der Liste öffnet „•••“ die Aktionen zum Kopieren des Links und Hinzufügen zu einer Mappe. Das Auge zeigt das Passwort an, die Zwischenablage kopiert es.
 

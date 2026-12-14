@@ -72,7 +72,7 @@ function passwordRow(file,label='Passwort') {
     const generation = lockGeneration;
     const ok = await copyText(passwords[file]);
     if (generation === lockGeneration && !presenting) {
-      status.textContent = ok ? label+' kopiert' : 'Bitte anzeigen und manuell kopieren.';
+      feedback(status,ok ? label+' kopiert' : 'Bitte anzeigen und manuell kopieren.');
     }
   };
   if(label!=='Passwort')row.classList.add('labeled-password');
