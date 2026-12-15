@@ -4,7 +4,7 @@ Das Dashboard wird auf GitHub Pages als statische Website veröffentlicht. Die H
 
 ## Verschlüsselung und Anmeldung
 
-Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Das Masterpasswort entschlüsselt ihn über `vault.js` lokal im Browser. Jede der 48 HTML-Dateien unter `inhalte/` hat ein eigenes zufälliges Passwort. Links und QR-Codes enthalten nur die Adresse. Die Lumara-Textdateien sind weiterhin öffentlich.
+Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Das Masterpasswort entschlüsselt ihn über `vault.js` lokal im Browser. Jede der 51 HTML-Dateien unter `inhalte/` hat ein eigenes zufälliges Passwort. Links und QR-Codes enthalten nur die Adresse. Die Lumara-Textdateien sind weiterhin öffentlich.
 
 - Bei jedem Neuladen neu entsperren. „Sperren“ verwirft den Zugriff auf die entschlüsselte Liste. Angezeigte Passwörter werden nach 15 Sekunden, beim Tabwechsel und beim Präsentieren verborgen. Die Zwischenablage und bereits geöffnete Unterrichtsseiten bleiben davon unberührt.
 - Die Dateipfade dienen als Schlüssel. Beim Umbenennen oder Ergänzen von Dateien auch den Speicher aktualisieren. Die verschlüsselten HTML-Dateien, den Manager und die passende Konfiguration gemeinsam sichern und veröffentlichen.
@@ -14,7 +14,7 @@ Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Da
 
 ## Manager und weitere Planung
 
-Die 42 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Beim Wechsel zwischen Übersicht und Fächern bleibt eine verfügbare Klasse ausgewählt. Suche und Materialart werden zurückgesetzt. Beim Beenden der Präsentation kehrt der Manager im selben Seitenaufruf zur vorherigen Ansicht zurück.
+Die 45 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Beim Wechsel zwischen Übersicht und Fächern bleibt eine verfügbare Klasse ausgewählt. Suche und Materialart werden zurückgesetzt. Beim Beenden der Präsentation kehrt der Manager im selben Seitenaufruf zur vorherigen Ansicht zurück.
 
 Über „Karten“ und „Liste“ neben den Filtern lässt sich die Darstellung wechseln. Der Browser speichert die Auswahl lokal. In der Liste öffnet „•••“ die Aktionen zum Kopieren des Links und Hinzufügen zu einer Mappe. Das Auge zeigt das Passwort an, die Zwischenablage kopiert es.
 

@@ -31,7 +31,11 @@
       ]},{name:'Lernkarten',pages:[
         {presentable:true,kind:'Weitere Seiten',title:'30 Lernkarten: Zahlen, Gleichungen und Terme',description:'Lernkarten zum Wiederholen wichtiger Inhalte aus Zahlen, Gleichungen und Termen.',file:'inhalte/mathematik/klasse-8/lernkarten/mathe-lernkarten-klasse-8.html'}
       ]}]}]},
-      {name:'Informatik',groups:[{name:'Klasse 10',topics:[{name:'Netzwerke & Internet',pages:[
+      {name:'Informatik',groups:[{name:'Klasse 10',topics:[{name:'Moderne Verschlüsselung',pages:[
+        {"presentable":true,"kind":"Präsentation","title":"Kryptolabor – Präsentation","description":"Moderne Verschlüsselung, Zertifikate und sichere Verbindungen gemeinsam erarbeiten.","file":"inhalte/informatik/klasse-10/moderne-verschluesselung/praesentation.html","bundle":"Kryptolabor · Informatik 10","bundleRole":"Präsentation"},
+        {"presentable":true,"kind":"Lernweg","title":"Kryptolabor – Schüler-Lernweg","description":"Aufgaben bearbeiten und Ergebnisse per QR-Code, Ergebniscode oder JSON abgeben.","file":"inhalte/informatik/klasse-10/moderne-verschluesselung/lernweg.html","bundle":"Kryptolabor · Informatik 10","bundleRole":"Schüler-Lernweg"},
+        {"kind":"Lehrer-Dashboard","title":"Kryptolabor – Lehrkraft-Auswertung","description":"Ergebnisse per QR-Code, Ergebniscode oder JSON einlesen und auswerten.","file":"inhalte/informatik/klasse-10/moderne-verschluesselung/auswertung.html","bundle":"Kryptolabor · Informatik 10","bundleRole":"Lehrkraft-Auswertung"}
+      ]},{name:'Netzwerke & Internet',pages:[
         {presentable:true,kind:'Weitere Seiten',title:'Netzwerke, Internet & Python – Denkzettel',description:'Kurze Wiederholungsfragen zu Netzwerken, Internet und Python im Notizzettel-Format.',file:'inhalte/informatik/klasse-10/netzwerke/Wiederholung_Netzwerke_Sticky_Notes.html'},
         {presentable:true,kind:'Weitere Seiten',title:'Interaktives Netzwerklabor: Topologien',description:'Zehn interaktive Aufgaben zum Ausprobieren und Verstehen von Netzwerktopologien.',file:'inhalte/informatik/klasse-10/netzwerke/Aufgaben_netzwerktopologien.html'},
         {presentable:true,kind:'Weitere Seiten',title:'Netzwerk-Labor: Topologien verstehen',description:'Netze entwerfen, Paketwege untersuchen und Auswirkungen von Ausfällen erkunden.',file:'inhalte/informatik/klasse-10/netzwerke/netzwerktopologien-klasse10a.html'},
