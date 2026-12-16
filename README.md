@@ -4,7 +4,7 @@ Das Dashboard wird auf GitHub Pages als statische Website veröffentlicht. Die H
 
 ## Verschlüsselung und Anmeldung
 
-Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Das Masterpasswort entschlüsselt ihn über `vault.js` lokal im Browser. Jede der 51 HTML-Dateien unter `inhalte/` hat ein eigenes zufälliges Passwort. Links und QR-Codes enthalten nur die Adresse. Die Lumara-Textdateien sind weiterhin öffentlich.
+Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Das Masterpasswort entschlüsselt ihn über `vault.js` lokal im Browser. Jede der 52 HTML-Dateien unter `inhalte/` hat ein eigenes zufälliges Passwort. Links und QR-Codes enthalten nur die Adresse. Die Lumara-Textdateien sind weiterhin öffentlich.
 
 - Bei jedem Neuladen neu entsperren. „Sperren“ verwirft den Zugriff auf die entschlüsselte Liste. Angezeigte Passwörter werden nach 15 Sekunden, beim Tabwechsel und beim Präsentieren verborgen. Die Zwischenablage und bereits geöffnete Unterrichtsseiten bleiben davon unberührt.
 - Die Dateipfade dienen als Schlüssel. Beim Umbenennen oder Ergänzen von Dateien auch den Speicher aktualisieren. Die verschlüsselten HTML-Dateien, den Manager und die passende Konfiguration gemeinsam sichern und veröffentlichen.
