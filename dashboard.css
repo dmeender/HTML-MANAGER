@@ -283,7 +283,7 @@ mark{background:#fef08a;color:inherit;border-radius:3px}
   .step-fields{grid-template-columns:minmax(0,1fr) 80px}
 }
 #menuToggle{display:none}
-@media(max-width:700px){
+@media(max-width:1050px){
   #menuToggle{display:flex;margin:12px 12px 0;color:var(--teal-text,#115e59)}
   #menuToggle[aria-expanded=false]+#navigation{display:none}
   #navigation button{font-size:0.9333rem}
@@ -447,4 +447,70 @@ html:has(#topicDetails[open]){overflow:hidden;scrollbar-gutter:stable}
   #detailTitle{font-size:1.25rem}
   #topicPresent{order:3;flex-basis:100%}
   #detailGrid{padding:12px}
+}
+
+/* Navigation und direkte Materialzugriffe */
+#navigation span{display:grid;place-items:center;flex:none}
+#navigation svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#navigation button{transition:background .16s,border-color .16s}
+#navigation button:focus-visible{outline-offset:-3px}
+#navigation #collapseNav{display:none}
+@media(min-width:1051px){
+  .topbar{min-height:68px;padding-block:10px}
+  #navigation{top:76px;max-height:calc(100dvh - 82px);padding-top:12px}
+  #navigation #collapseNav{display:flex}
+  .collapsed{grid-template-columns:70px minmax(0,1fr)}
+  .collapsed #navigation strong{display:none}
+  .collapsed #navigation button{font-size:0;gap:0;justify-content:center}
+  .collapsed #collapseNav svg{transform:rotate(180deg)}
+}
+.subject{box-shadow:0 4px 16px #0f172a06}
+.topic-card{box-shadow:none;align-items:stretch;container-type:inline-size}
+.topic-card .topic{min-width:0;flex:1;grid-template-rows:auto auto;align-content:center}
+.topic-detail{white-space:normal;line-height:1.45;overflow-wrap:anywhere;font-weight:500;font-size:.86rem}
+.topic-card:has(.quick-link) .topic{grid-template-columns:minmax(0,1fr);padding-right:6px}
+.quick-link{align-self:center;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;margin:6px 10px 6px 0;border-radius:10px;text-decoration:none;background:var(--subject-soft);color:var(--subject-accent);font-weight:700;white-space:nowrap}
+.quick-link:hover,.quick-link:focus-visible{box-shadow:inset 0 0 0 2px currentColor}
+.topic:hover .topic-chevron{transform:translateX(2px)}
+.search-wrap{display:flex;gap:8px;min-width:0;max-width:620px}
+.search-wrap #search{min-width:0;flex:1}
+#quickOpen{min-height:44px;border:1px solid var(--teal-edge,#99f6e4);color:var(--teal-text,#115e59);background:var(--tint,#f0fdfa);border-radius:10px;padding:0 12px;font-weight:650;white-space:nowrap}
+#quickOpen kbd{font:inherit;font-size:.8rem;margin-left:6px}
+#quickOpen:hover{background:var(--teal-active,#ccfbf1)}
+#quickDialog[open]{display:flex;flex-direction:column;gap:12px;max-height:85dvh;padding:20px}
+#quickDialog .dialog-head,#quickHeading{margin:0}
+#quickInput{font-size:16px;min-height:48px;width:100%}
+#quickCount,#quickResults small{color:var(--muted,#475569);font-size:.9rem}
+#quickResults{overflow:auto;overscroll-behavior:contain}
+#quickResults a{display:grid;gap:5px;text-decoration:none;color:inherit;line-height:1.35;overflow-wrap:anywhere;padding:13px;border-radius:10px;border:1px solid transparent}
+#quickResults a:hover{background:var(--subtle,#f1f5f9)}
+#quickResults [aria-selected=true]{background:var(--tint,#f0fdfa);border-color:var(--teal-edge,#99f6e4)}
+html:has(#quickDialog[open]){overflow:hidden}
+#catalog>p button{display:block;margin-top:12px}
+@media(max-width:1100px),(pointer:coarse){
+  #quickOpen kbd{display:none}
+  .dialog-close,.resource-actions :is(a,button),.vault-row button,.folder-bar button,.layout-switch button{min-height:46px;min-width:46px}
+  .topic,.result,.step{scroll-margin-top:135px}
+  .search-wrap #search{font-size:16px}
+}
+@media(max-width:850px){.search-wrap{max-width:none}}
+@media(max-width:520px){
+  #quickDialog[open]{padding:14px}
+  #quickOpen{padding:0 8px;font-size:.85rem}
+  .search-wrap #search{padding-inline:32px 4px}
+  .search-icon{left:8px}
+  .subject{padding:14px}
+}
+.presenting :is(.quick-link,.resource-open,.resource-actions button,.folder-bar button,#present){min-height:54px;font-size:1.06rem}
+.presenting .topic{min-height:86px}
+.presenting .topic-detail{font-size:1rem}
+
+@container (max-width:310px){
+  .topic-card:has(.quick-link) .topic{padding:10px;gap:4px}
+  .topic-card:has(.quick-link) .topic-name{font-size:1rem}
+  .quick-link,.presenting .quick-link{margin-right:6px;padding:0 8px;font-size:.95rem}
+}
+@media(min-width:701px) and (max-width:1050px){
+  #menuToggle{margin-left:24px}
+  #navigation [data-view="Unterrichtsmappen"]{grid-column:auto}
 }

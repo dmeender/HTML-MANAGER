@@ -17,26 +17,29 @@
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5C7 4.5 9.5 5 12 7c2.5-2 5-2.5 8-1.5v13c-3-1-5.5-.5-8 1.5-2.5-2-5-2.5-8-1.5zM12 7v13"/></svg></span><span class="brand-title">HTML-Manager<span class="brand-subtitle">Dashboard</span></span></div>
-    <div class="search-wrap"><span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span><input id="search" type="search" placeholder="Fach, Klasse, Thema oder Titel suchen" aria-label="Unterrichtsseiten suchen"></div>
+    <div class="search-wrap"><span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span><input id="search" type="search" placeholder="Bereich filtern" aria-label="Im aktuellen Bereich suchen">
+      <button id="quickOpen" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k" title="Schnellsuche in allen Bereichen (⌘/Strg + K)">Schnellsuche <kbd>⌘ K</kbd></button>
+    </div>
     <button class="secondary-button" id="present" aria-pressed="false">Präsentieren</button>
     <button class="secondary-button" id="lockButton" type="button">Sperren</button>
   </header>
   <div class="app-shell">
     <button class="secondary-button" id="menuToggle" aria-controls="navigation" aria-expanded="false">☰ Bereiche</button>
     <nav id="navigation" aria-label="Bereiche">
-      <button data-view="Alle"><span>⌂</span>Übersicht</button>
+      <button id="collapseNav" aria-expanded="true" aria-label="Seitenleiste einklappen"><span><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM10 4v16m7-11-3 3 3 3"/></svg></span>Seitenleiste</button>
+      <button data-view="Alle"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/></svg></span>Übersicht</button>
       <strong class="private">Mein Unterricht</strong>
-      <button class="private" data-view="Favoriten"><span>☆</span>Favoriten</button>
+      <button class="private" data-view="Favoriten"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg></span>Favoriten</button>
       <button class="private" data-view="Unterrichtsmappen"><span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h7l2 3h9v12H3zM3 10h18"/></svg></span>Unterrichtsmappen</button>
-      <button class="private" data-view="Zuletzt geöffnet"><span>◷</span>Zuletzt geöffnet</button>
+      <button class="private" data-view="Zuletzt geöffnet"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9Q6 3 3 8m0-5v5h5m4-1v6l4 2"/></svg></span>Zuletzt geöffnet</button>
       <strong>Fächer</strong>
-      <button data-view="Mathematik"><span>∑</span>Mathematik</button>
-      <button data-view="Informatik"><span>⌘</span>Informatik</button>
-      <button data-view="Werte und Normen"><span>◇</span>Werte und Normen</button>
+      <button data-view="Mathematik"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 7V4H5l8 8-8 8h14v-3"/></svg></span>Mathematik</button>
+      <button data-view="Informatik"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg></span>Informatik</button>
+      <button data-view="Werte und Normen"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-6 0h12M3 7l9-2 9 2M5 7l-4 8q4 4 8 0zM19 7l-4 8q4 4 8 0z"/></svg></span>Werte und Normen</button>
       <strong>Weitere Bereiche</strong>
-      <button data-view="Lumara"><span>✧</span>Lumara</button>
-      <button class="private" data-view="Lehrkraft-Bereich"><span>✦</span>Lehrkraft-Bereich</button>
-      <button class="private" id="settingsButton" aria-haspopup="dialog"><span aria-hidden="true">⚙</span>Einstellungen</button>
+      <button data-view="Lumara"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9zM19 2v6m-3-3h6"/></svg></span>Lumara</button>
+      <button class="private" data-view="Lehrkraft-Bereich"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V4h8v4M3 13h18m-9-2v4"/></svg></span>Lehrkraft-Bereich</button>
+      <button class="private" id="settingsButton" aria-haspopup="dialog"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 18h10m4 0h4M9 3h4v6H9zM13 15h4v6h-4z"/></svg></span>Einstellungen</button>
     </nav>
     <main>
       <div class="page-heading"><h1 id="heading">Meine Unterrichtsseiten</h1><span class="count" id="count" role="status"></span></div>
@@ -116,6 +119,14 @@
       <label>Name der Mappe<input id="folderName" required maxlength="100" placeholder="z. B. Mathematik 8 – Terme"></label>
       <button class="primary" id="saveFolder"></button>
     </form>
+  </dialog>
+  <dialog id="quickDialog" class="lumara-dialog" aria-labelledby="quickHeading">
+    <div class="dialog-head"><h2 id="quickHeading">Schnellsuche</h2>
+      <form method="dialog"><button class="dialog-close" aria-label="Schnellsuche schließen">×</button></form>
+    </div>
+    <input id="quickInput" autofocus type="search" autocomplete="off" placeholder="Fach, Klasse, Thema oder Titel" aria-label="Alle Bereiche durchsuchen" role="combobox" aria-expanded="true" aria-controls="quickResults" aria-autocomplete="list">
+    <div id="quickCount" role="status"></div>
+    <div id="quickResults" role="listbox" aria-label="Suchergebnisse"></div>
   </dialog>
   <dialog id="lesson" aria-labelledby="lessonTitle"></dialog>
   <dialog id="qrDialog" aria-labelledby="qrTitle">
@@ -198,9 +209,17 @@
       status.textContent=message;
       status.timeout=setTimeout(()=>status.textContent='',3500);
     }
+    function setupOpen(link,page){
+      prepareMaterialLink(link,page.file);
+      link.target='_blank';
+      link.rel='noopener';
+      const remember=()=>{if(!presenting)recent.add(page.file)};
+      link.addEventListener('click',remember);
+      link.addEventListener('auxclick',event=>{if(event.button===1)remember()});
+    }
     function resourceActions(page){
       const actions=document.createElement('div');actions.className='resource-actions';
-      const open=document.createElement('a');open.className='resource-open';open.textContent='Öffnen ↗';prepareMaterialLink(open,page.file);open.target='_blank';open.rel='noopener';
+      const open=document.createElement('a');open.className='resource-open';open.textContent='Öffnen ↗';setupOpen(open,page);
       const copy=document.createElement('button');copy.className='resource-copy';copy.type='button';copy.textContent='Link kopieren';
       copy.addEventListener('click',async()=>{
         const copied=await copyText(materialUrl(page.file,siteRoot));
@@ -215,9 +234,6 @@
       qr.addEventListener('click',()=>showCode(page));
       actions.append(open,qr);
       if(!presenting){
-        const remember=()=>recent.add(page.file);
-        open.addEventListener('click',remember);
-        open.addEventListener('auxclick',event=>{if(event.button===1)remember()});
         const star=document.createElement('button');
         star.className='resource-copy star';
         star.setAttribute('aria-label','Favorit: '+page.title);
@@ -358,6 +374,16 @@
     function normalize(value){
       return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss');
     }
+    function searchMatcher(query){
+      const aliases={wun:'werte und normen',info:'informatik',zinsen:'zins',jahrgang:'klasse'};
+      const terms=query.split(/\s+/).map(t=>Object.hasOwn(aliases,t)?aliases[t]:t);
+      const variants=terms.map(t=>[...new Set([t,t.replace(/([aou])e/g,'$1')])]);
+      function matches(...fields){
+        const haystack=normalize(fields.join(' '));
+        return variants.every(words=>words.some(t=>haystack.includes(t)));
+      }
+      return {matches,variants};
+    }
     // Only offer combinations represented in this area, independently of the search text.
     function updateFilters(){
       const grade=$('grade'),kind=$('kind');
@@ -387,13 +413,7 @@
       $('topicDetails').close();
       const query=normalize($('search').value.trim());
       const grade=$('grade').value, kind=$('kind').value;
-      const aliases={wun:'werte und normen',info:'informatik',zinsen:'zins',jahrgang:'klasse'};
-      const terms=query.split(/\s+/).map(t=>Object.hasOwn(aliases,t)?aliases[t]:t);
-      const variants=terms.map(t=>[...new Set([t,t.replace(/([aou])e/g,'$1')])]);
-      function matches(...fields){
-        const haystack=normalize(fields.join(' '));
-        return variants.every(words=>words.some(t=>haystack.includes(t)));
-      }
+      const {matches,variants}=searchMatcher(query);
       function highlight(title,text){
         const lower=normalize(text);
         if(lower.length!==text.length){title.textContent=text;return}
@@ -425,7 +445,7 @@
       $('catalog').replaceChildren();
       const foldersOpen=!presenting&&view==='Unterrichtsmappen';
       document.querySelector('.filters').hidden=foldersOpen;
-      $('search').placeholder=foldersOpen?'Mappe oder Material suchen':'Fach, Klasse, Thema oder Titel suchen';
+      $('search').placeholder=foldersOpen?'Mappe oder Material suchen':'Bereich filtern';
       if(foldersOpen){
         $('lumara-pakete').hidden=$('lehrkraft-werkzeuge').hidden=true;
         renderFolders(matches);
@@ -492,10 +512,21 @@
             const card=document.createElement('div');card.className='topic-card';
             const button=document.createElement('button');button.className='topic';button.type='button';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','topicDetails');
             const name=document.createElement('span');name.className='topic-name';name.textContent=topic.name;
-            const detail=document.createElement('span');detail.className='topic-detail';detail.textContent=matching.length===1?'1 Seite':matching.length+' Seiten';
+            const detail=document.createElement('span');detail.className='topic-detail';const kinds=[...new Set(matching.map(page=>page.kind))];
+            detail.textContent=(matching.length>1?matching.length+' Seiten · ':'')+kinds.join(' · ');
             const chevron=document.createElement('span');chevron.className='topic-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='›';
             topicButtons.set(topic,button);
             button.append(name,detail,chevron);card.append(button);
+            if(matching.length===1){
+              const page=matching[0];
+              const link=document.createElement('a');
+              link.className='quick-link';
+              link.textContent='Öffnen ↗';
+              link.setAttribute('aria-label',page.title+' öffnen');
+              setupOpen(link,page);
+              card.append(link);
+              chevron.hidden=true;
+            }
             topics.append(card);
             button.addEventListener('click',()=>{
               showTopicDetails(subject,group,topic,matching,button);
@@ -542,6 +573,7 @@
           empty.textContent=list===favorites?'Markiere eine Unterrichtsseite mit ☆, um sie hier zu speichern.':'Hier erscheinen die letzten zwölf Unterrichtsseiten, die du über „Öffnen“ aufrufst.';
         }
         $('catalog').append(empty);
+        if(query)empty.append(folderButton('Alle Bereiche durchsuchen',()=>openQuickSearch($('search').value)));
       }
     }
     function resetFilters(){
@@ -595,10 +627,117 @@
       }
       if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
         event.preventDefault();
-        $('search').focus();
-        $('search').select();
+        openQuickSearch();
       }
     });
+    const quick=$('quickDialog'), input=$('quickInput'), results=$('quickResults');
+    let activeResult=-1;
+    function selectResult(index){
+      const items=results.children;
+      if(!items.length)return;
+      items[activeResult]?.setAttribute('aria-selected','false');
+      activeResult=(index+items.length)%items.length;
+      const item=items[activeResult];
+      item.setAttribute('aria-selected','true');
+      input.setAttribute('aria-activedescendant',item.id);
+      item.scrollIntoView({block:'nearest'});
+    }
+    function renderQuick(){
+      const query=normalize(input.value.trim());
+      const {matches}=searchMatcher(query);
+      const entries=[];
+      for(const {page,subject,group,topic} of library.values()){
+        if(presenting&&!page.presentable)continue;
+        const meta=[subject.name,group.name,page.kind].join(' · ');
+        if(matches(meta,topic.name,page.title,page.description,page.bundle||'',page.bundleRole||'')){
+          entries.push({title:page.title,meta,page});
+        }
+      }
+      const selector=presenting?'.lumara-card':'.lumara-card,.tool-card';
+      for(const card of document.querySelectorAll(selector)){
+        const name=card.querySelector('h3,strong').textContent;
+        const links=card.matches('a')?[card]:card.querySelectorAll('a');
+        for(const link of links){
+          const title=links.length>1?name+' – '+link.textContent:name;
+          const meta=link.hasAttribute('download')?'Lumara · '+card.querySelector('.lumara-tag').textContent+' · TXT herunterladen':'Lehrkraft-Bereich';
+          if(matches(title,meta,card.dataset.search))entries.push({title,meta,link});
+        }
+      }
+      const history=presenting?[]:recent.items();
+      function rank(entry){
+        const index=history.indexOf(entry.page?.file);
+        return (query&&normalize(entry.title).includes(query)?100:0)+(index<0?0:history.length-index);
+      }
+      entries.sort((a,b)=>rank(b)-rank(a));
+      results.replaceChildren();
+      input.removeAttribute('aria-activedescendant');
+      activeResult=-1;
+      $('quickCount').textContent=entries.length?entries.length+' Treffer · ↑ ↓ auswählen · Enter öffnen':'Keine Treffer. Versuche einen kürzeren Suchbegriff.';
+      entries.forEach(({title,meta,page,link},index)=>{
+        const item=document.createElement('a');
+        item.id='hit-'+index;
+        item.tabIndex=-1;
+        item.setAttribute('role','option');
+        if(page)setupOpen(item,page);
+        else if(link.hasAttribute('download')){
+          item.href=link.href;
+          item.download=link.download;
+        }else{
+          prepareMaterialLink(item,link.getAttribute('href'));
+          item.target='_blank';
+          item.rel='noopener';
+        }
+        const label=document.createElement('strong'), context=document.createElement('small');
+        label.textContent=title;
+        context.textContent=meta;
+        item.append(label,context);
+        item.addEventListener('click',()=>{
+          quick.close();
+          if(page&&view==='Zuletzt geöffnet')render();
+        });
+        results.append(item);
+      });
+      selectResult(0);
+    }
+    function openQuickSearch(value=''){
+      maskPasswords();
+      input.value=value;
+      quick.showModal();
+      renderQuick();
+      input.focus();
+      input.select();
+    }
+    if(!/Mac|iPhone|iPad/.test(navigator.platform))$('quickOpen').querySelector('kbd').textContent='Strg K';
+    $('quickOpen').onclick=()=>openQuickSearch();
+    input.oninput=renderQuick;
+    input.onkeydown=event=>{
+      if(event.isComposing)return;
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        selectResult(activeResult+(event.key==='ArrowDown'?1:-1));
+      }else if(event.key==='Enter'){
+        event.preventDefault();
+        results.children[activeResult]?.click();
+      }else if(event.key==='Escape'){
+        event.preventDefault();
+        quick.close();
+      }
+    };
+    quick.onclose=()=>{
+      input.value='';
+      results.replaceChildren();
+      input.removeAttribute('aria-activedescendant');
+    };
+    for(const button of $('navigation').querySelectorAll('button')){
+      button.title=button.getAttribute('aria-label')||button.textContent.trim();
+    }
+    $('collapseNav').onclick=()=>{
+      const collapsed=$('navigation').parentElement.classList.toggle('collapsed');
+      const toggle=$('collapseNav');
+      toggle.setAttribute('aria-expanded',String(!collapsed));
+      toggle.title=collapsed?'Seitenleiste ausklappen':'Seitenleiste einklappen';
+      toggle.setAttribute('aria-label',toggle.title);
+    };
     const lumaraDialog=$('lumaraDialog'),lumaraMode=$('lumaraMode'),lumaraExisting=$('lumaraExisting');
     $('createLumara').addEventListener('click',()=>lumaraDialog.showModal());
     $('closeLumara').addEventListener('click',()=>lumaraDialog.close());
