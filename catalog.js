@@ -28,6 +28,10 @@
         {kind:'Lehrer-Dashboard',title:'Terme 8 – Lehrer-Dashboard',description:'Abgaben aus dem Schüler-Lernweg importieren und Ergebnisse auswerten.',file:'inhalte/lehrkraft-werkzeuge/Lehrer_Dashboard_Mathe8.html',bundle:'Mathewerkstatt 8 · Terme',bundleRole:'Lehrer-Dashboard'},
         {presentable:true,kind:'Lernweg',title:'Klammern knacken – Schüler-Lernweg',description:'Fünf Etappen zum Ausmultiplizieren, zu Minusklammern, Ausklammern und zwei Klammern; Fortschritt per QR-Code oder Ergebnisdatei abgeben.',file:'inhalte/mathematik/klasse-8/terme/Schueler_Klammern_und_Terme.html',bundle:'Mathe-Mission 8 · Klammern knacken',bundleRole:'Schüler-Lernweg'},
         {kind:'Lehrer-Dashboard',title:'Klammern knacken – Lehrer-Dashboard',description:'Etappenstände per QR-Code oder JSON importieren, Lernstände auswerten und Musterlösungen ansehen.',file:'inhalte/mathematik/klasse-8/terme/Lehrer_Dashboard_Klammern_und_Terme.html',bundle:'Mathe-Mission 8 · Klammern knacken',bundleRole:'Lehrer-Dashboard'}
+      ]},{name:'Klammertraining – Präsentation',pages:[
+        {"presentable":true,"kind":"Präsentation","title":"Klammertraining – Präsentation","description":"14 interaktive Stationen zum Ausmultiplizieren und Auflösen von Minusklammern mit Diagnose und Abschlusstest.","file":"inhalte/mathematik/klasse-8/terme/klammertraining-praesentation.html"}
+      ]},{name:'Klammertraining – Lehrer-Dashboard',pages:[
+        {"presentable":false,"kind":"Lehrer-Dashboard","title":"Klammertraining – Lehrer-Dashboard","description":"Lernstände auswerten, Freigabecodes nachschlagen und Musterlösungen ansehen.","file":"inhalte/mathematik/klasse-8/terme/klammertraining-dashboard.html"}
       ]},{name:'Lernkarten',pages:[
         {presentable:true,kind:'Weitere Seiten',title:'30 Lernkarten: Zahlen, Gleichungen und Terme',description:'Lernkarten zum Wiederholen wichtiger Inhalte aus Zahlen, Gleichungen und Termen.',file:'inhalte/mathematik/klasse-8/lernkarten/mathe-lernkarten-klasse-8.html'}
       ]}]}]},
