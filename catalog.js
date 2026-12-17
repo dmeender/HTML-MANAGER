@@ -45,6 +45,7 @@
         {presentable:true,kind:'Weitere Seiten',title:'Netzwerk-Labor: Topologien verstehen',description:'Netze entwerfen, Paketwege untersuchen und Auswirkungen von Ausfällen erkunden.',file:'inhalte/informatik/klasse-10/netzwerke/netzwerktopologien-klasse10a.html'},
         {presentable:true,kind:'Quiz und Spiel',title:'Netzwerke, Internet & Python – Beamerquiz',description:'Ein Quiz für die gemeinsame Wiederholung am Beamer.',file:'inhalte/informatik/klasse-10/netzwerke/Wiederholung_Netzwerke_Beamerquiz.html'}
       ]},{name:'Python',pages:[
+        {presentable:true,kind:'Weitere Seiten',title:'Das Python-Kioskprogramm',description:'Python-Code Schritt für Schritt verstehen und mit Stückzahl und Bezahlbetrag ausprobieren, wie if, else und die for-Schleife die Ausgabe bestimmen.',file:'inhalte/informatik/klasse-10/python/kioskprogramm.html'},
         {presentable:true,kind:'Quiz und Spiel',title:'Python in VS Code – Karteikartenquiz',description:'Karteikarten zum Üben grundlegender Python-Befehle und Arbeitsschritte in VS Code.',file:'inhalte/informatik/klasse-10/python/Python_Karteikartenquiz_offline.html'},
         {presentable:true,kind:'Weitere Seiten',title:'Python – Lernübersicht zur Klassenarbeit',description:'Eine Übersicht zu Variablen, Ein- und Ausgabe sowie weiteren Python-Grundlagen.',file:'inhalte/informatik/klasse-10/python/Python_Lernuebersicht_Klassenarbeit.html'}
       ]},{name:'Klassenarbeit',pages:[
