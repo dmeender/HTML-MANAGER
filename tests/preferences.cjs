@@ -11,7 +11,8 @@ function setup() {
   const system = {matches:true,addEventListener:listen};
   const document = {documentElement:{dataset:{}},body:{dataset:{layout:'list'}},addEventListener:listen};
   const fields = Object.fromEntries(['layout','theme','size','spacing','idle'].map(k=>[k,{}]));
-  const controls = {settingsDialog:{showModal(){}},settingsForm:{elements:fields},lockScreen:{hidden:true}};
+  const themeButton = () => ({setAttribute(name,value){this[name]=value}});
+  const controls = {day:themeButton(),night:themeButton(),settingsDialog:{showModal(){}},settingsForm:{elements:fields},lockScreen:{hidden:true}};
   const $ = id => controls[id] ??= {};
   const context = {
     document, $, window:{matchMedia:()=>system,addEventListener:listen},
@@ -30,6 +31,20 @@ function setup() {
     }};
 }
 
+const toolbar=setup();
+assert.equal(toolbar.$('night')['aria-pressed'],'true');
+toolbar.$('day').onclick();
+assert.equal(toolbar.root.theme,'light');
+assert.equal(toolbar.$('night')['aria-pressed'],'false');
+assert.equal(setup().root.theme,'light');
+toolbar.$('night').onclick();
+assert.equal(toolbar.fields.theme.value,'dark');
+toolbar.fields.theme.value='system';
+toolbar.save();
+toolbar.system.matches=false;
+toolbar.listeners.change();
+assert.equal(toolbar.$('day')['aria-pressed'],'true');
+storage.clear();
 const app=setup();
 assert.equal(app.root.theme,'dark');
 app.system.matches=false;

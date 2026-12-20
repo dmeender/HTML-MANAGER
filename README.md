@@ -34,7 +34,7 @@ Unter „Mein Unterricht → Unterrichtsmappen“ eine Mappe anlegen. Materialie
 
 ### Phase 3 – Einstellungen
 
-Unter „Einstellungen“ werden Änderungen sofort für dieses Browserprofil gespeichert. Die Standardwerte sind Systemdesign, Kompakt, normale Schrift und normale Abstände. Die Ansicht lässt sich bis zum Neuladen auch in den Einstellungen wechseln. Die Gestaltung betrifft den Manager einschließlich Sperrbildschirm, nicht die eigenständigen Materialien.
+Über „Hell“ und „Dunkel“ in der Kopfzeile lässt sich das Design direkt wechseln. Für den automatischen Wechsel unter „Einstellungen“ die Option „Systemeinstellung“ wählen. Unter „Einstellungen“ werden Änderungen sofort für dieses Browserprofil gespeichert. Die Standardwerte sind Systemdesign, Kompakt, normale Schrift und normale Abstände. Die Ansicht lässt sich bis zum Neuladen auch in den Einstellungen wechseln. Die Gestaltung betrifft den Manager einschließlich Sperrbildschirm, nicht die eigenständigen Materialien.
 
 Die automatische Sperre ist anfangs ausgeschaltet. Optional sperrt sich der jeweilige Manager-Tab nach 5, 15, 30 oder 60 Minuten ohne Eingabe, auch im Präsentationsmodus. Die Rückkehr aus einem Hintergrundtab prüft das Zeitlimit erneut. Geöffnete Materialien und andere Tabs bleiben unabhängig. „Standardwerte“ setzt nur die Anzeigeoptionen und die automatische Sperre zurück.
 

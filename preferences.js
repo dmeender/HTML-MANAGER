@@ -13,9 +13,13 @@ const preferences = (() => {
     }
   } catch {}
   const system = window.matchMedia('(prefers-color-scheme: dark)');
+  let themeButtons = [];
   function apply() {
     const root = document.documentElement.dataset;
     root.theme = settings.theme === 'system' ? (system.matches ? 'dark' : 'light') : settings.theme;
+    for (const [button, mode] of themeButtons) {
+      button.setAttribute('aria-pressed',String(root.theme === mode));
+    }
     root.size = settings.size;
     root.spacing = settings.spacing;
   }
@@ -81,6 +85,16 @@ const preferences = (() => {
       notice.textContent = 'Beim Neuladen startet der Manager in der Kompaktansicht.';
       dialog.showModal();
     };
+    themeButtons = [[$('day'),'light'],[$('night'),'dark']];
+    for (const [button, mode] of themeButtons) {
+      button.onclick = () => {
+        maskPasswords();
+        sync();
+        form.elements.theme.value = mode;
+        save();
+      };
+    }
+    apply();
     form.onchange = save;
     $('settingsReset').onclick = () => {
       Object.assign(settings,defaults);
