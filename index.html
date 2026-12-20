@@ -101,7 +101,7 @@
         <button class="dialog-close" aria-label="Schließen">×</button></div>
       <fieldset><legend>Darstellung</legend>
         <label>Design<select name="theme"><option value="system">Systemeinstellung</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
-        <label>Standardansicht<select name="layout"><option value="compact">Kompakt</option><option value="cards">Karten</option><option value="list">Liste</option></select></label>
+        <label>Ansicht bis zum Neuladen<select name="layout"><option value="compact">Kompakt</option><option value="cards">Karten</option><option value="list">Liste</option></select></label>
         <label>Schriftgröße<select name="size"><option value="small">Klein</option><option value="normal">Normal</option><option value="large">Groß</option></select></label>
         <label>Kartenabstände<select name="spacing"><option value="compact">Kompakt</option><option value="normal">Normal</option><option value="roomy">Großzügig</option></select></label>
       </fieldset>
@@ -186,7 +186,6 @@
         try{return document.execCommand('copy')}catch{return false}finally{field.remove()}
       }
     }
-    const layoutKey='unterricht-layout-v1';
     function setLayout(layout){
       maskPasswords();
       const previous=document.body.dataset.layout;
@@ -201,16 +200,18 @@
     for(const button of layoutButtons){
       button.addEventListener('click',()=>{
         setLayout(button.dataset.layout);
-        try{localStorage.setItem(layoutKey,button.dataset.layout)}catch{}
       });
     }
-    let initialLayout='compact';
-    try{
-      const saved=localStorage.getItem(layoutKey);
-      if([...layoutButtons].some(button=>button.dataset.layout===saved))initialLayout=saved;
-    }catch{}
-    setLayout(initialLayout);
+    setLayout('compact');
 
+    function copyFeedback(button,status,message,ok){
+      status.classList.toggle('copy-error',!ok);
+      feedback(status,message);
+      if(!ok||document.body.dataset.layout!=='compact')return;
+      clearTimeout(button.checkTimer);
+      button.classList.add('copied');
+      button.checkTimer=setTimeout(()=>button.classList.remove('copied'),1800);
+    }
     function feedback(status,message){
       clearTimeout(status.timeout);
       status.textContent=message;
@@ -230,7 +231,7 @@
       const copy=document.createElement('button');copy.className='resource-copy';copy.type='button';copy.textContent='Link kopieren';
       copy.addEventListener('click',async()=>{
         const copied=await copyText(materialUrl(page.file,siteRoot));
-        feedback(status,copied?'Link kopiert':'Kopieren nicht möglich');
+        copyFeedback(copy,status,copied?'Link kopiert':'Kopieren nicht möglich',copied);
         if(!copied&&!actions.querySelector('.resource-link'))actions.append(resourceLink(page));
       });
       const status=document.createElement('span');
@@ -238,6 +239,9 @@
       const qr=document.createElement('button');
       qr.className='resource-copy';
       qr.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3m3-7v3m-7 4h1m5 0h2"/></svg>QR-Code';
+      qr.title='QR-Code anzeigen';
+      qr.setAttribute('aria-label',qr.title);
+      qr.classList.add('qr-action');
       qr.addEventListener('click',()=>showCode(page));
       actions.append(open,qr);
       if(!presenting){
@@ -273,7 +277,13 @@
           more.setAttribute('aria-label','Weitere Aktionen für '+page.title);
           more.title='Link kopieren oder zur Mappe hinzufügen';
           copy.classList.add('copy-link');
-          actions.insertBefore(more,copy);
+          if(document.body.dataset.layout==='compact'){
+            copy.title='Link kopieren';
+            copy.setAttribute('aria-label',copy.title);
+            copy.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>';
+            more.title='Zur Mappe hinzufügen';
+            actions.append(more);
+          }else actions.insertBefore(more,copy);
           actions.append(add);
         }
       }
@@ -451,12 +461,6 @@
             details.append(folderNode('summary',page.title),folderNode('p',page.description));
             if(!page.presentable)details.querySelector('summary').prepend(folderNode('small','Nur Lehrkraft · ','teacher-label'));
             const actions=resourceActions(page);
-            const copy=actions.querySelector('.copy-link');
-            if(copy){
-              const more=actions.querySelector('.more-actions');
-              actions.insertBefore(copy,more);
-              more.title='Zur Mappe hinzufügen';
-            }
             item.append(details,actions);
             panel.append(item);
           }

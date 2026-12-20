@@ -70,8 +70,7 @@ const preferences = (() => {
       start();
       try {
         localStorage.setItem(key,JSON.stringify(settings));
-        localStorage.setItem(layoutKey,layout);
-        notice.textContent = 'Auf diesem Gerät gespeichert.';
+        notice.textContent = 'Ansicht bis zum Neuladen. Weitere Einstellungen sind gespeichert.';
       } catch {
         notice.textContent = 'Speichern nicht möglich. Die Auswahl gilt bis zum Neuladen.';
       }
@@ -79,7 +78,7 @@ const preferences = (() => {
     $('settingsButton').onclick = () => {
       maskPasswords();
       sync();
-      notice.textContent = 'Änderungen werden sofort übernommen.';
+      notice.textContent = 'Beim Neuladen startet der Manager in der Kompaktansicht.';
       dialog.showModal();
     };
     form.onchange = save;

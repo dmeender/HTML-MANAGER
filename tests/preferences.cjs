@@ -17,12 +17,12 @@ function setup() {
     document, $, window:{matchMedia:()=>system,addEventListener:listen},
     Date:{now:()=>now}, setTimeout:(fn,delay)=>pending={fn,at:now+delay}, clearTimeout:()=>pending=null,
     localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
-    layoutKey:'layout', setLayout:v=>document.body.dataset.layout=v,
+    setLayout:v=>document.body.dataset.layout=v,
     maskPasswords(){}, showLock(){locks++;controls.lockScreen.hidden=false}
   };
   vm.runInNewContext(source+'\npreferences.init()',context);
   $('settingsButton').onclick();
-  return {fields,root:document.documentElement.dataset,system,listeners,$,
+  return {fields,body:document.body,root:document.documentElement.dataset,system,listeners,$,
     save:()=>$('settingsForm').onchange(),locked:()=>locks,
     advance(ms,background=false){
       now+=ms;
@@ -41,7 +41,8 @@ app.fields.size.value='large';
 app.fields.spacing.value='compact';
 app.fields.layout.value='cards';
 app.save();
-assert.equal(storage.get('layout'),'cards');
+assert.equal(app.body.dataset.layout,'cards');
+assert.equal(storage.has('unterricht-layout-v1'),false);
 app.listeners.change();
 assert.equal(app.root.theme,'dark');
 assert.equal(setup().root.spacing,'compact');
@@ -66,6 +67,6 @@ wake.listeners.visibilitychange();
 assert.equal(wake.locked(),1);
 app.$('settingsReset').onclick();
 assert.equal(app.fields.idle.value,'0');
-assert.equal(storage.get('layout'),'compact');
+assert.equal(app.body.dataset.layout,'compact');
 assert.equal(app.root.theme,'light');
 console.log('Anzeige, Speicherung, Standardwerte, vier Zeitlimits und Hintergrundpause geprüft.');

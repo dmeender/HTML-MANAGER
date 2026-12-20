@@ -329,8 +329,8 @@ body:is([data-layout=list],[data-layout=compact]) .material>.resource-actions{gr
 body:is([data-layout=list],[data-layout=compact]) .material .resource-actions .star{right:auto;left:6px;top:10px}
 body:is([data-layout=list],[data-layout=compact]) .material .more-actions{display:inline-flex}
 body:is([data-layout=list],[data-layout=compact]) .material .more-actions[aria-expanded=false]~:is(.copy-link,.folder-add){display:none}
-body:is([data-layout=list],[data-layout=compact]) .material .vault-row:not(.labeled-password):not(:has([aria-pressed=true],span:not(:empty))){flex:0 0 auto;width:auto;font-size:0;padding:0;gap:0;background:transparent}
-body:is([data-layout=list],[data-layout=compact]) .material .vault-row:not(.labeled-password):not(:has([aria-pressed=true],span:not(:empty))) code{display:none}
+body[data-layout=list] .material .vault-row:not(.labeled-password):not(:has([aria-pressed=true],span:not(:empty))){flex:0 0 auto;width:auto;font-size:0;padding:0;gap:0;background:transparent}
+body[data-layout=list] .material .vault-row:not(.labeled-password):not(:has([aria-pressed=true],span:not(:empty))) code{display:none}
 body:is([data-layout=list],[data-layout=compact]) .material .vault-row button{background:transparent;border-color:transparent;color:var(--muted,#475569)}
 body:is([data-layout=list],[data-layout=compact]) .material .vault-row button:hover{background:var(--subtle,#e2e8f0)}
 body:is([data-layout=list],[data-layout=compact]) .material .folder-add{text-align:right}
@@ -558,8 +558,6 @@ body[data-layout=compact] #navigation #collapseNav{display:none}
 .directory-extra .extra-selected{margin-top:10px}
 .directory-extra .section-actions>*{min-height:32px;padding:5px 10px;font-size:.88rem}
 @media(min-width:951px){
-  body[data-layout=compact] .inline-pages .material{padding-block:7px;grid-template-columns:minmax(0,1fr) minmax(370px,46%)}
-  body[data-layout=compact] .inline-pages .material .star{top:7px}
 }
 @media(max-width:950px){
   .inline-pages details{padding-right:44px}
@@ -597,7 +595,6 @@ body[data-layout=compact] #filterToggle[aria-expanded=false]~select{display:none
   .directory .subject-header,.directory-extra .subject-header,.directory-extra .section-heading{margin-bottom:3px}
   .directory .row{padding-block:2px}
   .directory .row h3{line-height:28px}
-  body[data-layout=compact] .inline-pages .material{grid-template-columns:minmax(0,1fr) minmax(490px,48%)}
 }
 @media(min-width:1051px) and (pointer:fine){
   .topic-pill{min-height:28px;padding:3px 10px;font-size:.91rem}
@@ -609,3 +606,74 @@ body[data-layout=compact] #filterToggle[aria-expanded=false]~select{display:none
   body[data-layout=compact] .layout-switch button{font-size:.86rem}
 }
 body[data-layout=compact] .topbar{background:var(--surface,#fff);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Feste Aktionsspalten, unabhängig vom sichtbaren Passwort */
+body[data-layout=compact]:not(.presenting) .material{
+  --hit:28px;
+  --tools:444px;
+  grid-template-columns:minmax(0,1fr) var(--tools);
+  padding:5px 9px 5px 40px;
+  gap:0 10px;
+}
+body[data-layout=compact]:not(.presenting) .material:hover{background:var(--subject-soft,var(--tint,#f0fdfa))}
+body[data-layout=compact] .material .teacher-label{display:inline}
+body[data-layout=compact]:not(.presenting) .material>.resource-actions{gap:4px;min-width:0;align-items:center}
+body[data-layout=compact]:not(.presenting) .material :is(.resource-open,button.resource-copy){
+  min-height:var(--hit);height:var(--hit);min-width:var(--hit);padding:0;border-radius:6px;font-size:.84rem;line-height:1;
+}
+body[data-layout=compact]:not(.presenting) .material .resource-open{width:80px;white-space:nowrap}
+body[data-layout=compact]:not(.presenting) .material button.resource-copy{
+  width:var(--hit);background:transparent;border:0;color:var(--muted,#455568);gap:0;
+}
+body[data-layout=compact]:not(.presenting) .material button.resource-copy:hover{background:var(--line,#e2e8f0)}
+body[data-layout=compact]:not(.presenting) .material button.qr-action{font-size:0}
+body[data-layout=compact] .material .resource-copy svg{width:16px;height:16px}
+body[data-layout=compact]:not(.presenting) .material button.star{left:6px;right:auto;top:5px;font-size:19px}
+body[data-layout=compact]:not(.presenting) .material button.star[aria-pressed=true]{color:var(--teal-text,#0f766e)}
+body[data-layout=compact] .material .vault-row{
+  flex:0 1 auto;width:auto;max-width:100%;padding:0;background:none;gap:4px;flex-wrap:nowrap;font-size:0;
+}
+body[data-layout=compact] .material .vault-row.labeled-password{
+  flex-basis:100%;justify-content:flex-end;font-size:.82rem;
+}
+body[data-layout=compact] .material .vault-row code{
+  width:22ch;min-width:0;margin:0;padding:3px 4px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;
+  text-align:center;letter-spacing:0;border-color:transparent;background:var(--subtle,#f1f5f9);
+}
+body[data-layout=compact] .material .vault-row:has([aria-pressed=true]) code{background:var(--tint,#e6fffa);border-color:var(--teal-edge,#99f6e4)}
+body[data-layout=compact] .material .vault-row:not(:has([aria-pressed=true])) code{color:var(--muted,#64748b)}
+body[data-layout=compact] .material .resource-actions [role=status]:not(.copy-error){
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+}
+body[data-layout=compact] .material button.copied svg{display:none}
+body[data-layout=compact] .material button.copied::before{content:'✓';font-size:17px;color:var(--teal-text,#047857)}
+@media(pointer:coarse),(max-width:950px){
+  body[data-layout=compact]:not(.presenting) .material{--hit:44px;--tools:536px;padding-left:56px}
+  body[data-layout=compact]:not(.presenting) .material .resource-actions button.resource-copy svg{width:18px;height:18px}
+}
+@media(max-width:950px){
+  body[data-layout=compact]:not(.presenting) .material{padding:10px}
+  body[data-layout=compact]:not(.presenting) .material button.star{left:auto;right:4px}
+  body[data-layout=compact]:not(.presenting) .material :is(summary,strong){min-height:36px}
+  body[data-layout=compact]:not(.presenting) .material>.resource-actions{margin-top:5px}
+}
+@media(max-width:630px){
+  body[data-layout=compact] .material .vault-row{order:1;flex-basis:100%;justify-content:flex-start}
+  body[data-layout=compact] .material .folder-add{order:2}
+  body[data-layout=compact] .material .vault-row.labeled-password{flex-wrap:wrap;justify-content:flex-start}
+  body[data-layout=compact] .material .vault-row.labeled-password code{width:calc(100% - 96px)}
+}
+
+body[data-layout=compact] .material .vault-row:has(.copy-error){flex-wrap:wrap}
+@media(min-width:1051px) and (pointer:fine){
+  body[data-layout=compact]:not(.presenting) .material:has(.labeled-password){--tools:576px}
+  body[data-layout=compact] .material .resource-actions:has(.labeled-password){
+    display:grid;grid-template-columns:80px 28px minmax(0,1fr) 28px 28px;
+  }
+  body[data-layout=compact] .material .vault-row.labeled-password{grid-column:3;grid-row:1}
+  body[data-layout=compact] .material .labeled-password+.labeled-password{grid-row:2}
+  body[data-layout=compact] .material .resource-actions:has(.labeled-password) :is(.folder-add,.resource-link,[role=status].copy-error){grid-column:1/-1}
+}
+@media(max-width:360px){
+  body[data-layout=compact] .material .vault-row code{font-size:11px;padding-inline:2px}
+}
