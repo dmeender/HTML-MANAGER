@@ -66,5 +66,6 @@ wake.listeners.visibilitychange();
 assert.equal(wake.locked(),1);
 app.$('settingsReset').onclick();
 assert.equal(app.fields.idle.value,'0');
+assert.equal(storage.get('layout'),'compact');
 assert.equal(app.root.theme,'light');
 console.log('Anzeige, Speicherung, Standardwerte, vier Zeitlimits und Hintergrundpause geprüft.');

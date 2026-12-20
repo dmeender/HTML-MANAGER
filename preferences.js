@@ -86,7 +86,7 @@ const preferences = (() => {
     $('settingsReset').onclick = () => {
       Object.assign(settings,defaults);
       sync();
-      form.elements.layout.value = 'cards';
+      form.elements.layout.value = 'compact';
       save();
     };
     for (const type of ['pointerdown','keydown','wheel','touchstart','input','click']) {

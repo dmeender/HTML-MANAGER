@@ -45,6 +45,7 @@
       <div class="page-heading"><h1 id="heading">Meine Unterrichtsseiten</h1><span class="count" id="count" role="status"></span></div>
       <p id="storageNotice" role="status" hidden>Änderungen an deinen Listen bleiben nur bis zum Neuladen erhalten.</p>
       <div class="filters">
+        <button id="filterToggle" aria-expanded="false" aria-controls="grade kind" class="secondary-button">Filter</button>
         <select id="grade" aria-label="Klasse"><option value="">Alle Klassen</option></select>
         <select id="kind" aria-label="Materialart">
           <option value="">Alle Materialarten</option>
@@ -55,7 +56,8 @@
         <button id="clearRecent" class="secondary-button" hidden>Verlauf leeren</button>
         <button id="reset" class="secondary-button" hidden>Zurücksetzen</button>
         <div class="layout-switch" role="group" aria-label="Materialansicht">
-          <button data-layout="cards" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Karten</button>
+          <button data-layout="compact" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h5m4 0h7M2 10h10m4 0h2M2 15h4m4 0h8"/></svg>Kompakt</button>
+          <button data-layout="cards" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Karten</button>
           <button data-layout="list" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>Liste</button>
         </div>
       </div>
@@ -99,7 +101,7 @@
         <button class="dialog-close" aria-label="Schließen">×</button></div>
       <fieldset><legend>Darstellung</legend>
         <label>Design<select name="theme"><option value="system">Systemeinstellung</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
-        <label>Standardansicht<select name="layout"><option value="cards">Karten</option><option value="list">Liste</option></select></label>
+        <label>Standardansicht<select name="layout"><option value="compact">Kompakt</option><option value="cards">Karten</option><option value="list">Liste</option></select></label>
         <label>Schriftgröße<select name="size"><option value="small">Klein</option><option value="normal">Normal</option><option value="large">Groß</option></select></label>
         <label>Kartenabstände<select name="spacing"><option value="compact">Kompakt</option><option value="normal">Normal</option><option value="roomy">Großzügig</option></select></label>
       </fieldset>
@@ -187,11 +189,13 @@
     const layoutKey='unterricht-layout-v1';
     function setLayout(layout){
       maskPasswords();
+      const previous=document.body.dataset.layout;
       document.body.dataset.layout=layout;
       for(const button of layoutButtons){
         button.setAttribute('aria-pressed',String(button.dataset.layout===layout));
       }
       for(const more of document.querySelectorAll('.more-actions'))more.setAttribute('aria-expanded','false');
+      if(previous&&previous!==layout)render();
     }
     const layoutButtons=document.querySelectorAll('.layout-switch button');
     for(const button of layoutButtons){
@@ -200,8 +204,11 @@
         try{localStorage.setItem(layoutKey,button.dataset.layout)}catch{}
       });
     }
-    let initialLayout='cards';
-    try{if(localStorage.getItem(layoutKey)==='list')initialLayout='list'}catch{}
+    let initialLayout='compact';
+    try{
+      const saved=localStorage.getItem(layoutKey);
+      if([...layoutButtons].some(button=>button.dataset.layout===saved))initialLayout=saved;
+    }catch{}
     setLayout(initialLayout);
 
     function feedback(status,message){
@@ -335,7 +342,7 @@
     let previousView=null;
     const topicButtons=new Map();
     $('present').addEventListener('click',()=>{
-      let topic=$('topicDetails').open?$('topicDetails').topic:null;
+      let topic=$('topicDetails').open?$('topicDetails').topic:expandedTopic;
       let y=window.scrollY;
       if(!presenting){
         previousView={view,selectedFolder,topic,y,search:$('search').value,grade:$('grade').value,kind:$('kind').value};
@@ -406,7 +413,86 @@
       for(const opt of grade.options)opt.disabled=!!opt.value&&!available(opt.value,kind.value);
       for(const opt of kind.options)opt.disabled=!!opt.value&&!available(grade.value,opt.value);
     }
+    let expandedTopic=null;
+    function compactTopic(topic,pages,row,topics){
+      const button=folderButton(topic.name,toggle,'topic-pill');
+      const panel=document.createElement('div');
+      panel.className='inline-pages';
+      panel.id='topic-pages-'+topicButtons.size;
+      panel.hidden=true;
+      button.setAttribute('aria-controls',panel.id);
+      button.setAttribute('aria-expanded','false');
+      if(pages.length>1){
+        const count=folderNode('span',String(pages.length));
+        count.setAttribute('aria-label',pages.length+' Seiten');
+        button.append(count);
+      }
+      topicButtons.set(topic,button);
+      topics.append(button);
+      row.append(panel);
+      function toggle(){
+        maskPasswords();
+        const closing=expandedTopic===topic;
+        if(expandedTopic){
+          const last=topicButtons.get(expandedTopic);
+          last.setAttribute('aria-expanded','false');
+          const old=$(last.getAttribute('aria-controls'));
+          old.hidden=true;
+          old.replaceChildren();
+          expandedTopic=null;
+        }
+        if(!closing){
+          expandedTopic=topic;
+          button.setAttribute('aria-expanded','true');
+          panel.hidden=false;
+          for(const page of pages){
+            const item=folderNode('article','','material');
+            const details=document.createElement('details');
+            details.append(folderNode('summary',page.title),folderNode('p',page.description));
+            if(!page.presentable)details.querySelector('summary').prepend(folderNode('small','Nur Lehrkraft · ','teacher-label'));
+            const actions=resourceActions(page);
+            const copy=actions.querySelector('.copy-link');
+            if(copy){
+              const more=actions.querySelector('.more-actions');
+              actions.insertBefore(copy,more);
+              more.title='Zur Mappe hinzufügen';
+            }
+            item.append(details,actions);
+            panel.append(item);
+          }
+        }
+        button.scrollIntoView({block:'nearest'});
+      }
+    }
+
+    // Keep the original download links, tools and password controls in place.
+    function compactExtras(section,selector,enabled){
+      section.querySelector('.extra-topics')?.remove();
+      section.classList.toggle('directory-extra',enabled);
+      const pills=folderNode('div','','extra-topics');
+      for(const card of section.querySelectorAll(selector)){
+        const target=card.parentElement.classList.contains('vault-tool')?card.parentElement:card;
+        target.classList.remove('extra-selected');
+        if(!enabled||card.hidden)continue;
+        const title=card.querySelector('h3,strong').textContent;
+        const tag=card.querySelector('.lumara-tag');
+        const button=folderButton(tag?title+' · '+tag.textContent.split(' ').pop():title,()=>{
+          maskPasswords();
+          const opening=!target.classList.contains('extra-selected');
+          section.querySelector('.extra-selected')?.classList.remove('extra-selected');
+          pills.querySelector('[aria-expanded=true]')?.setAttribute('aria-expanded','false');
+          target.classList.toggle('extra-selected',opening);
+          button.setAttribute('aria-expanded',String(opening));
+          if(opening)target.scrollIntoView({block:'nearest'});
+        },'topic-pill');
+        button.setAttribute('aria-expanded','false');
+        pills.append(button);
+      }
+      if(enabled)section.firstElementChild.after(pills);
+    }
+
     function render(){
+      expandedTopic=null;
       topicButtons.clear();
       updateFilters();
       maskPasswords();
@@ -436,8 +522,11 @@
         title.append(text.slice(offset));
       }
       const direct=!!(query||kind);
+      const compact=document.body.dataset.layout==='compact'&&!direct;
+      $('catalog').classList.toggle('directory',compact&&view!=='Unterrichtsmappen'&&view!=='Favoriten'&&view!=='Zuletzt geöffnet');
       $('menuToggle').textContent='☰  '+(view==='Alle'?'Bereiche':view);
       $('heading').textContent=view==='Alle'?'Meine Unterrichtsseiten':view;
+      $('filterToggle').textContent=[grade,kind].filter(Boolean).join(' · ')||'Filter';
       $('reset').hidden=!(query||grade||kind);
       for(const btn of document.querySelectorAll('[data-view]')){
         btn.setAttribute('aria-pressed',String(btn.dataset.view===view));
@@ -509,6 +598,10 @@
               for(const page of matching)topics.append(resultCard(page));
               continue;
             }
+            if(compact){
+              compactTopic(topic,matching,row,topics);
+              continue;
+            }
             const card=document.createElement('div');card.className='topic-card';
             const button=document.createElement('button');button.className='topic';button.type='button';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','topicDetails');
             const name=document.createElement('span');name.className='topic-name';name.textContent=topic.name;
@@ -534,12 +627,25 @@
           }
           if(topics.childElementCount){
             shown=true;
-            row.append(topics);
+            label.after(topics);
             section.append(row);
           }
         }
 
-        if(shown)$('catalog').append(section);
+        if(shown){
+          if(compact){
+            const fold=folderButton('⌄',()=>{
+              const folded=section.classList.toggle('folded');
+              fold.textContent=folded?'›':'⌄';
+              fold.setAttribute('aria-expanded',String(!folded));
+              maskPasswords();
+            },'fold-subject');
+            fold.setAttribute('aria-label',subject.name+' ein- oder ausklappen');
+            fold.setAttribute('aria-expanded','true');
+            header.append(fold);
+          }
+          $('catalog').append(section);
+        }
       }
       function filterCards(selector,area,type){
         let count=0;
@@ -555,6 +661,8 @@
       }
       const tools=filterCards('.tool-card','Lehrkraft-Bereich','Lehrkraft-Werkzeug');
       const packages=filterCards('.lumara-card','Lumara','Lumara-Paket');
+      compactExtras($('lumara-pakete'),'.lumara-card',compact&&view==='Alle');
+      compactExtras($('lehrkraft-werkzeuge'),'.tool-card',compact&&view==='Alle');
       const creator=!presenting&&query&&!grade&&!kind&&['Alle','Lumara'].includes(view)
         &&matches('Lumara Lernpaket erstellen Prompt Lumara-Spiel öffnen');
       $('lehrkraft-werkzeuge').hidden=!tools;
@@ -597,6 +705,10 @@
         window.scrollTo(0,0);
       });
     }
+    $('filterToggle').onclick=()=>{
+      const toggle=$('filterToggle');
+      toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+    };
     $('reset').addEventListener('click',resetFilters);
     for(const id of ['grade','kind','search']){
       $(id).addEventListener(id==='search'?'input':'change',()=>{
@@ -619,6 +731,7 @@
         const expanded='.more-actions[aria-expanded="true"]';
         const more=event.target.closest('.resource-actions')?.querySelector(expanded)||document.querySelector(expanded);
         if(more){more.setAttribute('aria-expanded','false');more.focus()}
+        else if(expandedTopic){const trigger=topicButtons.get(expandedTopic);trigger.click();trigger.focus()}
         else if($('menuToggle').getAttribute('aria-expanded')==='true'){
           $('menuToggle').setAttribute('aria-expanded','false');
           $('menuToggle').focus();

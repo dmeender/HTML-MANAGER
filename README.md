@@ -14,9 +14,9 @@ Der Manager lädt den verschlüsselten Passwortspeicher aus `auth-config.js`. Da
 
 ## Manager und weitere Planung
 
-Die 50 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Die Suche (⌘/Strg + K) und die Filter gelten für den ausgewählten Bereich. Beim Wechsel zwischen Übersicht und Fächern bleibt eine verfügbare Klasse ausgewählt. Suche und Materialart werden zurückgesetzt. Beim Beenden der Präsentation kehrt der Manager im selben Seitenaufruf zur vorherigen Ansicht zurück.
+Die 50 Unterrichtsseiten sind mit ihren Materialarten in `catalog.js` erfasst. Zusammen mit den bisherigen Dateien auch `catalog.js`, `classroom.js`, `folders.js` und den Ordner `vendor/` einschließlich Lizenzdatei veröffentlichen. Das Suchfeld und die Filter gelten für den ausgewählten Bereich. Die Schnellsuche (⌘/Strg + K) durchsucht alle freigegebenen Bereiche. Beim Wechsel zwischen Übersicht und Fächern bleibt eine verfügbare Klasse ausgewählt. Suche und Materialart werden zurückgesetzt. Beim Beenden der Präsentation kehrt der Manager im selben Seitenaufruf zur vorherigen Ansicht zurück.
 
-Über „Karten“ und „Liste“ neben den Filtern lässt sich die Darstellung wechseln. Der Browser speichert die Auswahl lokal. In der Liste öffnet „•••“ die Aktionen zum Kopieren des Links und Hinzufügen zu einer Mappe. Das Auge zeigt das Passwort an, die Zwischenablage kopiert es.
+Über „Kompakt“, „Karten“ und „Liste“ lässt sich die Darstellung wechseln. In der kompakten Übersicht öffnet ein Klick auf ein Thema die Materialien unter dem Jahrgang. Ein Klick auf den Titel zeigt die Beschreibung. Escape schließt das Thema. „Filter“ blendet Klasse und Materialart ein. Der Browser speichert die Auswahl lokal. In der Liste öffnet „•••“ die Aktionen zum Kopieren des Links und Hinzufügen zu einer Mappe. Das Auge zeigt das Passwort an, die Zwischenablage kopiert es.
 
 ### Phase 2 – Unterrichtsalltag
 
@@ -34,7 +34,7 @@ Unter „Mein Unterricht → Unterrichtsmappen“ eine Mappe anlegen. Materialie
 
 ### Phase 3 – Einstellungen
 
-Unter „Weitere Bereiche → Einstellungen“ werden Änderungen sofort für dieses Browserprofil gespeichert. Die Standardwerte sind Systemdesign, Karten, normale Schrift und normale Abstände. Der Umschalter neben den Filtern und die Standardansicht verwenden dieselbe Auswahl. Die Gestaltung betrifft den Manager einschließlich Sperrbildschirm, nicht die eigenständigen Materialien.
+Unter „Einstellungen“ werden Änderungen sofort für dieses Browserprofil gespeichert. Die Standardwerte sind Systemdesign, Kompakt, normale Schrift und normale Abstände. Der Umschalter neben den Filtern und die Standardansicht verwenden dieselbe Auswahl. Die Gestaltung betrifft den Manager einschließlich Sperrbildschirm, nicht die eigenständigen Materialien.
 
 Die automatische Sperre ist anfangs ausgeschaltet. Optional sperrt sich der jeweilige Manager-Tab nach 5, 15, 30 oder 60 Minuten ohne Eingabe, auch im Präsentationsmodus. Die Rückkehr aus einem Hintergrundtab prüft das Zeitlimit erneut. Geöffnete Materialien und andere Tabs bleiben unabhängig. „Standardwerte“ setzt nur die Anzeigeoptionen und die automatische Sperre zurück.
 
