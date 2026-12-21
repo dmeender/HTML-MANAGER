@@ -771,3 +771,13 @@ body[data-layout=compact] main{gap:10px 14px}
   body[data-layout] .topbar{gap:6px;justify-content:space-between}
   #themeSwitch button{padding-inline:6px}
 }
+
+#accessInfo{width:min(94vw,480px)}
+#accessInfo p{line-height:1.55;color:var(--muted)}
+#accessValues{display:grid;grid-template-columns:1fr auto;margin:0}
+#accessValues :is(dt,dd){margin:0;padding:10px 0;border-top:1px solid var(--line)}
+#accessValues dd{font-weight:700;color:var(--teal-text);text-align:right}
+body[data-layout=compact]:not(.presenting) .material button.access-button{width:auto;padding-inline:5px;color:var(--teal-text);background:var(--tint)}
+@media(min-width:951px){
+  body[data-layout=compact]:not(.presenting) .material:has(.access-button){grid-template-columns:minmax(0,1fr) calc(var(--tools) + 52px)}
+}

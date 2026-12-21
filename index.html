@@ -134,6 +134,14 @@
     <div id="quickCount" role="status"></div>
     <div id="quickResults" role="listbox" aria-label="Suchergebnisse"></div>
   </dialog>
+  <dialog id="accessInfo" class="lumara-dialog" aria-labelledby="accessTitle">
+    <div class="dialog-head">
+      <div><span class="eyebrow">Info · Nur für Lehrkräfte</span><h2 id="accessTitle"></h2></div>
+      <form method="dialog"><button class="dialog-close" aria-label="Info schließen">×</button></form>
+    </div>
+    <p>Die PIN öffnet das Lehrer-Dashboard. Die Codewörter gelten für „Meine Lernreise“ und „Was schreibst du zurück?“.</p>
+    <dl id="accessValues"></dl>
+  </dialog>
   <dialog id="lesson" aria-labelledby="lessonTitle"></dialog>
   <dialog id="qrDialog" aria-labelledby="qrTitle">
     <form method="dialog"><button class="dialog-close" aria-label="QR-Code schließen">×</button></form>
@@ -249,6 +257,12 @@
       qr.addEventListener('click',()=>showCode(page));
       actions.append(open,qr);
       if(!presenting){
+        if(page.infoKey){
+          const info=folderButton('Info',()=>showAccessInfo(page),'resource-copy access-button');
+          info.title='PIN und Codewörter für '+page.bundle;
+          info.setAttribute('aria-haspopup','dialog');
+          actions.append(info);
+        }
         const star=document.createElement('button');
         star.className='resource-copy star';
         star.setAttribute('aria-label','Favorit: '+page.title);

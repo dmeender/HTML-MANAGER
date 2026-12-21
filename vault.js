@@ -16,7 +16,28 @@ async function openVault(password, encoded) {
 
 let passwords = null;
 let lockGeneration = 0;
+function showAccessInfo(page) {
+  if (presenting || !passwords || !page.infoKey) return;
+  maskPasswords();
+  $('accessTitle').textContent = page.bundle;
+  const entries = passwords['#info:' + page.infoKey];
+  const values = $('accessValues');
+  if (Array.isArray(entries)) {
+    for (const [label, value] of entries) {
+      const term = document.createElement('dt');
+      const detail = document.createElement('dd');
+      term.textContent = label;
+      detail.textContent = value;
+      values.append(term, detail);
+    }
+  } else {
+    values.textContent = 'Zugangsinformationen fehlen. Bitte den Manager neu laden.';
+  }
+  $('accessInfo').showModal();
+}
 function maskPasswords() {
+  $('accessInfo').close();
+  $('accessValues').replaceChildren();
   document.querySelectorAll('.vault-row').forEach(row => row.mask());
 }
 function showLock() {
@@ -81,6 +102,9 @@ function passwordRow(file,label='Passwort') {
 }
 
 function initVault() {
+  $('accessInfo').onclose = () => {
+    if (!$('accessInfo').open) $('accessValues').replaceChildren();
+  };
   try { localStorage.removeItem('unterricht-dashboard-unlocked-v1'); } catch {}
   for (const link of document.querySelectorAll('.tool-card a[href], a.tool-card[href]')) {
     const file = link.getAttribute('href');
