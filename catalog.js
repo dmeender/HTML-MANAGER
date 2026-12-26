@@ -77,5 +77,8 @@
         {presentable:true,kind:'Quiz und Spiel',title:'Das Induktionsproblem – Karteikartenquiz',description:'Zehn Karteikarten mit Fragen und Lösungen zum Induktionsproblem.',file:'inhalte/werte-und-normen/klasse-10/wahrheit-und-wirklichkeit/induktionsproblem_karteikartenquiz.html'}
       ]},{name:'Künstliche Intelligenz',pages:[
         {presentable:true,kind:'Präsentation',title:'Was ist KI? – Unterrichtspräsentation',description:'90-Minuten-Einheit mit Cartoon, Gruppenpuzzle, Recherche zu drei Quellen und Aufgaben zum Prüfen von KI-Antworten.',file:'inhalte/werte-und-normen/klasse-10/kuenstliche-intelligenz/was-ist-ki-90-minuten.html'}
+      ]}]}]},
+      {name:'Spiele & Rätsel',groups:[{name:'Logikspiele',topics:[{name:'Sudoku',pages:[
+        {presentable:true,kind:'Quiz und Spiel',title:'Sudoku – Sunday Edition Deluxe',description:'Sudoku mit Zahlenscheibe, Lösungshinweisen, lokalen Spielständen und Druckfunktion.',file:'inhalte/spiele-und-raetsel/logikspiele/Sunday-Edition-Deluxe.html'}
       ]}]}]}
     ];

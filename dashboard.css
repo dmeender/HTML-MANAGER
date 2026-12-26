@@ -781,3 +781,16 @@ body[data-layout=compact]:not(.presenting) .material button.access-button{width:
 @media(min-width:951px){
   body[data-layout=compact]:not(.presenting) .material:has(.access-button){grid-template-columns:minmax(0,1fr) calc(var(--tools) + 52px)}
 }
+
+/* Klassenübergreifende Spiele */
+:root[data-theme=light]{--games:#a12c61}
+:root[data-theme=dark]{--games:#ff9bc6}
+:root[data-theme] :is(.subject-games,.subject-games .material){
+  --subject-accent:var(--games);
+  --subject-soft:color-mix(in srgb,var(--games) 9%,var(--surface));
+  --subject-edge:color-mix(in srgb,var(--games) 30%,var(--surface));
+}
+:root[data-theme] #navigation [data-view="Spiele & Rätsel"] span{color:var(--games)}
+@media(min-width:1051px) and (max-width:1220px){
+  body[data-layout=compact] #navigation button{padding-inline:6px}
+}
